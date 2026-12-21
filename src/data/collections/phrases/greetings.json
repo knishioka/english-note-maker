@@ -651,10 +651,10 @@
       "category": "greetings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "exclamation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["greetings", "statement"]
+      "tags": ["greetings", "exclamation"]
     },
     {
       "id": "phrase-greetings-how-are-you-today-4-6",
@@ -679,10 +679,10 @@
       "category": "greetings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["greetings", "statement"]
+      "tags": ["greetings", "introduction"]
     },
     {
       "id": "phrase-greetings-good-luck-4-6",
@@ -693,10 +693,10 @@
       "category": "greetings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "exclamation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["greetings", "statement"]
+      "tags": ["greetings", "exclamation"]
     },
     {
       "id": "phrase-greetings-have-a-nice-weekend-4-6",
@@ -707,10 +707,10 @@
       "category": "greetings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "question",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["greetings", "statement"]
+      "tags": ["greetings", "question"]
     },
     {
       "id": "phrase-greetings-long-time-no-see-7-9",
@@ -721,10 +721,10 @@
       "category": "greetings",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "exclamation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["greetings", "statement"]
+      "tags": ["greetings", "exclamation"]
     },
     {
       "id": "phrase-greetings-what-have-you-been-up-to-7-9",
@@ -749,10 +749,10 @@
       "category": "greetings",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["greetings", "statement"]
+      "tags": ["greetings", "response"]
     },
     {
       "id": "phrase-greetings-take-care-of-yourself-7-9",
@@ -777,10 +777,10 @@
       "category": "greetings",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "question",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["greetings", "statement"]
+      "tags": ["greetings", "question"]
     },
     {
       "id": "phrase-greetings-i-hope-you-feel-better-soon-7-9",
@@ -794,7 +794,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["greetings", "statement"]
+      "tags": ["greetings", "statement", "emotion"]
     },
     {
       "id": "phrase-greetings-ive-heard-a-lot-about-you-10-12",
@@ -819,10 +819,10 @@
       "category": "greetings",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "request",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["greetings", "statement"]
+      "tags": ["greetings", "request", "polite"]
     },
     {
       "id": "phrase-greetings-it-was-lovely-talking-to-you-10-12",

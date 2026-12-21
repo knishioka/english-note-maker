@@ -522,10 +522,10 @@
       "category": "cultural_exchange",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"],
+      "tags": ["cultural_exchange", "introduction"],
       "revision": 2
     },
     {
@@ -540,7 +540,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-we-bow-in-japan-4-6",
@@ -554,7 +554,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-i-can-use-chopsticks-4-6",
@@ -565,10 +565,10 @@
       "category": "cultural_exchange",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "response"]
     },
     {
       "id": "phrase-cultural_exchange-this-is-origami-4-6",
@@ -582,7 +582,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-we-celebrate-new-year-4-6",
@@ -596,7 +596,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-i-wear-a-kimono-4-6",
@@ -610,7 +610,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-where-are-you-from-4-6",
@@ -624,7 +624,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"],
+      "tags": ["cultural_exchange", "question"],
       "revision": 2
     },
     {
@@ -639,7 +639,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"],
+      "tags": ["cultural_exchange", "statement"],
       "revision": 2
     },
     {
@@ -654,7 +654,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-i-want-to-learn-about-your-country-7-9",
@@ -668,7 +668,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-we-eat-rice-almost-every-day-7-9",
@@ -682,7 +682,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-what-food-do-you-like-from-your-country-7-9",
@@ -696,7 +696,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "question"]
     },
     {
       "id": "phrase-cultural_exchange-japan-has-four-seasons-7-9",
@@ -710,7 +710,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-we-have-a-festival-in-summer-7-9",
@@ -724,7 +724,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-can-you-teach-me-a-word-in-your-language-7-9",
@@ -738,7 +738,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "question"]
     },
     {
       "id": "phrase-cultural_exchange-i-made-a-paper-crane-7-9",
@@ -752,7 +752,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-we-give-gifts-at-new-year-7-9",
@@ -766,7 +766,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-different-countries-have-different-custo-7-9",
@@ -780,7 +780,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-i-m-interested-in-learning-about-other-c-10-12",
@@ -791,10 +791,10 @@
       "category": "cultural_exchange",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "introduction"]
     },
     {
       "id": "phrase-cultural_exchange-could-you-tell-me-about-your-traditions-10-12",
@@ -808,7 +808,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "question"]
     },
     {
       "id": "phrase-cultural_exchange-we-have-many-local-festivals-in-japan-10-12",
@@ -822,7 +822,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-trying-foreign-food-is-exciting-10-12",
@@ -836,7 +836,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-each-culture-has-its-own-way-of-greeting-10-12",
@@ -850,7 +850,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-i-d-love-to-visit-your-country-someday-10-12",
@@ -861,10 +861,10 @@
       "category": "cultural_exchange",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "response"]
     },
     {
       "id": "phrase-cultural_exchange-learning-languages-helps-us-understand-e-10-12",
@@ -878,7 +878,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement", "help"]
     },
     {
       "id": "phrase-cultural_exchange-we-respect-different-customs-and-beliefs-10-12",
@@ -892,7 +892,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-in-my-country-we-celebrate-this-holiday--10-12",
@@ -906,7 +906,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     },
     {
       "id": "phrase-cultural_exchange-sharing-cultures-makes-the-world-interes-10-12",
@@ -920,7 +920,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["cultural_exchange"]
+      "tags": ["cultural_exchange", "statement"]
     }
   ]
 }

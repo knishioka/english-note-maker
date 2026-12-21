@@ -521,10 +521,10 @@
       "category": "shopping",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "request",
+      "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["shopping", "request"]
+      "tags": ["shopping", "statement", "polite"]
     },
     {
       "id": "phrase-shopping-its-too-big-4-6",
@@ -535,10 +535,10 @@
       "category": "shopping",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["shopping", "statement"]
+      "tags": ["shopping", "response"]
     },
     {
       "id": "phrase-shopping-its-too-small-4-6",
@@ -549,10 +549,10 @@
       "category": "shopping",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["shopping", "statement"]
+      "tags": ["shopping", "response"]
     },
     {
       "id": "phrase-shopping-i-like-this-color-4-6",
@@ -591,10 +591,10 @@
       "category": "shopping",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "request",
+      "pattern": "question",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["shopping", "request"]
+      "tags": ["shopping", "question"]
     },
     {
       "id": "phrase-shopping-do-you-have-this-in-a-differen-7-9",
@@ -619,10 +619,10 @@
       "category": "shopping",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "request",
+      "pattern": "question",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["shopping", "request"]
+      "tags": ["shopping", "question"]
     },
     {
       "id": "phrase-shopping-im-looking-for-a-gift-7-9",
@@ -633,10 +633,10 @@
       "category": "shopping",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["shopping", "statement"]
+      "tags": ["shopping", "introduction"]
     },
     {
       "id": "phrase-shopping-do-you-accept-credit-cards-7-9",
@@ -689,10 +689,10 @@
       "category": "shopping",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["shopping", "statement"]
+      "tags": ["shopping", "introduction", "polite"]
     },
     {
       "id": "phrase-shopping-could-you-recommend-something-10-12",
@@ -745,10 +745,10 @@
       "category": "shopping",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "request",
+      "pattern": "question",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["shopping", "request"]
+      "tags": ["shopping", "question"]
     },
     {
       "id": "phrase-shopping-im-comparing-prices-at-differe-10-12",
@@ -759,10 +759,10 @@
       "category": "shopping",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["shopping", "statement"]
+      "tags": ["shopping", "introduction"]
     },
     {
       "id": "phrase-shopping-how-much-is-it-4-6",
@@ -776,7 +776,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "question"]
     },
     {
       "id": "phrase-shopping-i-have-money-4-6",
@@ -790,7 +790,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "statement"]
     },
     {
       "id": "phrase-shopping-can-i-buy-this-4-6",
@@ -804,7 +804,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "question"]
     },
     {
       "id": "phrase-shopping-this-is-cheap-4-6",
@@ -818,7 +818,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "statement"]
     },
     {
       "id": "phrase-shopping-this-is-expensive-4-6",
@@ -832,7 +832,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "statement"]
     },
     {
       "id": "phrase-shopping-i-want-a-toy-4-6",
@@ -846,7 +846,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "statement"]
     },
     {
       "id": "phrase-shopping-one-please-4-6",
@@ -860,7 +860,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "statement", "polite"]
     },
     {
       "id": "phrase-shopping-thank-you-very-much-4-6",
@@ -874,7 +874,7 @@
       "pattern": "exclamation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "exclamation", "polite"]
     },
     {
       "id": "phrase-shopping-how-much-does-this-cost-7-9",
@@ -888,7 +888,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "question"]
     },
     {
       "id": "phrase-shopping-can-i-pay-with-this-7-9",
@@ -902,7 +902,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "question"]
     },
     {
       "id": "phrase-shopping-i-m-looking-for-a-present-7-9",
@@ -913,10 +913,10 @@
       "category": "shopping",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "introduction"]
     },
     {
       "id": "phrase-shopping-do-you-have-a-smaller-size-7-9",
@@ -930,7 +930,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "question"]
     },
     {
       "id": "phrase-shopping-i-d-like-to-buy-this-7-9",
@@ -944,7 +944,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "statement"]
     },
     {
       "id": "phrase-shopping-can-i-get-a-bag-7-9",
@@ -958,7 +958,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "question"]
     },
     {
       "id": "phrase-shopping-that-s-too-expensive-7-9",
@@ -969,10 +969,10 @@
       "category": "shopping",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "response"]
     },
     {
       "id": "phrase-shopping-here-is-the-money-7-9",
@@ -986,7 +986,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "statement"]
     },
     {
       "id": "phrase-shopping-could-you-tell-me-where-the-books-are-10-12",
@@ -1000,7 +1000,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "question"]
     },
     {
       "id": "phrase-shopping-can-i-return-this-if-it-doesn-t-fit-10-12",
@@ -1014,7 +1014,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "question"]
     },
     {
       "id": "phrase-shopping-do-you-accept-credit-cards-10-12",
@@ -1028,7 +1028,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "question"]
     },
     {
       "id": "phrase-shopping-could-i-get-a-receipt-please-10-12",
@@ -1042,7 +1042,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "question", "polite"]
     },
     {
       "id": "phrase-shopping-is-there-a-discount-today-10-12",
@@ -1056,7 +1056,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "question"]
     },
     {
       "id": "phrase-shopping-i-will-take-this-one-10-12",
@@ -1067,10 +1067,10 @@
       "category": "shopping",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "response"]
     },
     {
       "id": "phrase-shopping-where-is-the-checkout-counter-10-12",
@@ -1084,7 +1084,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "question"]
     },
     {
       "id": "phrase-shopping-can-you-hold-this-for-me-10-12",
@@ -1098,7 +1098,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["shopping"]
+      "tags": ["shopping", "question"]
     }
   ]
 }

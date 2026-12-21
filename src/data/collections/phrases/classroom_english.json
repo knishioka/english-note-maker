@@ -540,7 +540,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement", "polite"]
     },
     {
       "id": "phrase-classroom_english-time-to-clean-up-4-6",
@@ -554,7 +554,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     },
     {
       "id": "phrase-classroom_english-please-take-out-your-notebook-7-9",
@@ -565,10 +565,10 @@
       "category": "classroom_english",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "request",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "request", "polite"]
     },
     {
       "id": "phrase-classroom_english-raise-your-hand-if-you-know-7-9",
@@ -582,7 +582,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     },
     {
       "id": "phrase-classroom_english-work-with-a-partner-7-9",
@@ -596,7 +596,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     },
     {
       "id": "phrase-classroom_english-read-the-next-sentence-7-9",
@@ -610,7 +610,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     },
     {
       "id": "phrase-classroom_english-write-your-name-here-7-9",
@@ -624,7 +624,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     },
     {
       "id": "phrase-classroom_english-pass-the-papers-forward-7-9",
@@ -638,7 +638,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     },
     {
       "id": "phrase-classroom_english-let-s-check-the-answers-7-9",
@@ -649,10 +649,10 @@
       "category": "classroom_english",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "invitation"]
     },
     {
       "id": "phrase-classroom_english-any-questions-7-9",
@@ -666,7 +666,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "question"]
     },
     {
       "id": "phrase-classroom_english-turn-to-page-ten-7-9",
@@ -680,7 +680,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     },
     {
       "id": "phrase-classroom_english-that-s-correct-7-9",
@@ -691,10 +691,10 @@
       "category": "classroom_english",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "exclamation",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "response"]
     },
     {
       "id": "phrase-classroom_english-please-hand-in-your-assignment-10-12",
@@ -705,10 +705,10 @@
       "category": "classroom_english",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "request",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "request", "polite"]
     },
     {
       "id": "phrase-classroom_english-let-s-review-yesterday-s-lesson-10-12",
@@ -719,10 +719,10 @@
       "category": "classroom_english",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "invitation"]
     },
     {
       "id": "phrase-classroom_english-discuss-the-topic-in-groups-10-12",
@@ -736,7 +736,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     },
     {
       "id": "phrase-classroom_english-take-notes-while-i-explain-10-12",
@@ -750,7 +750,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     },
     {
       "id": "phrase-classroom_english-can-you-summarize-the-main-idea-10-12",
@@ -764,7 +764,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "question"]
     },
     {
       "id": "phrase-classroom_english-please-be-on-time-for-class-10-12",
@@ -775,10 +775,10 @@
       "category": "classroom_english",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "request",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "request", "polite"]
     },
     {
       "id": "phrase-classroom_english-let-s-begin-today-s-lesson-10-12",
@@ -789,10 +789,10 @@
       "category": "classroom_english",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "invitation"]
     },
     {
       "id": "phrase-classroom_english-underline-the-key-words-10-12",
@@ -806,7 +806,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     },
     {
       "id": "phrase-classroom_english-compare-your-answers-with-a-partner-10-12",
@@ -820,7 +820,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     },
     {
       "id": "phrase-classroom_english-well-done-everyone-10-12",
@@ -834,7 +834,7 @@
       "pattern": "exclamation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "exclamation"]
     },
     {
       "id": "phrase-classroom_english-let-s-count-together-4-6",
@@ -845,10 +845,10 @@
       "category": "classroom_english",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "invitation"]
     },
     {
       "id": "phrase-classroom_english-show-me-your-work-4-6",
@@ -862,7 +862,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     },
     {
       "id": "phrase-classroom_english-put-away-your-things-4-6",
@@ -876,7 +876,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     },
     {
       "id": "phrase-classroom_english-line-up-at-the-door-4-6",
@@ -890,7 +890,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     },
     {
       "id": "phrase-classroom_english-it-is-snack-time-4-6",
@@ -901,10 +901,10 @@
       "category": "classroom_english",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "response"]
     },
     {
       "id": "phrase-classroom_english-please-come-here-4-6",
@@ -915,10 +915,10 @@
       "category": "classroom_english",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "request",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "request", "polite"]
     },
     {
       "id": "phrase-classroom_english-take-your-seat-4-6",
@@ -932,7 +932,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     },
     {
       "id": "phrase-classroom_english-hands-up-4-6",
@@ -946,7 +946,7 @@
       "pattern": "exclamation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "exclamation"]
     },
     {
       "id": "phrase-classroom_english-good-morning-everyone-4-6",
@@ -960,7 +960,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     },
     {
       "id": "phrase-classroom_english-try-your-best-4-6",
@@ -974,7 +974,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["classroom_english"]
+      "tags": ["classroom_english", "statement"]
     }
   ]
 }

@@ -171,10 +171,10 @@
       "category": "emergency_situations",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "exclamation",
+      "pattern": "request",
       "usageFrequency": "critical",
       "focusWords": [],
-      "tags": ["emergency_situations", "exclamation", "help"],
+      "tags": ["emergency_situations", "request", "polite", "help"],
       "legacyEnglish": ["Call 911!"],
       "revision": 2
     },
@@ -526,7 +526,7 @@
       "pattern": "exclamation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "exclamation", "help"]
     },
     {
       "id": "phrase-emergency_situations-i-am-hurt-4-6",
@@ -537,10 +537,10 @@
       "category": "emergency_situations",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "introduction", "help"]
     },
     {
       "id": "phrase-emergency_situations-it-hurts-here-4-6",
@@ -554,7 +554,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "statement", "help"]
     },
     {
       "id": "phrase-emergency_situations-i-feel-sick-4-6",
@@ -568,7 +568,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "statement", "help", "emotion"]
     },
     {
       "id": "phrase-emergency_situations-i-am-scared-4-6",
@@ -579,10 +579,10 @@
       "category": "emergency_situations",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "introduction", "help"]
     },
     {
       "id": "phrase-emergency_situations-i-can-t-find-my-mom-4-6",
@@ -593,10 +593,10 @@
       "category": "emergency_situations",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "response", "help"]
     },
     {
       "id": "phrase-emergency_situations-please-help-me-4-6",
@@ -607,10 +607,10 @@
       "category": "emergency_situations",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "request",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "request", "polite", "help"]
     },
     {
       "id": "phrase-emergency_situations-something-is-wrong-4-6",
@@ -624,7 +624,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "statement", "help"]
     },
     {
       "id": "phrase-emergency_situations-i-need-a-doctor-4-6",
@@ -638,7 +638,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "statement", "help"]
     },
     {
       "id": "phrase-emergency_situations-please-call-for-help-7-9",
@@ -649,10 +649,10 @@
       "category": "emergency_situations",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "request",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "request", "polite", "help"]
     },
     {
       "id": "phrase-emergency_situations-i-think-i-m-lost-7-9",
@@ -666,7 +666,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "statement", "help"]
     },
     {
       "id": "phrase-emergency_situations-my-friend-is-hurt-7-9",
@@ -680,7 +680,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "statement", "help"]
     },
     {
       "id": "phrase-emergency_situations-there-is-a-fire-7-9",
@@ -694,7 +694,7 @@
       "pattern": "exclamation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "exclamation", "help"]
     },
     {
       "id": "phrase-emergency_situations-please-call-an-ambulance-7-9",
@@ -705,10 +705,10 @@
       "category": "emergency_situations",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "request",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "request", "polite", "help"]
     },
     {
       "id": "phrase-emergency_situations-i-hurt-my-leg-7-9",
@@ -722,7 +722,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "statement", "help"]
     },
     {
       "id": "phrase-emergency_situations-is-everyone-okay-7-9",
@@ -736,7 +736,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "question", "help"]
     },
     {
       "id": "phrase-emergency_situations-stay-calm-please-7-9",
@@ -750,7 +750,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "statement", "polite", "help"]
     },
     {
       "id": "phrase-emergency_situations-please-call-the-emergency-number-10-12",
@@ -761,10 +761,10 @@
       "category": "emergency_situations",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "request",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "request", "polite", "help"]
     },
     {
       "id": "phrase-emergency_situations-we-need-an-ambulance-right-away-10-12",
@@ -778,7 +778,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "statement", "help"]
     },
     {
       "id": "phrase-emergency_situations-someone-is-injured-over-here-10-12",
@@ -792,7 +792,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "statement", "help"]
     },
     {
       "id": "phrase-emergency_situations-please-stay-calm-and-follow-me-10-12",
@@ -803,10 +803,10 @@
       "category": "emergency_situations",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "request",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "request", "polite", "help"]
     },
     {
       "id": "phrase-emergency_situations-there-has-been-an-accident-10-12",
@@ -820,7 +820,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "statement", "help"]
     },
     {
       "id": "phrase-emergency_situations-get-out-of-the-building-quickly-10-12",
@@ -834,7 +834,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "statement", "help"]
     },
     {
       "id": "phrase-emergency_situations-i-need-to-report-an-emergency-10-12",
@@ -848,7 +848,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "statement", "help"]
     },
     {
       "id": "phrase-emergency_situations-could-you-tell-me-where-the-exit-is-10-12",
@@ -862,7 +862,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "question", "help"]
     },
     {
       "id": "phrase-emergency_situations-keep-away-from-the-danger-10-12",
@@ -876,7 +876,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["emergency_situations"]
+      "tags": ["emergency_situations", "statement", "help"]
     }
   ]
 }

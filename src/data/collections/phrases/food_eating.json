@@ -17,10 +17,10 @@
       "category": "food_eating",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["food_eating", "statement"]
+      "tags": ["food_eating", "introduction"]
     },
     {
       "id": "phrase-food_eating-im-thirsty-4-6",
@@ -31,10 +31,10 @@
       "category": "food_eating",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["food_eating", "statement"]
+      "tags": ["food_eating", "introduction"]
     },
     {
       "id": "phrase-food_eating-this-is-yummy-4-6",
@@ -45,10 +45,10 @@
       "category": "food_eating",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "exclamation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["food_eating", "statement"]
+      "tags": ["food_eating", "exclamation"]
     },
     {
       "id": "phrase-food_eating-i-like-pizza-4-6",
@@ -87,10 +87,10 @@
       "category": "food_eating",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "request",
+      "pattern": "question",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["food_eating", "request"]
+      "tags": ["food_eating", "question"]
     },
     {
       "id": "phrase-food_eating-im-full-4-6",
@@ -101,10 +101,10 @@
       "category": "food_eating",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["food_eating", "statement"]
+      "tags": ["food_eating", "introduction"]
     },
     {
       "id": "phrase-food_eating-lets-eat-4-6",
@@ -115,10 +115,10 @@
       "category": "food_eating",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["food_eating", "statement"]
+      "tags": ["food_eating", "invitation"]
     },
     {
       "id": "phrase-food_eating-i-want-juice-please-4-6",
@@ -129,10 +129,10 @@
       "category": "food_eating",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "request",
+      "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["food_eating", "request"]
+      "tags": ["food_eating", "statement", "polite"]
     },
     {
       "id": "phrase-food_eating-this-is-sweet-4-6",
@@ -171,10 +171,10 @@
       "category": "food_eating",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "request",
+      "pattern": "question",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["food_eating", "request"]
+      "tags": ["food_eating", "question"]
     },
     {
       "id": "phrase-food_eating-whats-your-favorite-food-7-9",
@@ -188,7 +188,7 @@
       "pattern": "question",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["food_eating", "question"]
+      "tags": ["food_eating", "question", "preference"]
     },
     {
       "id": "phrase-food_eating-my-favorite-food-is-sushi-7-9",
@@ -202,7 +202,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["food_eating", "statement"]
+      "tags": ["food_eating", "statement", "preference"]
     },
     {
       "id": "phrase-food_eating-i-usually-have-rice-for-breakf-7-9",
@@ -255,10 +255,10 @@
       "category": "food_eating",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["food_eating", "statement"]
+      "tags": ["food_eating", "introduction"]
     },
     {
       "id": "phrase-food_eating-can-i-try-a-bite-7-9",
@@ -269,10 +269,10 @@
       "category": "food_eating",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "request",
+      "pattern": "question",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["food_eating", "request"]
+      "tags": ["food_eating", "question"]
     },
     {
       "id": "phrase-food_eating-this-is-too-spicy-for-me-7-9",
@@ -297,10 +297,10 @@
       "category": "food_eating",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["food_eating", "statement"]
+      "tags": ["food_eating", "invitation"]
     },
     {
       "id": "phrase-food_eating-i-like-japanese-food-7-9",
@@ -367,10 +367,10 @@
       "category": "food_eating",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["food_eating", "statement"]
+      "tags": ["food_eating", "introduction"]
     },
     {
       "id": "phrase-food_eating-could-you-pass-the-salt-please-10-12",
@@ -381,10 +381,10 @@
       "category": "food_eating",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "request",
+      "pattern": "question",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["food_eating", "request"]
+      "tags": ["food_eating", "question", "polite"]
     },
     {
       "id": "phrase-food_eating-im-a-vegetarian-10-12",
@@ -395,10 +395,10 @@
       "category": "food_eating",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["food_eating", "statement"]
+      "tags": ["food_eating", "introduction"]
     },
     {
       "id": "phrase-food_eating-this-dish-is-wellseasoned-10-12",
@@ -523,10 +523,10 @@
       "category": "food_eating",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "introduction"]
     },
     {
       "id": "phrase-food_eating-this-is-yummy-4-6-2",
@@ -540,7 +540,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "statement"]
     },
     {
       "id": "phrase-food_eating-i-want-some-water-4-6",
@@ -554,7 +554,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "statement"]
     },
     {
       "id": "phrase-food_eating-i-don-t-like-it-4-6",
@@ -568,7 +568,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "statement"]
     },
     {
       "id": "phrase-food_eating-let-s-start-eating-4-6",
@@ -593,10 +593,10 @@
       "category": "food_eating",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "introduction"]
     },
     {
       "id": "phrase-food_eating-i-like-apples-4-6",
@@ -610,7 +610,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "statement"]
     },
     {
       "id": "phrase-food_eating-please-pass-the-salt-4-6",
@@ -621,10 +621,10 @@
       "category": "food_eating",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "request",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "request", "polite"]
     },
     {
       "id": "phrase-food_eating-what-s-for-dinner-7-9",
@@ -638,7 +638,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "question"]
     },
     {
       "id": "phrase-food_eating-this-tastes-delicious-7-9",
@@ -652,7 +652,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "statement"]
     },
     {
       "id": "phrase-food_eating-may-i-have-some-juice-7-9",
@@ -666,7 +666,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "question"]
     },
     {
       "id": "phrase-food_eating-i-don-t-like-spicy-food-7-9",
@@ -680,7 +680,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "statement"]
     },
     {
       "id": "phrase-food_eating-can-i-have-a-snack-7-9",
@@ -694,7 +694,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "question"]
     },
     {
       "id": "phrase-food_eating-let-s-wash-our-hands-first-7-9",
@@ -705,10 +705,10 @@
       "category": "food_eating",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "invitation"]
     },
     {
       "id": "phrase-food_eating-i-d-like-some-rice-please-7-9",
@@ -722,7 +722,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "statement", "polite"]
     },
     {
       "id": "phrase-food_eating-the-soup-is-hot-7-9",
@@ -736,7 +736,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "statement"]
     },
     {
       "id": "phrase-food_eating-i-helped-make-lunch-7-9",
@@ -750,7 +750,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "statement", "help"]
     },
     {
       "id": "phrase-food_eating-thank-you-for-the-meal-7-9",
@@ -764,7 +764,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "statement", "polite"]
     },
     {
       "id": "phrase-food_eating-what-would-you-like-to-order-10-12",
@@ -778,7 +778,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "question"]
     },
     {
       "id": "phrase-food_eating-could-i-see-the-menu-please-10-12",
@@ -792,7 +792,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "question", "polite"]
     },
     {
       "id": "phrase-food_eating-i-m-allergic-to-peanuts-10-12",
@@ -803,10 +803,10 @@
       "category": "food_eating",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "introduction"]
     },
     {
       "id": "phrase-food_eating-the-food-was-absolutely-delicious-10-12",
@@ -820,7 +820,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "statement"]
     },
     {
       "id": "phrase-food_eating-let-s-share-a-dessert-10-12",
@@ -831,10 +831,10 @@
       "category": "food_eating",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "invitation"]
     },
     {
       "id": "phrase-food_eating-i-prefer-vegetables-to-meat-10-12",
@@ -848,7 +848,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "statement"]
     },
     {
       "id": "phrase-food_eating-could-we-have-the-bill-please-10-12",
@@ -862,7 +862,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "question", "polite"]
     },
     {
       "id": "phrase-food_eating-i-m-trying-to-eat-more-healthily-10-12",
@@ -873,10 +873,10 @@
       "category": "food_eating",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "introduction"]
     },
     {
       "id": "phrase-food_eating-would-you-like-to-try-some-10-12",
@@ -890,7 +890,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "question"]
     },
     {
       "id": "phrase-food_eating-this-restaurant-is-really-popular-10-12",
@@ -904,7 +904,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["food_eating"]
+      "tags": ["food_eating", "statement"]
     }
   ]
 }

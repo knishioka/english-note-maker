@@ -521,10 +521,10 @@
       "category": "travel",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "introduction"]
     },
     {
       "id": "phrase-travel-where-is-the-train-4-6",
@@ -538,7 +538,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "question"]
     },
     {
       "id": "phrase-travel-i-like-the-airplane-4-6",
@@ -552,7 +552,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "statement"]
     },
     {
       "id": "phrase-travel-let-s-go-to-the-beach-4-6",
@@ -563,10 +563,10 @@
       "category": "travel",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "invitation"]
     },
     {
       "id": "phrase-travel-i-see-a-big-bus-4-6",
@@ -580,7 +580,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "statement"]
     },
     {
       "id": "phrase-travel-i-want-to-go-home-4-6",
@@ -594,7 +594,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "statement"]
     },
     {
       "id": "phrase-travel-look-at-the-map-4-6",
@@ -608,7 +608,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "statement"]
     },
     {
       "id": "phrase-travel-i-have-my-ticket-4-6",
@@ -622,7 +622,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "statement"]
     },
     {
       "id": "phrase-travel-the-car-is-fast-4-6",
@@ -636,7 +636,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "statement"]
     },
     {
       "id": "phrase-travel-which-way-is-the-station-7-9",
@@ -650,7 +650,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "question"]
     },
     {
       "id": "phrase-travel-how-much-is-the-ticket-7-9",
@@ -664,7 +664,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "question"]
     },
     {
       "id": "phrase-travel-we-are-going-to-the-zoo-7-9",
@@ -675,10 +675,10 @@
       "category": "travel",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "introduction"]
     },
     {
       "id": "phrase-travel-let-s-take-the-next-bus-7-9",
@@ -689,10 +689,10 @@
       "category": "travel",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "invitation"]
     },
     {
       "id": "phrase-travel-i-packed-my-suitcase-7-9",
@@ -706,7 +706,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "statement"]
     },
     {
       "id": "phrase-travel-where-is-the-bathroom-7-9",
@@ -720,7 +720,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "question"]
     },
     {
       "id": "phrase-travel-the-train-is-late-7-9",
@@ -734,7 +734,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "statement"]
     },
     {
       "id": "phrase-travel-can-i-sit-by-the-window-7-9",
@@ -748,7 +748,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "question"]
     },
     {
       "id": "phrase-travel-we-arrived-at-the-hotel-7-9",
@@ -762,7 +762,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "statement"]
     },
     {
       "id": "phrase-travel-don-t-forget-your-passport-7-9",
@@ -773,10 +773,10 @@
       "category": "travel",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "request",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "request"]
     },
     {
       "id": "phrase-travel-could-you-tell-me-the-way-to-the-museum-10-12",
@@ -790,7 +790,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "question"]
     },
     {
       "id": "phrase-travel-what-time-does-the-train-leave-10-12",
@@ -804,7 +804,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "question"]
     },
     {
       "id": "phrase-travel-i-would-like-to-book-a-ticket-10-12",
@@ -815,10 +815,10 @@
       "category": "travel",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "response"]
     },
     {
       "id": "phrase-travel-we-need-to-transfer-at-the-next-station-10-12",
@@ -832,7 +832,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "statement"]
     },
     {
       "id": "phrase-travel-is-there-a-bus-to-the-airport-10-12",
@@ -846,7 +846,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "question"]
     },
     {
       "id": "phrase-travel-how-long-does-the-trip-take-10-12",
@@ -860,7 +860,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "question"]
     },
     {
       "id": "phrase-travel-excuse-me-is-this-seat-taken-10-12",
@@ -874,7 +874,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "question"]
     },
     {
       "id": "phrase-travel-we-got-lost-on-the-way-10-12",
@@ -888,7 +888,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "statement"]
     },
     {
       "id": "phrase-travel-let-s-check-the-timetable-10-12",
@@ -899,10 +899,10 @@
       "category": "travel",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "invitation"]
     },
     {
       "id": "phrase-travel-i-d-like-a-window-seat-please-10-12",
@@ -916,7 +916,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["travel"]
+      "tags": ["travel", "statement", "polite"]
     }
   ]
 }

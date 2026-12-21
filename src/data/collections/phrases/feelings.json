@@ -521,10 +521,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["feelings", "statement"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-im-bored-4-6",
@@ -535,10 +535,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["feelings", "statement"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-im-proud-of-you-4-6",
@@ -549,10 +549,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["feelings", "statement"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-miss-you-4-6",
@@ -566,7 +566,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["feelings", "statement"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-im-feeling-anxious-about-the-t-7-9",
@@ -577,10 +577,10 @@
       "category": "feelings",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["feelings", "statement"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-im-relieved-that-its-over-7-9",
@@ -591,10 +591,10 @@
       "category": "feelings",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["feelings", "statement"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-im-disappointed-with-the-resul-7-9",
@@ -605,10 +605,10 @@
       "category": "feelings",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["feelings", "statement"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-im-confused-about-what-to-do-7-9",
@@ -619,10 +619,10 @@
       "category": "feelings",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["feelings", "statement"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-im-grateful-for-your-help-7-9",
@@ -633,10 +633,10 @@
       "category": "feelings",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["feelings", "statement"]
+      "tags": ["feelings", "introduction", "help", "emotion"]
     },
     {
       "id": "phrase-feelings-im-annoyed-by-the-noise-7-9",
@@ -647,10 +647,10 @@
       "category": "feelings",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["feelings", "statement"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-im-overwhelmed-with-all-the-wo-10-12",
@@ -661,10 +661,10 @@
       "category": "feelings",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["feelings", "statement"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-im-feeling-motivated-today-10-12",
@@ -675,10 +675,10 @@
       "category": "feelings",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["feelings", "statement"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-im-nostalgic-about-my-childhoo-10-12",
@@ -689,10 +689,10 @@
       "category": "feelings",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["feelings", "statement"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-im-uncertain-about-my-future-10-12",
@@ -703,10 +703,10 @@
       "category": "feelings",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["feelings", "statement"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-feel-accomplished-10-12",
@@ -720,7 +720,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["feelings", "statement"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-im-torn-between-two-options-10-12",
@@ -731,10 +731,10 @@
       "category": "feelings",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["feelings", "statement"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-happy-4-6",
@@ -745,10 +745,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-sad-4-6",
@@ -759,10 +759,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-sleepy-4-6",
@@ -773,10 +773,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-hungry-4-6",
@@ -787,10 +787,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-angry-4-6",
@@ -801,10 +801,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-scared-4-6",
@@ -815,10 +815,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-tired-4-6",
@@ -829,10 +829,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-feel-good-4-6",
@@ -846,7 +846,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-i-love-you-4-6-2",
@@ -860,7 +860,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-excited-4-6",
@@ -871,10 +871,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-surprised-4-6",
@@ -885,10 +885,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-feel-sick-4-6",
@@ -902,7 +902,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-shy-4-6",
@@ -913,10 +913,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"],
+      "tags": ["feelings", "introduction", "emotion"],
       "revision": 2
     },
     {
@@ -928,10 +928,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-hot-4-6",
@@ -942,10 +942,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-bored-4-6",
@@ -956,10 +956,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-proud-4-6",
@@ -970,10 +970,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-feel-better-4-6",
@@ -987,7 +987,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-that-is-fun-4-6",
@@ -998,10 +998,10 @@
       "category": "feelings",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "response", "emotion"]
     },
     {
       "id": "phrase-feelings-i-feel-nervous-about-the-test-7-9",
@@ -1015,7 +1015,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"],
+      "tags": ["feelings", "statement", "emotion"],
       "revision": 2
     },
     {
@@ -1027,10 +1027,10 @@
       "category": "feelings",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-feel-lonely-sometimes-7-9",
@@ -1044,7 +1044,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-excited-about-the-trip-7-9",
@@ -1055,10 +1055,10 @@
       "category": "feelings",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-disappointed-with-my-score-7-9",
@@ -1069,10 +1069,10 @@
       "category": "feelings",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-that-makes-me-happy-7-9",
@@ -1086,7 +1086,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-i-feel-embarrassed-7-9",
@@ -1100,7 +1100,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-grateful-for-your-help-7-9",
@@ -1111,10 +1111,10 @@
       "category": "feelings",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "help", "emotion"]
     },
     {
       "id": "phrase-feelings-i-feel-relaxed-at-home-7-9",
@@ -1128,7 +1128,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-curious-about-it-7-9",
@@ -1139,10 +1139,10 @@
       "category": "feelings",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-that-was-scary-7-9",
@@ -1156,7 +1156,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-thankful-for-my-family-7-9",
@@ -1167,10 +1167,10 @@
       "category": "feelings",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "polite", "emotion"]
     },
     {
       "id": "phrase-feelings-i-feel-calm-now-7-9",
@@ -1184,7 +1184,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-happy-to-see-you-7-9",
@@ -1195,10 +1195,10 @@
       "category": "feelings",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-feel-anxious-before-a-presentation-10-12",
@@ -1212,7 +1212,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-frustrated-with-this-problem-10-12",
@@ -1223,10 +1223,10 @@
       "category": "feelings",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-feel-confident-about-the-exam-10-12",
@@ -1240,7 +1240,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-proud-of-my-achievement-10-12",
@@ -1251,10 +1251,10 @@
       "category": "feelings",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-feel-overwhelmed-with-homework-10-12",
@@ -1268,7 +1268,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion", "study"]
     },
     {
       "id": "phrase-feelings-i-am-satisfied-with-the-result-10-12",
@@ -1279,10 +1279,10 @@
       "category": "feelings",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-grateful-for-this-opportunity-10-12",
@@ -1293,10 +1293,10 @@
       "category": "feelings",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-that-news-made-me-really-happy-10-12",
@@ -1310,7 +1310,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-i-feel-motivated-to-do-my-best-10-12",
@@ -1324,7 +1324,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-a-little-homesick-10-12",
@@ -1335,10 +1335,10 @@
       "category": "feelings",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-feel-comfortable-around-my-friends-10-12",
@@ -1352,7 +1352,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-hopeful-about-the-future-10-12",
@@ -1363,10 +1363,10 @@
       "category": "feelings",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     },
     {
       "id": "phrase-feelings-i-felt-relieved-after-the-test-10-12",
@@ -1380,7 +1380,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "statement", "emotion"]
     },
     {
       "id": "phrase-feelings-i-am-sympathetic-toward-them-10-12",
@@ -1391,10 +1391,10 @@
       "category": "feelings",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["feelings"]
+      "tags": ["feelings", "introduction", "emotion"]
     }
   ]
 }

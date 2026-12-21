@@ -20,7 +20,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "statement", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-thank-you-very-much-4-6",
@@ -34,7 +34,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "statement", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-im-sorry-4-6",
@@ -45,10 +45,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "introduction"]
     },
     {
       "id": "phrase-apologizing_thanking-sorry-4-6",
@@ -59,10 +59,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "exclamation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "exclamation"]
     },
     {
       "id": "phrase-apologizing_thanking-thats-okay-4-6",
@@ -73,10 +73,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "response"]
     },
     {
       "id": "phrase-apologizing_thanking-youre-welcome-4-6",
@@ -104,7 +104,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "statement", "polite", "help"]
     },
     {
       "id": "phrase-apologizing_thanking-i-didnt-mean-to-4-6",
@@ -143,10 +143,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "response"]
     },
     {
       "id": "phrase-apologizing_thanking-thanks-for-the-gift-4-6",
@@ -160,7 +160,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "statement", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-i-forgive-you-4-6",
@@ -216,7 +216,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "statement", "polite", "help"]
     },
     {
       "id": "phrase-apologizing_thanking-im-sorry-for-the-trouble-7-9",
@@ -227,10 +227,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "introduction"]
     },
     {
       "id": "phrase-apologizing_thanking-that-was-very-kind-of-you-7-9",
@@ -273,7 +273,7 @@
       "pattern": "request",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "request"]
+      "tags": ["apologizing_thanking", "request", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-dont-worry-about-it-7-9",
@@ -298,10 +298,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "response"]
     },
     {
       "id": "phrase-apologizing_thanking-thank-you-for-understanding-7-9",
@@ -315,7 +315,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "statement", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-i-owe-you-one-7-9",
@@ -368,10 +368,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "response", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-please-accept-my-apology-10-12",
@@ -385,7 +385,7 @@
       "pattern": "request",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "request"]
+      "tags": ["apologizing_thanking", "request", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-im-grateful-for-your-support-10-12",
@@ -396,10 +396,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "introduction"]
     },
     {
       "id": "phrase-apologizing_thanking-i-take-full-responsibility-10-12",
@@ -452,10 +452,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "introduction"]
     },
     {
       "id": "phrase-apologizing_thanking-thank-you-for-your-patience-10-12",
@@ -469,7 +469,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "statement", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-i-hope-you-can-forgive-me-10-12",
@@ -494,10 +494,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["apologizing_thanking", "statement"]
+      "tags": ["apologizing_thanking", "introduction"]
     },
     {
       "id": "phrase-apologizing_thanking-words-cannot-express-my-gratit-10-12",
@@ -525,7 +525,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement"]
     },
     {
       "id": "phrase-apologizing_thanking-thanks-a-lot-4-6",
@@ -539,7 +539,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-excuse-me-4-6",
@@ -553,7 +553,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement"]
     },
     {
       "id": "phrase-apologizing_thanking-i-m-sorry-it-was-my-mistake-4-6",
@@ -564,10 +564,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "introduction"]
     },
     {
       "id": "phrase-apologizing_thanking-thank-you-for-helping-4-6",
@@ -581,7 +581,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement", "polite", "help"]
     },
     {
       "id": "phrase-apologizing_thanking-thank-you-for-your-help-7-9",
@@ -595,7 +595,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement", "polite", "help"]
     },
     {
       "id": "phrase-apologizing_thanking-i-m-sorry-i-m-late-7-9",
@@ -606,10 +606,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "introduction"]
     },
     {
       "id": "phrase-apologizing_thanking-i-didn-t-mean-to-do-that-7-9",
@@ -623,7 +623,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement"]
     },
     {
       "id": "phrase-apologizing_thanking-thanks-for-waiting-7-9",
@@ -637,7 +637,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-i-apologize-for-the-mistake-7-9",
@@ -651,7 +651,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement"]
     },
     {
       "id": "phrase-apologizing_thanking-thank-you-for-the-gift-7-9",
@@ -665,7 +665,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-i-m-really-sorry-7-9",
@@ -676,10 +676,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "introduction"]
     },
     {
       "id": "phrase-apologizing_thanking-it-is-very-kind-of-you-7-9",
@@ -690,10 +690,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "response"]
     },
     {
       "id": "phrase-apologizing_thanking-thank-you-for-inviting-me-7-9",
@@ -707,7 +707,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-thank-you-so-much-for-everything-10-12",
@@ -721,7 +721,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-i-sincerely-apologize-for-the-trouble-10-12",
@@ -735,7 +735,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement"]
     },
     {
       "id": "phrase-apologizing_thanking-i-really-appreciate-your-help-10-12",
@@ -749,7 +749,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement", "help"]
     },
     {
       "id": "phrase-apologizing_thanking-i-m-sorry-for-the-misunderstanding-10-12",
@@ -760,10 +760,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "introduction"]
     },
     {
       "id": "phrase-apologizing_thanking-i-owe-you-an-apology-10-12",
@@ -777,7 +777,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement"]
     },
     {
       "id": "phrase-apologizing_thanking-i-am-grateful-for-your-support-10-12",
@@ -788,10 +788,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "introduction"]
     },
     {
       "id": "phrase-apologizing_thanking-thanks-for-understanding-10-12",
@@ -805,7 +805,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-thanks-4-6",
@@ -819,7 +819,7 @@
       "pattern": "exclamation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "exclamation", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-sorry-i-broke-it-4-6",
@@ -833,7 +833,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement"]
     },
     {
       "id": "phrase-apologizing_thanking-thank-you-mom-4-6",
@@ -847,7 +847,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-sorry-my-bad-4-6",
@@ -861,7 +861,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement"]
     },
     {
       "id": "phrase-apologizing_thanking-i-really-appreciate-it-10-12",
@@ -875,7 +875,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement"]
     },
     {
       "id": "phrase-apologizing_thanking-thank-you-for-everything-you-did-10-12",
@@ -889,7 +889,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "statement", "polite"]
     },
     {
       "id": "phrase-apologizing_thanking-i-m-terribly-sorry-about-that-10-12",
@@ -900,10 +900,10 @@
       "category": "apologizing_thanking",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["apologizing_thanking"]
+      "tags": ["apologizing_thanking", "introduction"]
     }
   ]
 }
