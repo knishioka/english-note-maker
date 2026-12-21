@@ -141,7 +141,7 @@ function extractFocusWords(english) {
   return focusWords;
 }
 
-function inferPattern(english) {
+export function inferPattern(english) {
   const trimmed = english.trim();
   const lower = trimmed.toLowerCase();
 
@@ -175,7 +175,7 @@ function inferPattern(english) {
   return 'statement';
 }
 
-function inferTags(category, english, pattern) {
+export function inferTags(category, english, pattern) {
   const tags = new Set([category]);
   const lower = english.toLowerCase();
 

@@ -17,10 +17,10 @@
       "category": "making_plans",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["making_plans", "statement"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-lets-go-to-the-park-4-6",
@@ -31,10 +31,10 @@
       "category": "making_plans",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["making_plans", "statement"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-do-you-want-to-come-4-6",
@@ -87,10 +87,10 @@
       "category": "making_plans",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["making_plans", "statement"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-are-you-ready-4-6",
@@ -143,10 +143,10 @@
       "category": "making_plans",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["making_plans", "statement"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-can-i-come-too-4-6",
@@ -157,10 +157,10 @@
       "category": "making_plans",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "request",
+      "pattern": "question",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["making_plans", "request"]
+      "tags": ["making_plans", "question"]
     },
     {
       "id": "phrase-making_plans-lets-do-it-again-4-6",
@@ -171,10 +171,10 @@
       "category": "making_plans",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["making_plans", "statement"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-are-you-free-this-weekend-7-9",
@@ -199,10 +199,10 @@
       "category": "making_plans",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["making_plans", "statement"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-what-time-should-we-meet-7-9",
@@ -269,10 +269,10 @@
       "category": "making_plans",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "exclamation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["making_plans", "statement"]
+      "tags": ["making_plans", "exclamation"]
     },
     {
       "id": "phrase-making_plans-sorry-i-cant-make-it-7-9",
@@ -297,10 +297,10 @@
       "category": "making_plans",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "request",
+      "pattern": "question",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["making_plans", "request"]
+      "tags": ["making_plans", "question"]
     },
     {
       "id": "phrase-making_plans-ill-check-my-schedule-7-9",
@@ -325,10 +325,10 @@
       "category": "making_plans",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["making_plans", "statement"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-im-looking-forward-to-it-7-9",
@@ -339,10 +339,10 @@
       "category": "making_plans",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["making_plans", "statement"]
+      "tags": ["making_plans", "introduction"]
     },
     {
       "id": "phrase-making_plans-when-would-be-convenient-for-y-10-12",
@@ -367,10 +367,10 @@
       "category": "making_plans",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["making_plans", "statement"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-id-like-to-propose-a-plan-10-12",
@@ -451,10 +451,10 @@
       "category": "making_plans",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "request",
+      "pattern": "question",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["making_plans", "request"]
+      "tags": ["making_plans", "question"]
     },
     {
       "id": "phrase-making_plans-ill-confirm-the-details-later-10-12",
@@ -479,10 +479,10 @@
       "category": "making_plans",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["making_plans", "statement"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-i-need-to-coordinate-with-othe-10-12",
@@ -524,7 +524,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "question"]
     },
     {
       "id": "phrase-making_plans-i-want-to-play-tomorrow-4-6",
@@ -538,7 +538,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "statement"]
     },
     {
       "id": "phrase-making_plans-let-s-have-fun-4-6",
@@ -549,10 +549,10 @@
       "category": "making_plans",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-see-you-later-4-6",
@@ -566,7 +566,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "statement"]
     },
     {
       "id": "phrase-making_plans-let-s-meet-here-4-6",
@@ -577,10 +577,10 @@
       "category": "making_plans",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-do-you-want-to-play-4-6",
@@ -594,7 +594,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "question"]
     },
     {
       "id": "phrase-making_plans-let-s-go-now-4-6",
@@ -605,10 +605,10 @@
       "category": "making_plans",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-come-with-me-4-6",
@@ -622,7 +622,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "statement"]
     },
     {
       "id": "phrase-making_plans-let-s-meet-at-the-park-7-9",
@@ -633,10 +633,10 @@
       "category": "making_plans",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-do-you-want-to-come-to-my-house-7-9",
@@ -650,7 +650,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "question"]
     },
     {
       "id": "phrase-making_plans-let-s-play-soccer-after-school-7-9",
@@ -661,10 +661,10 @@
       "category": "making_plans",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-can-we-do-it-tomorrow-7-9",
@@ -678,7 +678,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "question"]
     },
     {
       "id": "phrase-making_plans-i-will-see-you-at-three-7-9",
@@ -689,10 +689,10 @@
       "category": "making_plans",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "response"]
     },
     {
       "id": "phrase-making_plans-let-s-make-a-plan-7-9",
@@ -703,10 +703,10 @@
       "category": "making_plans",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-do-you-want-to-join-us-7-9",
@@ -720,7 +720,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "question"]
     },
     {
       "id": "phrase-making_plans-let-s-go-together-7-9",
@@ -731,10 +731,10 @@
       "category": "making_plans",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-are-you-free-on-saturday-afternoon-10-12",
@@ -748,7 +748,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "question"]
     },
     {
       "id": "phrase-making_plans-let-s-decide-where-to-meet-10-12",
@@ -759,10 +759,10 @@
       "category": "making_plans",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-how-about-meeting-at-the-station-at-noon-10-12",
@@ -776,7 +776,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "question"]
     },
     {
       "id": "phrase-making_plans-we-should-plan-this-in-advance-10-12",
@@ -790,7 +790,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "statement"]
     },
     {
       "id": "phrase-making_plans-do-you-want-to-study-together-this-weeke-10-12",
@@ -804,7 +804,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "question"]
     },
     {
       "id": "phrase-making_plans-let-s-schedule-it-for-next-week-10-12",
@@ -815,10 +815,10 @@
       "category": "making_plans",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "invitation"]
     },
     {
       "id": "phrase-making_plans-i-will-let-you-know-the-details-later-10-12",
@@ -829,10 +829,10 @@
       "category": "making_plans",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "response"]
     },
     {
       "id": "phrase-making_plans-can-we-change-the-time-to-four-10-12",
@@ -846,7 +846,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "question"]
     },
     {
       "id": "phrase-making_plans-what-should-we-do-this-weekend-10-12",
@@ -860,7 +860,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "question"]
     },
     {
       "id": "phrase-making_plans-let-s-confirm-the-plan-tomorrow-10-12",
@@ -871,10 +871,10 @@
       "category": "making_plans",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["making_plans"]
+      "tags": ["making_plans", "invitation"]
     }
   ]
 }

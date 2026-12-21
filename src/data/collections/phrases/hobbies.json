@@ -202,7 +202,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["hobbies", "statement"]
+      "tags": ["hobbies", "statement", "preference"]
     },
     {
       "id": "phrase-hobbies-i-enjoy-reading-comic-books-7-9",
@@ -269,10 +269,10 @@
       "category": "hobbies",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["hobbies", "statement"]
+      "tags": ["hobbies", "introduction"]
     },
     {
       "id": "phrase-hobbies-i-like-building-model-kits-7-9",
@@ -297,10 +297,10 @@
       "category": "hobbies",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["hobbies", "statement"]
+      "tags": ["hobbies", "introduction"]
     },
     {
       "id": "phrase-hobbies-i-enjoy-camping-with-my-family-7-9",
@@ -367,10 +367,10 @@
       "category": "hobbies",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["hobbies", "statement"]
+      "tags": ["hobbies", "introduction"]
     },
     {
       "id": "phrase-hobbies-ive-been-playing-basketball-fo-10-12",
@@ -395,10 +395,10 @@
       "category": "hobbies",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["hobbies", "statement"]
+      "tags": ["hobbies", "introduction"]
     },
     {
       "id": "phrase-hobbies-i-like-creating-videos-for-soc-10-12",
@@ -428,7 +428,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["hobbies", "statement"]
+      "tags": ["hobbies", "statement", "help"]
     },
     {
       "id": "phrase-hobbies-im-a-member-of-the-art-club-10-12",
@@ -439,10 +439,10 @@
       "category": "hobbies",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["hobbies", "statement"]
+      "tags": ["hobbies", "introduction"]
     },
     {
       "id": "phrase-hobbies-i-enjoy-learning-new-languages-10-12",
@@ -512,7 +512,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["hobbies", "statement"]
+      "tags": ["hobbies", "statement", "help", "preference"]
     },
     {
       "id": "phrase-hobbies-i-like-to-draw-4-6",
@@ -526,7 +526,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-like-to-sing-4-6",
@@ -540,7 +540,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-like-to-dance-4-6",
@@ -554,7 +554,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-like-soccer-4-6",
@@ -568,7 +568,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-ride-my-bike-4-6",
@@ -582,7 +582,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-like-to-run-4-6",
@@ -596,7 +596,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-watch-cartoons-4-6",
@@ -610,7 +610,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-my-hobby-is-reading-7-9",
@@ -624,7 +624,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement", "preference"]
     },
     {
       "id": "phrase-hobbies-i-like-playing-video-games-7-9",
@@ -638,7 +638,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-collect-stickers-7-9",
@@ -652,7 +652,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-practice-the-piano-7-9",
@@ -666,7 +666,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement", "study"]
     },
     {
       "id": "phrase-hobbies-i-like-swimming-7-9",
@@ -680,7 +680,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-play-baseball-on-weekends-7-9",
@@ -694,7 +694,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-enjoy-painting-7-9",
@@ -708,7 +708,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-like-riding-my-bike-7-9",
@@ -722,7 +722,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-what-do-you-like-to-do-7-9",
@@ -736,7 +736,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "question"]
     },
     {
       "id": "phrase-hobbies-i-take-dance-lessons-7-9",
@@ -750,7 +750,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-my-favorite-hobby-is-photography-10-12",
@@ -764,7 +764,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement", "preference"]
     },
     {
       "id": "phrase-hobbies-i-enjoy-playing-the-guitar-in-my-free-ti-10-12",
@@ -778,7 +778,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-have-been-collecting-coins-for-years-10-12",
@@ -792,7 +792,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-like-building-models-10-12",
@@ -806,7 +806,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-practice-calligraphy-every-week-10-12",
@@ -834,7 +834,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement", "preference"]
     },
     {
       "id": "phrase-hobbies-i-play-in-the-school-band-10-12",
@@ -848,7 +848,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-love-hiking-in-the-mountains-10-12",
@@ -862,7 +862,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-what-kind-of-music-do-you-like-10-12",
@@ -876,7 +876,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "question"]
     },
     {
       "id": "phrase-hobbies-i-spend-my-weekends-drawing-comics-10-12",
@@ -890,7 +890,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-like-to-jump-4-6",
@@ -904,7 +904,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-play-tag-4-6",
@@ -918,7 +918,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-play-hide-and-seek-4-6",
@@ -932,7 +932,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-like-building-sandcastles-4-6",
@@ -946,7 +946,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     },
     {
       "id": "phrase-hobbies-i-like-to-skip-4-6",
@@ -960,7 +960,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["hobbies"]
+      "tags": ["hobbies", "statement"]
     }
   ]
 }

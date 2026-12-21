@@ -345,7 +345,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["family", "statement"]
+      "tags": ["family", "statement", "help"]
     },
     {
       "id": "phrase-family-could-you-tell-me-about-your-f-10-12",
@@ -370,10 +370,10 @@
       "category": "family",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["family", "statement"]
+      "tags": ["family", "introduction"]
     },
     {
       "id": "phrase-family-my-family-has-three-generation-10-12",
@@ -529,7 +529,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-i-love-my-mom-4-6",
@@ -543,7 +543,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-i-love-my-dad-4-6",
@@ -557,7 +557,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-i-have-a-baby-sister-4-6",
@@ -571,7 +571,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-my-grandpa-is-kind-4-6",
@@ -585,7 +585,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-my-grandma-is-nice-4-6",
@@ -599,7 +599,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-we-eat-together-4-6",
@@ -613,7 +613,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-i-hug-my-mom-4-6",
@@ -627,7 +627,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-my-brother-is-big-4-6",
@@ -641,7 +641,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"],
+      "tags": ["family", "statement"],
       "legacyEnglish": ["My brother is big."],
       "revision": 2
     },
@@ -657,7 +657,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-my-family-has-four-people-7-9",
@@ -671,7 +671,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-my-grandparents-live-nearby-7-9",
@@ -685,7 +685,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-we-watch-movies-together-7-9",
@@ -699,7 +699,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-my-sister-and-i-share-a-room-7-9",
@@ -713,7 +713,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"],
+      "tags": ["family", "statement"],
       "legacyEnglish": ["My sister and I share a room."],
       "revision": 2
     },
@@ -729,7 +729,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-i-love-my-whole-family-7-9",
@@ -743,7 +743,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-we-go-on-trips-together-7-9",
@@ -757,7 +757,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-my-mom-reads-me-stories-7-9",
@@ -771,7 +771,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-my-cousin-is-my-best-friend-7-9",
@@ -785,7 +785,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-there-are-five-people-in-my-family-10-12",
@@ -799,7 +799,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-my-parents-both-work-hard-10-12",
@@ -813,7 +813,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-i-respect-my-grandparents-a-lot-10-12",
@@ -827,7 +827,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-we-have-dinner-together-every-night-10-12",
@@ -841,7 +841,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-my-older-brother-helps-me-study-10-12",
@@ -855,7 +855,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement", "help"]
     },
     {
       "id": "phrase-family-we-celebrate-birthdays-as-a-family-10-12",
@@ -869,7 +869,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-my-family-always-supports-me-10-12",
@@ -883,7 +883,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-we-visit-our-relatives-every-summer-10-12",
@@ -897,7 +897,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     },
     {
       "id": "phrase-family-i-am-the-youngest-in-my-family-10-12",
@@ -908,10 +908,10 @@
       "category": "family",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "introduction"]
     },
     {
       "id": "phrase-family-my-family-means-everything-to-me-10-12",
@@ -925,7 +925,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["family"]
+      "tags": ["family", "statement"]
     }
   ]
 }

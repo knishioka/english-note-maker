@@ -17,10 +17,10 @@
       "category": "weather",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["weather", "statement"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-its-rainy-today-4-6",
@@ -31,10 +31,10 @@
       "category": "weather",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["weather", "statement"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-its-cloudy-4-6",
@@ -45,10 +45,10 @@
       "category": "weather",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["weather", "statement"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-its-hot-today-4-6",
@@ -59,10 +59,10 @@
       "category": "weather",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["weather", "statement"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-its-cold-today-4-6",
@@ -73,10 +73,10 @@
       "category": "weather",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["weather", "statement"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-i-like-sunny-days-4-6",
@@ -115,10 +115,10 @@
       "category": "weather",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["weather", "statement"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-look-at-the-rainbow-4-6",
@@ -129,10 +129,10 @@
       "category": "weather",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "exclamation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["weather", "statement"]
+      "tags": ["weather", "exclamation"]
     },
     {
       "id": "phrase-weather-the-wind-is-strong-4-6",
@@ -157,10 +157,10 @@
       "category": "weather",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["weather", "statement"]
+      "tags": ["weather", "invitation"]
     },
     {
       "id": "phrase-weather-i-like-spring-4-6",
@@ -257,10 +257,10 @@
       "category": "weather",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["weather", "statement"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-summer-is-my-favorite-season-7-9",
@@ -274,7 +274,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["weather", "statement"]
+      "tags": ["weather", "statement", "preference"]
     },
     {
       "id": "phrase-weather-its-too-humid-today-7-9",
@@ -285,10 +285,10 @@
       "category": "weather",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["weather", "statement"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-there-was-a-thunderstorm-last--7-9",
@@ -384,10 +384,10 @@
       "category": "weather",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["weather", "statement"]
+      "tags": ["weather", "introduction"]
     },
     {
       "id": "phrase-weather-the-rainy-season-has-started-10-12",
@@ -524,10 +524,10 @@
       "category": "weather",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-it-is-raining-4-6",
@@ -538,10 +538,10 @@
       "category": "weather",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-it-is-cold-4-6",
@@ -552,10 +552,10 @@
       "category": "weather",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-it-is-hot-4-6",
@@ -566,10 +566,10 @@
       "category": "weather",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-it-is-windy-4-6",
@@ -580,10 +580,10 @@
       "category": "weather",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-i-see-snow-4-6",
@@ -597,7 +597,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "statement"]
     },
     {
       "id": "phrase-weather-the-sky-is-blue-4-6",
@@ -611,7 +611,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "statement"]
     },
     {
       "id": "phrase-weather-take-an-umbrella-4-6",
@@ -625,7 +625,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "statement"]
     },
     {
       "id": "phrase-weather-it-is-cloudy-4-6",
@@ -636,10 +636,10 @@
       "category": "weather",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-what-s-the-weather-today-7-9",
@@ -653,7 +653,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "question"]
     },
     {
       "id": "phrase-weather-it-might-rain-later-7-9",
@@ -667,7 +667,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "statement"]
     },
     {
       "id": "phrase-weather-it-s-very-hot-outside-7-9",
@@ -678,10 +678,10 @@
       "category": "weather",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-we-can-t-play-because-of-the-rain-7-9",
@@ -695,7 +695,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "statement", "reasoning"]
     },
     {
       "id": "phrase-weather-the-wind-is-strong-today-7-9",
@@ -709,7 +709,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "statement"]
     },
     {
       "id": "phrase-weather-it-s-snowing-in-the-mountains-7-9",
@@ -720,10 +720,10 @@
       "category": "weather",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-don-t-forget-your-umbrella-7-9",
@@ -734,10 +734,10 @@
       "category": "weather",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "request",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "request"]
     },
     {
       "id": "phrase-weather-it-feels-chilly-this-morning-7-9",
@@ -751,7 +751,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "statement", "emotion"]
     },
     {
       "id": "phrase-weather-the-weather-is-nice-today-7-9",
@@ -765,7 +765,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "statement"]
     },
     {
       "id": "phrase-weather-i-hope-it-s-sunny-tomorrow-7-9",
@@ -779,7 +779,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "statement"]
     },
     {
       "id": "phrase-weather-the-forecast-says-it-will-rain-tomorrow-10-12",
@@ -793,7 +793,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "statement"]
     },
     {
       "id": "phrase-weather-it-s-been-really-humid-lately-10-12",
@@ -804,10 +804,10 @@
       "category": "weather",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-a-typhoon-is-coming-this-weekend-10-12",
@@ -821,7 +821,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "statement"]
     },
     {
       "id": "phrase-weather-the-temperature-dropped-suddenly-10-12",
@@ -835,7 +835,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "statement"]
     },
     {
       "id": "phrase-weather-it-looks-like-the-sky-is-clearing-up-10-12",
@@ -849,7 +849,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "statement"]
     },
     {
       "id": "phrase-weather-we-should-stay-inside-during-the-storm-10-12",
@@ -863,7 +863,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "statement"]
     },
     {
       "id": "phrase-weather-it-s-perfect-weather-for-a-picnic-10-12",
@@ -874,10 +874,10 @@
       "category": "weather",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "response"]
     },
     {
       "id": "phrase-weather-the-rainy-season-starts-in-june-10-12",
@@ -891,7 +891,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"],
+      "tags": ["weather", "statement"],
       "legacyEnglish": ["The rainy season starts in June."],
       "revision": 2
     },
@@ -907,7 +907,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["weather"]
+      "tags": ["weather", "statement"]
     }
   ]
 }

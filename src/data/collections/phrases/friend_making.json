@@ -537,10 +537,10 @@
       "category": "friend_making",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["friend_making", "statement"]
+      "tags": ["friend_making", "invitation"]
     },
     {
       "id": "phrase-friend_making-you-can-play-with-us-4-6",
@@ -565,10 +565,10 @@
       "category": "friend_making",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["friend_making", "statement"]
+      "tags": ["friend_making", "response"]
     },
     {
       "id": "phrase-friend_making-we-like-the-same-things-4-6",
@@ -593,10 +593,10 @@
       "category": "friend_making",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["friend_making", "statement"]
+      "tags": ["friend_making", "invitation"]
     },
     {
       "id": "phrase-friend_making-do-you-live-near-here-7-9",
@@ -663,10 +663,10 @@
       "category": "friend_making",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "request",
+      "pattern": "question",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["friend_making", "request"],
+      "tags": ["friend_making", "question"],
       "legacyEnglish": ["Can I add you on social media?"],
       "revision": 2
     },
@@ -780,7 +780,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "question"]
     },
     {
       "id": "phrase-friend_making-i-want-to-be-your-friend-4-6",
@@ -808,7 +808,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "question"]
     },
     {
       "id": "phrase-friend_making-you-are-my-friend-4-6",
@@ -822,7 +822,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "statement"]
     },
     {
       "id": "phrase-friend_making-do-you-want-to-share-4-6",
@@ -836,7 +836,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "question"]
     },
     {
       "id": "phrase-friend_making-come-and-play-4-6",
@@ -850,7 +850,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "statement"]
     },
     {
       "id": "phrase-friend_making-i-like-your-toy-4-6",
@@ -864,7 +864,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "statement"]
     },
     {
       "id": "phrase-friend_making-can-i-join-you-4-6",
@@ -878,7 +878,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "question"]
     },
     {
       "id": "phrase-friend_making-let-s-have-fun-together-4-6",
@@ -889,10 +889,10 @@
       "category": "friend_making",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "invitation"]
     },
     {
       "id": "phrase-friend_making-do-you-want-to-be-friends-7-9",
@@ -906,7 +906,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "question"]
     },
     {
       "id": "phrase-friend_making-can-i-sit-with-you-7-9",
@@ -920,7 +920,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "question"]
     },
     {
       "id": "phrase-friend_making-what-games-do-you-like-7-9",
@@ -934,7 +934,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "question"]
     },
     {
       "id": "phrase-friend_making-let-s-play-at-recess-7-9",
@@ -945,10 +945,10 @@
       "category": "friend_making",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "invitation"]
     },
     {
       "id": "phrase-friend_making-do-you-want-to-team-up-7-9",
@@ -962,7 +962,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "question"]
     },
     {
       "id": "phrase-friend_making-can-i-borrow-your-eraser-7-9",
@@ -976,7 +976,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "question"]
     },
     {
       "id": "phrase-friend_making-let-s-eat-lunch-together-7-9",
@@ -987,10 +987,10 @@
       "category": "friend_making",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "invitation"]
     },
     {
       "id": "phrase-friend_making-do-you-want-to-come-over-7-9",
@@ -1004,7 +1004,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "question"]
     },
     {
       "id": "phrase-friend_making-that-s-a-cool-backpack-7-9",
@@ -1015,10 +1015,10 @@
       "category": "friend_making",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "response"]
     },
     {
       "id": "phrase-friend_making-let-s-work-as-a-team-7-9",
@@ -1029,10 +1029,10 @@
       "category": "friend_making",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "invitation"]
     },
     {
       "id": "phrase-friend_making-can-i-play-too-7-9",
@@ -1046,7 +1046,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "question"]
     },
     {
       "id": "phrase-friend_making-want-to-walk-home-together-7-9",
@@ -1060,7 +1060,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "question"]
     },
     {
       "id": "phrase-friend_making-would-you-like-to-hang-out-sometime-10-12",
@@ -1074,7 +1074,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "question"]
     },
     {
       "id": "phrase-friend_making-do-you-want-to-join-our-group-10-12",
@@ -1088,7 +1088,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "question"]
     },
     {
       "id": "phrase-friend_making-let-s-exchange-contact-info-10-12",
@@ -1099,10 +1099,10 @@
       "category": "friend_making",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "invitation"]
     },
     {
       "id": "phrase-friend_making-what-do-you-like-to-do-for-fun-10-12",
@@ -1116,7 +1116,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"],
+      "tags": ["friend_making", "question"],
       "revision": 2
     },
     {
@@ -1131,7 +1131,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "question"]
     },
     {
       "id": "phrase-friend_making-you-can-count-on-me-10-12",
@@ -1145,7 +1145,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "statement"]
     },
     {
       "id": "phrase-friend_making-let-s-keep-in-touch-10-12",
@@ -1156,10 +1156,10 @@
       "category": "friend_making",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "invitation"]
     },
     {
       "id": "phrase-friend_making-it-s-nice-to-have-you-as-a-friend-10-12",
@@ -1170,10 +1170,10 @@
       "category": "friend_making",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "response"]
     },
     {
       "id": "phrase-friend_making-do-you-want-to-sit-together-at-lunch-10-12",
@@ -1187,7 +1187,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "question"]
     },
     {
       "id": "phrase-friend_making-we-should-hang-out-more-often-10-12",
@@ -1201,7 +1201,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["friend_making"]
+      "tags": ["friend_making", "statement"]
     }
   ]
 }

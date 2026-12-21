@@ -594,7 +594,7 @@
       "pattern": "question",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["school", "question"]
+      "tags": ["school", "question", "preference"]
     },
     {
       "id": "phrase-school-i-have-a-test-tomorrow-7-9",
@@ -647,10 +647,10 @@
       "category": "school",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["school", "statement"]
+      "tags": ["school", "introduction"]
     },
     {
       "id": "phrase-school-i-need-to-finish-my-project-7-9",
@@ -664,7 +664,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["school", "statement"]
+      "tags": ["school", "statement", "study"]
     },
     {
       "id": "phrase-school-im-preparing-for-the-entrance--10-12",
@@ -675,10 +675,10 @@
       "category": "school",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["school", "statement"]
+      "tags": ["school", "introduction"]
     },
     {
       "id": "phrase-school-our-school-festival-is-coming--10-12",
@@ -703,10 +703,10 @@
       "category": "school",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["school", "statement"]
+      "tags": ["school", "introduction"]
     },
     {
       "id": "phrase-school-we-have-a-presentation-next-we-10-12",
@@ -731,10 +731,10 @@
       "category": "school",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["school", "statement"],
+      "tags": ["school", "introduction"],
       "legacyEnglish": ["I'm thinking about which high school to attend."],
       "revision": 2
     },
@@ -764,7 +764,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-i-have-a-new-pencil-4-6",
@@ -778,7 +778,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-let-s-read-a-book-4-6",
@@ -789,10 +789,10 @@
       "category": "school",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "invitation"]
     },
     {
       "id": "phrase-school-i-can-count-to-ten-4-6",
@@ -803,10 +803,10 @@
       "category": "school",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "response"]
     },
     {
       "id": "phrase-school-may-i-have-some-paper-4-6",
@@ -820,7 +820,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "question"]
     },
     {
       "id": "phrase-school-it-is-time-for-lunch-4-6",
@@ -831,10 +831,10 @@
       "category": "school",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "response"]
     },
     {
       "id": "phrase-school-where-is-my-bag-4-6",
@@ -848,7 +848,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "question"]
     },
     {
       "id": "phrase-school-i-draw-a-picture-4-6",
@@ -862,7 +862,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-let-s-sing-a-song-4-6",
@@ -873,10 +873,10 @@
       "category": "school",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "invitation"]
     },
     {
       "id": "phrase-school-i-wash-my-hands-4-6",
@@ -890,7 +890,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-this-is-my-desk-4-6",
@@ -904,7 +904,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-i-have-a-red-crayon-4-6",
@@ -918,7 +918,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-can-i-play-outside-4-6",
@@ -932,7 +932,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "question"]
     },
     {
       "id": "phrase-school-i-share-my-toys-4-6",
@@ -946,7 +946,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-look-at-the-board-4-6",
@@ -960,7 +960,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-i-raise-my-hand-4-6",
@@ -974,7 +974,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-thank-you-teacher-4-6",
@@ -988,7 +988,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement", "polite"]
     },
     {
       "id": "phrase-school-i-like-recess-4-6",
@@ -1002,7 +1002,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-i-have-homework-today-7-9",
@@ -1016,7 +1016,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement", "study"]
     },
     {
       "id": "phrase-school-may-i-open-the-window-7-9",
@@ -1030,7 +1030,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "question"]
     },
     {
       "id": "phrase-school-let-s-line-up-please-7-9",
@@ -1041,10 +1041,10 @@
       "category": "school",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "invitation", "polite"]
     },
     {
       "id": "phrase-school-i-forgot-my-notebook-7-9",
@@ -1058,7 +1058,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-what-page-are-we-on-7-9",
@@ -1072,7 +1072,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "question"]
     },
     {
       "id": "phrase-school-i-finished-my-test-7-9",
@@ -1086,7 +1086,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-can-you-help-me-please-7-9",
@@ -1100,7 +1100,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "question", "polite", "help"]
     },
     {
       "id": "phrase-school-we-have-music-class-today-7-9",
@@ -1114,7 +1114,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-i-sit-next-to-my-friend-7-9",
@@ -1128,7 +1128,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-the-bell-is-ringing-7-9",
@@ -1142,7 +1142,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-i-cleaned-the-classroom-7-9",
@@ -1156,7 +1156,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-i-have-a-science-quiz-7-9",
@@ -1170,7 +1170,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-let-s-work-together-7-9",
@@ -1181,10 +1181,10 @@
       "category": "school",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "invitation"]
     },
     {
       "id": "phrase-school-i-borrowed-a-book-from-the-library-7-9",
@@ -1198,7 +1198,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-my-favorite-class-is-art-7-9",
@@ -1212,7 +1212,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement", "preference"]
     },
     {
       "id": "phrase-school-i-ate-lunch-with-my-friends-7-9",
@@ -1226,7 +1226,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-i-need-to-submit-my-report-by-friday-10-12",
@@ -1240,7 +1240,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-could-you-explain-this-problem-again-10-12",
@@ -1254,7 +1254,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "question"]
     },
     {
       "id": "phrase-school-we-are-preparing-for-the-school-festival-10-12",
@@ -1265,10 +1265,10 @@
       "category": "school",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "introduction"]
     },
     {
       "id": "phrase-school-i-joined-the-basketball-club-this-year-10-12",
@@ -1282,7 +1282,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-the-math-test-was-really-difficult-10-12",
@@ -1296,7 +1296,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"],
+      "tags": ["school", "statement"],
       "revision": 2
     },
     {
@@ -1311,7 +1311,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-our-class-is-going-on-a-field-trip-10-12",
@@ -1325,7 +1325,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-i-volunteered-to-be-the-class-leader-10-12",
@@ -1339,7 +1339,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-let-s-discuss-this-in-our-group-10-12",
@@ -1350,10 +1350,10 @@
       "category": "school",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "invitation",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "invitation"]
     },
     {
       "id": "phrase-school-i-take-notes-during-every-lesson-10-12",
@@ -1367,7 +1367,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-the-teacher-gave-us-a-lot-of-homework-10-12",
@@ -1381,7 +1381,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement", "study"]
     },
     {
       "id": "phrase-school-i-want-to-improve-my-grades-this-term-10-12",
@@ -1395,7 +1395,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-we-learned-about-history-today-10-12",
@@ -1409,7 +1409,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-the-school-library-is-open-until-five-10-12",
@@ -1423,7 +1423,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement"]
     },
     {
       "id": "phrase-school-i-presented-my-project-to-the-class-10-12",
@@ -1437,7 +1437,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement", "study"]
     },
     {
       "id": "phrase-school-i-always-do-my-homework-before-dinner-10-12",
@@ -1451,7 +1451,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["school"]
+      "tags": ["school", "statement", "study"]
     }
   ]
 }

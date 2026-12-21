@@ -524,7 +524,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-go-to-bed-4-6",
@@ -538,7 +538,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-drink-milk-4-6",
@@ -552,7 +552,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-play-with-my-toys-4-6",
@@ -566,7 +566,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-put-on-my-shoes-4-6",
@@ -580,7 +580,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-say-good-morning-4-6",
@@ -594,7 +594,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-eat-dinner-4-6",
@@ -608,7 +608,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-feed-my-cat-4-6",
@@ -622,7 +622,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-read-with-my-dad-4-6",
@@ -636,7 +636,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-go-for-a-walk-4-6",
@@ -650,7 +650,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-comb-my-hair-4-6",
@@ -664,7 +664,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-turn-off-the-light-4-6",
@@ -678,7 +678,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-make-my-bed-every-morning-7-9",
@@ -692,7 +692,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-set-the-table-for-dinner-7-9",
@@ -706,7 +706,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-walk-my-dog-in-the-evening-7-9",
@@ -720,7 +720,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-water-the-plants-7-9",
@@ -734,7 +734,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-go-shopping-with-my-mom-7-9",
@@ -748,7 +748,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-ride-my-bike-to-the-park-7-9",
@@ -762,7 +762,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-help-wash-the-dishes-7-9",
@@ -776,7 +776,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement", "help"]
     },
     {
       "id": "phrase-daily_life-i-pack-my-bag-for-tomorrow-7-9",
@@ -790,7 +790,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"],
+      "tags": ["daily_life", "statement"],
       "revision": 2
     },
     {
@@ -805,7 +805,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-call-my-grandmother-on-sundays-7-9",
@@ -819,7 +819,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-fold-my-clothes-7-9",
@@ -833,7 +833,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-practice-the-piano-after-dinner-7-9",
@@ -847,7 +847,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement", "study"]
     },
     {
       "id": "phrase-daily_life-i-usually-sleep-at-nine-o-clock-7-9",
@@ -861,7 +861,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"],
+      "tags": ["daily_life", "statement"],
       "legacyEnglish": ["I usually sleep at nine o’clock."],
       "revision": 2
     },
@@ -877,7 +877,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-clean-my-desk-on-weekends-7-9",
@@ -891,7 +891,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-help-cook-dinner-sometimes-7-9",
@@ -905,7 +905,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement", "help"]
     },
     {
       "id": "phrase-daily_life-i-tidy-up-my-toys-7-9",
@@ -919,7 +919,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-prepare-my-own-breakfast-on-weekdays-10-12",
@@ -933,7 +933,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-commute-to-school-by-train-10-12",
@@ -947,7 +947,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-do-my-chores-before-relaxing-10-12",
@@ -961,7 +961,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"],
+      "tags": ["daily_life", "statement"],
       "revision": 2
     },
     {
@@ -976,7 +976,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-take-care-of-my-younger-brother-after--10-12",
@@ -990,7 +990,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-go-jogging-in-the-morning-10-12",
@@ -1004,7 +1004,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-save-part-of-my-allowance-each-month-10-12",
@@ -1018,7 +1018,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-plan-my-schedule-for-the-week-10-12",
@@ -1032,7 +1032,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-charge-my-phone-before-going-to-bed-10-12",
@@ -1046,7 +1046,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-tidy-up-my-room-every-saturday-10-12",
@@ -1060,7 +1060,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-cook-dinner-once-a-week-10-12",
@@ -1074,7 +1074,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-help-my-parents-on-weekends-10-12",
@@ -1088,7 +1088,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement", "help"]
     },
     {
       "id": "phrase-daily_life-i-review-my-notes-before-sleeping-10-12",
@@ -1102,7 +1102,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-usually-finish-my-homework-by-eight-10-12",
@@ -1116,7 +1116,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"],
+      "tags": ["daily_life", "statement", "study"],
       "revision": 2
     },
     {
@@ -1131,7 +1131,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-do-laundry-with-my-mother-10-12",
@@ -1145,7 +1145,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-read-the-news-in-the-morning-10-12",
@@ -1159,7 +1159,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-always-recycle-paper-and-bottles-10-12",
@@ -1173,7 +1173,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     },
     {
       "id": "phrase-daily_life-i-water-the-garden-after-school-10-12",
@@ -1187,7 +1187,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["daily_life"]
+      "tags": ["daily_life", "statement"]
     }
   ]
 }

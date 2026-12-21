@@ -48,7 +48,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["opinions_preferences", "statement"]
+      "tags": ["opinions_preferences", "statement", "preference"]
     },
     {
       "id": "phrase-opinions_preferences-i-want-this-one-4-6",
@@ -73,10 +73,10 @@
       "category": "opinions_preferences",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "exclamation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["opinions_preferences", "statement"]
+      "tags": ["opinions_preferences", "exclamation"]
     },
     {
       "id": "phrase-opinions_preferences-this-is-boring-4-6",
@@ -129,10 +129,10 @@
       "category": "opinions_preferences",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["opinions_preferences", "statement"]
+      "tags": ["opinions_preferences", "introduction"]
     },
     {
       "id": "phrase-opinions_preferences-this-is-cool-4-6",
@@ -143,10 +143,10 @@
       "category": "opinions_preferences",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "exclamation",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["opinions_preferences", "statement"]
+      "tags": ["opinions_preferences", "exclamation"]
     },
     {
       "id": "phrase-opinions_preferences-i-like-both-4-6",
@@ -311,10 +311,10 @@
       "category": "opinions_preferences",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["opinions_preferences", "statement"]
+      "tags": ["opinions_preferences", "introduction"]
     },
     {
       "id": "phrase-opinions_preferences-i-find-this-very-exciting-7-9",
@@ -415,10 +415,10 @@
       "category": "opinions_preferences",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["opinions_preferences", "statement"]
+      "tags": ["opinions_preferences", "introduction"]
     },
     {
       "id": "phrase-opinions_preferences-i-have-mixed-feelings-about-th-10-12",
@@ -432,7 +432,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["opinions_preferences", "statement"]
+      "tags": ["opinions_preferences", "statement", "emotion"]
     },
     {
       "id": "phrase-opinions_preferences-thats-an-interesting-point-of--10-12",
@@ -443,10 +443,10 @@
       "category": "opinions_preferences",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["opinions_preferences", "statement"]
+      "tags": ["opinions_preferences", "response"]
     },
     {
       "id": "phrase-opinions_preferences-i-would-choose-quality-over-qu-10-12",
@@ -457,10 +457,10 @@
       "category": "opinions_preferences",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["opinions_preferences", "statement"]
+      "tags": ["opinions_preferences", "response"]
     },
     {
       "id": "phrase-opinions_preferences-i-personally-think-this-is-imp-10-12",
@@ -530,7 +530,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-i-don-t-like-that-4-6",
@@ -544,7 +544,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-i-want-the-red-one-4-6",
@@ -558,7 +558,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-yes-please-4-6",
@@ -569,10 +569,10 @@
       "category": "opinions_preferences",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "response", "polite"]
     },
     {
       "id": "phrase-opinions_preferences-no-thank-you-4-6",
@@ -583,10 +583,10 @@
       "category": "opinions_preferences",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "response", "polite"]
     },
     {
       "id": "phrase-opinions_preferences-i-like-it-a-lot-4-6",
@@ -600,7 +600,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-i-like-dogs-best-4-6",
@@ -614,7 +614,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-i-prefer-this-4-6",
@@ -628,7 +628,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-can-i-have-that-one-4-6",
@@ -642,7 +642,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "question"]
     },
     {
       "id": "phrase-opinions_preferences-i-think-it-s-fun-7-9",
@@ -656,7 +656,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-my-favorite-animal-is-the-dog-7-9",
@@ -670,7 +670,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement", "preference"]
     },
     {
       "id": "phrase-opinions_preferences-i-d-rather-play-outside-7-9",
@@ -684,7 +684,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-i-like-summer-better-than-winter-7-9",
@@ -698,7 +698,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-that-s-a-good-idea-7-9",
@@ -709,10 +709,10 @@
       "category": "opinions_preferences",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "response"]
     },
     {
       "id": "phrase-opinions_preferences-i-don-t-really-like-it-7-9",
@@ -726,7 +726,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-i-think-you-are-right-7-9",
@@ -740,7 +740,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-which-one-do-you-like-7-9",
@@ -754,7 +754,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "question"]
     },
     {
       "id": "phrase-opinions_preferences-in-my-opinion-reading-is-more-fun-than-w-10-12",
@@ -768,7 +768,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-i-prefer-studying-in-the-morning-10-12",
@@ -782,7 +782,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-i-think-we-should-try-a-different-way-10-12",
@@ -796,7 +796,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-i-don-t-agree-with-that-idea-10-12",
@@ -810,7 +810,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-what-do-you-think-about-this-10-12",
@@ -824,7 +824,7 @@
       "pattern": "question",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "question"]
     },
     {
       "id": "phrase-opinions_preferences-i-d-rather-walk-than-take-the-bus-10-12",
@@ -838,7 +838,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-that-sounds-like-a-great-plan-10-12",
@@ -852,7 +852,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-i-like-both-but-i-prefer-this-one-10-12",
@@ -866,7 +866,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-honestly-i-think-it-is-too-difficult-10-12",
@@ -880,7 +880,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement"]
     },
     {
       "id": "phrase-opinions_preferences-i-believe-everyone-should-help-out-10-12",
@@ -894,7 +894,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["opinions_preferences"]
+      "tags": ["opinions_preferences", "statement", "help"]
     }
   ]
 }

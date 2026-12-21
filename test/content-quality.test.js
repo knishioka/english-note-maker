@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PHRASE_DATA } from '../src/data/phrase-data.js';
+import { inferPattern, inferTags, PHRASE_DATA } from '../src/data/phrase-data.js';
 import { mergePhraseCollections } from '../src/data/phrase-collections.js';
 import {
   createLessonItem,
@@ -18,6 +18,14 @@ const catalog = mergePhraseCollections(PHRASE_DATA, modules);
 const phrases = Object.values(catalog).flatMap((ages) => Object.values(ages).flat());
 
 describe('reviewed content catalog', () => {
+  it('keeps stored patterns and tags in sync with the English prompt', () => {
+    for (const { id, category, english, pattern, tags } of source) {
+      const expected = inferPattern(english);
+      expect(pattern, id).toBe(expected);
+      expect(tags, id).toEqual(inferTags(category, english, expected));
+    }
+  });
+
   it('gives every authored phrase a unique stable ID and a complete bilingual prompt', () => {
     expect(source.length).toBeGreaterThan(1500);
     expect(new Set(source.map((p) => p.id)).size).toBe(source.length);

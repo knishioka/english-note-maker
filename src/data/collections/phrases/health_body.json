@@ -20,7 +20,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["health_body", "statement"]
+      "tags": ["health_body", "statement", "emotion"]
     },
     {
       "id": "phrase-health_body-my-tummy-hurts-4-6",
@@ -62,7 +62,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["health_body", "statement"]
+      "tags": ["health_body", "statement", "emotion"]
     },
     {
       "id": "phrase-health_body-im-tired-4-6",
@@ -73,10 +73,10 @@
       "category": "health_body",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["health_body", "statement"]
+      "tags": ["health_body", "introduction"]
     },
     {
       "id": "phrase-health_body-i-want-to-rest-4-6",
@@ -118,7 +118,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["health_body", "statement"]
+      "tags": ["health_body", "statement", "emotion"]
     },
     {
       "id": "phrase-health_body-my-leg-hurts-4-6",
@@ -157,10 +157,10 @@
       "category": "health_body",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["health_body", "statement"]
+      "tags": ["health_body", "introduction"]
     },
     {
       "id": "phrase-health_body-i-need-to-go-to-the-bathroom-4-6",
@@ -188,7 +188,7 @@
       "pattern": "question",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["health_body", "question"]
+      "tags": ["health_body", "question", "emotion"]
     },
     {
       "id": "phrase-health_body-i-caught-a-cold-7-9",
@@ -269,10 +269,10 @@
       "category": "health_body",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["health_body", "statement"]
+      "tags": ["health_body", "introduction"]
     },
     {
       "id": "phrase-health_body-i-dont-have-any-energy-7-9",
@@ -311,10 +311,10 @@
       "category": "health_body",
       "ageGroup": "7-9",
       "difficulty": 2,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["health_body", "statement"]
+      "tags": ["health_body", "introduction"]
     },
     {
       "id": "phrase-health_body-i-hurt-my-arm-playing-sports-7-9",
@@ -356,7 +356,7 @@
       "pattern": "statement",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["health_body", "statement"]
+      "tags": ["health_body", "statement", "emotion"]
     },
     {
       "id": "phrase-health_body-i-think-im-coming-down-with-so-10-12",
@@ -452,10 +452,10 @@
       "category": "health_body",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["health_body", "statement"]
+      "tags": ["health_body", "introduction"]
     },
     {
       "id": "phrase-health_body-its-important-to-stay-hydrated-10-12",
@@ -466,10 +466,10 @@
       "category": "health_body",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["health_body", "statement"],
+      "tags": ["health_body", "response"],
       "revision": 2
     },
     {
@@ -509,10 +509,10 @@
       "category": "health_body",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "core",
       "focusWords": [],
-      "tags": ["health_body", "statement"]
+      "tags": ["health_body", "introduction"]
     },
     {
       "id": "phrase-health_body-my-head-hurts-4-6",
@@ -526,7 +526,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-i-feel-hot-4-6",
@@ -540,7 +540,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement", "emotion"]
     },
     {
       "id": "phrase-health_body-i-am-tired-4-6",
@@ -551,10 +551,10 @@
       "category": "health_body",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "introduction"]
     },
     {
       "id": "phrase-health_body-wash-your-hands-4-6",
@@ -568,7 +568,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-my-tooth-hurts-4-6",
@@ -582,7 +582,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-i-need-a-bandage-4-6",
@@ -596,7 +596,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-i-have-a-headache-7-9",
@@ -610,7 +610,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-my-throat-hurts-7-9",
@@ -624,7 +624,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-i-should-get-some-rest-7-9",
@@ -638,7 +638,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-i-hurt-my-arm-7-9",
@@ -652,7 +652,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-drink-lots-of-water-7-9",
@@ -666,7 +666,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-i-feel-dizzy-7-9",
@@ -680,7 +680,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement", "emotion"]
     },
     {
       "id": "phrase-health_body-cover-your-mouth-when-you-cough-7-9",
@@ -694,7 +694,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-i-have-a-stomachache-7-9",
@@ -708,7 +708,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-i-ve-had-a-sore-throat-since-yesterday-10-12",
@@ -722,7 +722,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-i-think-i-should-see-a-doctor-10-12",
@@ -736,7 +736,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-it-is-important-to-eat-healthy-food-10-12",
@@ -747,10 +747,10 @@
       "category": "health_body",
       "ageGroup": "10-12",
       "difficulty": 3,
-      "pattern": "statement",
+      "pattern": "response",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "response"]
     },
     {
       "id": "phrase-health_body-i-exercise-to-stay-healthy-10-12",
@@ -764,7 +764,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-i-didn-t-sleep-well-last-night-10-12",
@@ -778,7 +778,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-you-should-get-plenty-of-rest-10-12",
@@ -792,7 +792,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-i-have-a-slight-fever-today-10-12",
@@ -806,7 +806,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-washing-your-hands-prevents-colds-10-12",
@@ -820,7 +820,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-i-twisted-my-ankle-during-the-game-10-12",
@@ -834,7 +834,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-my-nose-is-runny-4-6",
@@ -848,7 +848,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-my-ear-hurts-4-6",
@@ -862,7 +862,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     },
     {
       "id": "phrase-health_body-i-am-thirsty-4-6",
@@ -873,10 +873,10 @@
       "category": "health_body",
       "ageGroup": "4-6",
       "difficulty": 1,
-      "pattern": "statement",
+      "pattern": "introduction",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "introduction"]
     },
     {
       "id": "phrase-health_body-my-eye-hurts-4-6",
@@ -890,7 +890,7 @@
       "pattern": "statement",
       "usageFrequency": "common",
       "focusWords": [],
-      "tags": ["health_body"]
+      "tags": ["health_body", "statement"]
     }
   ]
 }
