@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { generateClozeText } from '../src/learning/cloze.js';
-import { createLessonItem } from '../src/learning/studio.js';
+import { createLessonItem } from '../src/learning/exercises.js';
 import {
   dueRecords,
   exerciseId,

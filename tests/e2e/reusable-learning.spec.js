@@ -1,12 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-async function finishLesson(page) {
-  for (let i = 0; i < 5; i++) {
-    for (const input of await page.locator('#questionEnglish input').all())
-      await input.fill('wrong');
-    await page.locator('#checkAnswer').click();
-    await page.locator('#nextQuestion').click();
-  }
+async function openLibrary(page) {
+  await page.locator('.lesson-library summary').click();
+  await expect(page.locator('#importLesson')).toBeVisible();
 }
 
 async function printedQuestions(page) {
@@ -23,60 +19,32 @@ async function printedQuestions(page) {
 test('a saved set survives reload, repeats exact blanks, exports/imports and prints all questions', async ({
   page,
 }) => {
-  await page.goto('/');
-  await page.locator('#learnBlankType').selectOption('char');
-  await page.locator('#startLesson').click();
-  await finishLesson(page);
+  await page.goto('/?practiceMode=cloze&clozeBlankType=char&pageCount=2');
+  await openLibrary(page);
+  const before = await printedQuestions(page);
+  expect(before.length).toBeGreaterThan(5);
   await page.locator('#saveLesson').click();
-  await expect(page.locator('#saveLessonNotice')).toContainText('保存しました');
+  await expect(page.locator('#libraryNotice')).toContainText('保存しました');
   const saved = await page.evaluate(
     () => JSON.parse(window.localStorage.getItem('english-note-maker.lessons.v1')).sets[0]
   );
-  const masked = saved.items.map((item) => {
-    let cursor = 0;
-    let text = '';
-    for (const blank of item.blanks) {
-      text += item.english.slice(cursor, blank.start) + '[' + (blank.end - blank.start) + ']';
-      cursor = blank.end;
-    }
-    return text + item.english.slice(cursor);
-  });
+  expect(saved.items).toHaveLength(before.length);
   await page.reload();
+  await openLibrary(page);
   await expect(page.locator('#savedLessonSelect option')).toHaveCount(1);
-  await page.locator('#practiceSavedLesson').click();
-  for (let i = 0; i < 5; i++) {
-    const item = saved.items[i];
-    await expect(page.locator('#questionJapanese')).toHaveText(item.japanese);
-    const inputs = await page.locator('#questionEnglish input').all();
-    expect(inputs.length).toBe(item.blanks.length);
-    for (let j = 0; j < inputs.length; j++)
-      await inputs[j].fill(item.english.slice(item.blanks[j].start, item.blanks[j].end));
-    await page.locator('#checkAnswer').click();
-    await expect(page.locator('#answerFeedback')).toContainText('正解');
-    await page.locator('#nextQuestion').click();
-  }
-  await page.locator('#printLesson').click();
+  await page.locator('#printSavedLesson').click();
   await expect(page.locator('#fixedWorksheetNotice')).toBeVisible();
-  expect(await printedQuestions(page)).toEqual(masked);
+  expect(await printedQuestions(page)).toEqual(before);
   await page.locator('#lineHeight').selectOption('12');
   await page.locator('#showClozeAnswers').check();
-  expect(await printedQuestions(page)).toEqual(masked);
-  await expect(page.locator('#notePreview [data-testid="cloze-number"]')).toHaveText([
-    'Q1',
-    'Q2',
-    'Q3',
-    'Q4',
-    'Q5',
-  ]);
-  await expect(page.locator('#notePreview [data-testid="cloze-answer-number"]')).toHaveText([
-    'Q1',
-    'Q2',
-    'Q3',
-    'Q4',
-    'Q5',
-  ]);
+  expect(await printedQuestions(page)).toEqual(before);
+  const numbers = before.map((_, i) => 'Q' + (i + 1));
+  await expect(page.locator('#notePreview [data-testid="cloze-number"]')).toHaveText(numbers);
+  await expect(page.locator('#notePreview [data-testid="cloze-answer-number"]')).toHaveText(
+    numbers
+  );
   await page.emulateMedia({ media: 'print' });
-  expect(await printedQuestions(page)).toEqual(masked);
+  expect(await printedQuestions(page)).toEqual(before);
   const sizes = await page
     .locator('#notePreview .note-page')
     .evaluateAll((pages) => pages.map((p) => ({ width: p.offsetWidth, height: p.offsetHeight })));
@@ -87,7 +55,6 @@ test('a saved set survives reload, repeats exact blanks, exports/imports and pri
   await page.emulateMedia({ media: 'screen' });
   await page.locator('#releaseWorksheet').click();
   await expect(page.locator('#practiceMode')).toBeEnabled();
-  await page.getByRole('button', { name: '今日の練習', exact: true }).click();
   const downloadPromise = page.waitForEvent('download');
   await page.locator('#exportLesson').click();
   const download = await downloadPromise;
@@ -101,7 +68,7 @@ test('a saved set survives reload, repeats exact blanks, exports/imports and pri
     .setInputFiles({ name: 'lesson.json', mimeType: 'application/json', buffer: content });
   await expect(page.locator('#savedLessonSelect option')).toHaveCount(2);
   await page.locator('#printSavedLesson').click();
-  expect(await printedQuestions(page)).toEqual(masked);
+  expect(await printedQuestions(page)).toEqual(before);
 });
 
 test('legacy English corrections retain history and missing content does not inflate the review count', async ({
@@ -150,17 +117,14 @@ test('legacy English corrections retain history and missing content does not inf
       })
     );
   });
-  await page.goto('/');
+  await page.goto('/?view=review');
   await expect(page.locator('#reviewCount')).toHaveText('2');
   await expect(page.locator('#attemptCount')).toHaveText('9');
-  await page.getByRole('button', { name: '復習', exact: true }).click();
   await expect(page.locator('#reviewUnavailable')).toContainText('1件');
-  await page.locator('#startReview').click();
-  await expect(page.locator('#questionJapanese')).toHaveText('おねがい！');
-  await page.locator('#questionEnglish input').fill('Please');
-  await page.locator('#checkAnswer').click();
-  await page.locator('#nextQuestion').click();
-  await expect(page.locator('#questionRevision')).toContainText('最新版');
+  await page.locator('#printReview').click();
+  await expect(page.locator('#notePreview .cloze-japanese')).toHaveCount(2);
+  await expect(page.locator('#notePreview .cloze-japanese').first()).toHaveText('おねがい！');
+  await expect(page.locator('#fixedWorksheetNotice')).toContainText('最新版');
   const records = await page.evaluate(
     () => JSON.parse(window.localStorage.getItem('english-note-maker.learning.v1')).records
   );
@@ -172,7 +136,8 @@ test('legacy English corrections retain history and missing content does not inf
 
 test('invalid files do not replace saved sets and the library fits on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/');
+  await page.goto('/?practiceMode=cloze');
+  await openLibrary(page);
   await expect(page.locator('#importLesson')).toBeEnabled();
   await page.locator('#importLesson').setInputFiles({
     name: 'bad.json',

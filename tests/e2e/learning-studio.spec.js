@@ -1,110 +1,100 @@
 import { test, expect } from '@playwright/test';
 
-test('five-question practice, retry, persistence and worksheet handoff', async ({ page }) => {
+test('opens directly on a printable A4 worksheet, including from old practice links', async ({
+  page,
+}) => {
   await page.goto('/');
-  await expect(page.locator('#learnPanel')).toBeVisible();
-  await page.getByRole('button', { name: '練習をはじめる', exact: true }).click();
-  const answers = [];
-  for (let i = 0; i < 5; i++) {
-    await expect(page.locator('#questionProgress')).toHaveText('QUESTION ' + (i + 1) + ' / 5');
-    for (const input of await page.locator('#questionEnglish input').all())
-      await input.fill('wrong');
-    await page.getByRole('button', { name: '答え合わせ', exact: true }).click();
-    await expect(page.locator('#answerFeedback')).toContainText('お手本とくらべて');
-    answers.push(
-      (await page.locator('.answer-key').textContent()).replace('答えの例：', '').split(' / ')
-    );
-    await page.locator('#nextQuestion').click();
-  }
-  await expect(page.locator('#resultScore')).toHaveText('0 / 5');
-  await expect(page.locator('#reviewCount')).toHaveText('5');
-  await page.locator('#retryMistakes').click();
-  for (let i = 0; i < 5; i++) {
-    const inputs = await page.locator('#questionEnglish input').all();
-    for (let j = 0; j < inputs.length; j++)
-      await inputs[j].fill(' ' + answers[i][j].toUpperCase() + ' ');
-    await page.locator('#checkAnswer').click();
-    await expect(page.locator('#answerFeedback')).toContainText('正解');
-    await page.locator('#nextQuestion').click();
-  }
-  await expect(page.locator('#resultScore')).toHaveText('5 / 5');
-  await expect(page.locator('#reviewCount')).toHaveText('0');
-  await expect(page.locator('#attemptCount')).toHaveText('10');
-  await expect(page.locator('#retryMistakes')).toBeHidden();
-  await page.locator('#printLesson').click();
   await expect(page.locator('#worksheetPanel')).toBeVisible();
-  await expect(page.locator('#practiceMode')).toHaveValue('cloze');
-  await expect(page.locator('#clozeCategory')).toHaveValue('greetings');
-  await expect(page.locator('#notePreview .cloze-blank').first()).toBeVisible();
-  await page.getByRole('button', { name: '今日の練習', exact: true }).click();
-  await page.reload();
-  await expect(page.locator('#learnedCount')).toHaveText('5');
-  await expect(page.locator('#attemptCount')).toHaveText('10');
-  await page.getByRole('button', { name: '復習', exact: true }).click();
-  await expect(page.locator('#startReview')).toBeDisabled();
-  await expect(page.locator('.review-row')).toHaveCount(5);
+  await expect(page.getByRole('button', { name: 'プリント作成' })).toHaveAttribute(
+    'aria-current',
+    'page'
+  );
+  await expect(page.locator('#learnPanel, [data-view-link="learn"]')).toHaveCount(0);
+  await expect(page.locator('#notePreview .note-page')).toHaveCount(1);
+  await expect(page.locator('#printBtn')).toBeInViewport();
+  await expect(page.locator('#previewBtn')).toBeInViewport();
+
+  await page.goto('/?view=learn&practiceMode=word&wordCategory=food&pageCount=2');
+  await expect(page).toHaveURL(/view=worksheet/);
+  await expect(page.locator('#practiceMode')).toHaveValue('word');
+  await expect(page.locator('#wordCategory')).toHaveValue('food');
+  await expect(page.locator('#notePreview .note-page')).toHaveCount(2);
+  await expect(page.locator('#previewPageCount')).toHaveText('2');
 });
 
-test('missed questions survive reload and can be reviewed', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('#startLesson').click();
-  await page.locator('#hintButton').click();
-  await expect(page.locator('#hintText')).toContainText('から始まる');
-  for (const input of await page.locator('#questionEnglish input').all()) await input.fill('wrong');
-  await page.locator('#checkAnswer').click();
-  await page.reload();
-  await page.getByRole('button', { name: '復習', exact: true }).click();
-  await expect(page.locator('#startReview')).toBeEnabled();
-  await expect(page.locator('#reviewSummary')).toContainText('1問');
-  await page.locator('#startReview').click();
-  await expect(page.locator('#questionProgress')).toHaveText('QUESTION 1 / 1');
+test('print preview shows every page, including after zoom, and prints only the worksheets', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.print = () => {
+      window.printed = document.querySelectorAll('#notePreview .note-page').length;
+    };
+  });
+  await page.goto('/?practiceMode=phrase&pageCount=3&showHeader=true');
+  await page.locator('#notePreview .note-header__input').first().fill('Ken');
+  await page.locator('#previewBtn').click();
+  await expect(page.locator('#a4Preview .note-header__input').first()).toHaveValue('Ken');
+  const pages = page.locator('#a4Preview .note-page');
+  await expect(pages).toHaveCount(3);
+  await expect(pages.first().locator('.note-header')).toBeInViewport();
+  await page.locator('#zoomInBtn').click();
+  await pages.last().scrollIntoViewIfNeeded();
+  await expect(pages.last()).toBeInViewport();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('#printPreviewModal')).toBeHidden();
+  await expect(page.locator('.controls')).toBeHidden();
+  await expect(page.locator('.note-page:visible')).toHaveCount(3);
+  await page.emulateMedia({ media: 'screen' });
+  await page.locator('#printFromPreviewBtn').click();
+  await expect(page.locator('#printPreviewModal')).toBeHidden();
+  await expect(page.locator('#a4Preview .note-page')).toHaveCount(0);
+  expect(await page.evaluate(() => window.printed)).toBe(3);
 });
 
-test('switching navigation preserves an in-progress answer', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('#learnBlankType').selectOption('char');
-  await page.locator('#startLesson').click();
-  await page.locator('#questionEnglish input').first().fill('abc');
-  await page.getByRole('button', { name: 'プリント作成', exact: true }).click();
-  await page.getByRole('button', { name: '今日の練習', exact: true }).click();
-  await expect(page.locator('#questionEnglish input').first()).toHaveValue('abc');
-  await expect(page.locator('#questionInstruction')).toContainText('文字だけ');
-});
-
-test('storage failure does not prevent practice and is explained', async ({ page }) => {
+test('storage failure still allows printing and checking the worksheet in memory', async ({
+  page,
+}) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', {
       get() {
         throw new Error('Storage disabled');
       },
     });
+    window.print = () => {
+      window.printed = true;
+    };
   });
-  await page.goto('/');
+  await page.goto('/?practiceMode=cloze');
+  await page.locator('#printBtn').click();
+  expect(await page.evaluate(() => window.printed)).toBe(true);
+  await page.getByRole('button', { name: '印刷履歴・復習' }).click();
   await expect(page.locator('#storageNotice')).toContainText('保存・読み込みできません');
-  await page.locator('#startLesson').click();
-  for (const input of await page.locator('#questionEnglish input').all()) await input.fill('wrong');
-  await page.locator('#checkAnswer').click();
-  await expect(page.locator('#nextQuestion')).toBeVisible();
-  await expect(page.locator('#reviewCount')).toHaveText('1');
+  await expect(page.locator('#worksheetList')).toContainText('No.1');
+  await page.locator('#worksheetList [data-action="grade"]').click();
+  await expect(page.locator('.sheet-grade')).toBeVisible();
 });
 
-test('a failed content load provides a visible recovery message', async ({ page }) => {
-  await page.route('**/src/data/word-lists.js*', (route) => route.abort());
+test('a failed content load explains recovery without offering a blank print', async ({ page }) => {
+  await page.route('**/src/data/collections/words/animals.json*', (route) => route.abort());
   await page.goto('/');
-  await expect(page.locator('#learnMessage')).toContainText('教材を読み込めませんでした');
-  await expect(page.locator('#startLesson')).toBeDisabled();
+  await expect(page.getByRole('alert')).toContainText('教材を読み込めませんでした');
+  await expect(page.locator('#printBtn')).toBeHidden();
 });
 
-test('mobile navigation and exercise inputs fit without horizontal scrolling', async ({ page }) => {
+test('mobile settings and print controls fit and the preview starts at the top of page one', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
-  await expect(page.locator('#startLesson')).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
-  await page.locator('#learnDifficulty').selectOption('hard');
-  await page.locator('#startLesson').click();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
-  await page.getByRole('button', { name: 'プリント作成', exact: true }).click();
-  await expect(page.locator('#notePreview')).toBeVisible();
+  await expect(page.locator('#practiceMode')).toBeInViewport();
+  await expect(page.locator('#printBtn')).toBeInViewport();
+  await page.locator('#pageCount').fill('3');
+  await page.locator('#pageCount').blur();
+  await expect(page.locator('#previewBtn')).toBeInViewport();
+  await page.locator('#previewBtn').click();
+  await expect(page.locator('#a4Preview .note-page')).toHaveCount(3);
+  await expect(page.locator('#a4Preview .note-page').first()).toBeInViewport({ ratio: 0.99 });
+  await expect(page.locator('#printFromPreviewBtn')).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 

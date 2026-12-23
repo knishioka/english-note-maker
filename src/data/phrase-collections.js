@@ -26,7 +26,26 @@ try {
   COLLECTION_PHRASE_MODULES = {};
 }
 
-const COLLECTIONS_DIR = './collections/phrases';
+export async function loadPracticeData() {
+  let modules;
+  try {
+    modules = import.meta.glob(['./collections/words/*.json', './collections/sentences/*.json'], {
+      eager: true,
+    });
+  } catch {
+    const groups = await Promise.all(['words', 'sentences'].map(fetchCollection));
+    modules = Object.assign({}, ...groups);
+  }
+  const words = {};
+  const sentences = {};
+  for (const { default: data } of Object.values(modules)) {
+    for (const item of data.items || []) {
+      const group = item.type === 'word' ? (words[item.category] ??= {}) : sentences;
+      (group[item.ageGroup] ??= []).push(item);
+    }
+  }
+  return { words, sentences };
+}
 
 /**
  * _manifest.json を起点に各コレクション JSON を fetch して、
@@ -36,14 +55,15 @@ const COLLECTIONS_DIR = './collections/phrases';
  *
  * @returns {Promise<Record<string, { default: any }>>}
  */
-async function fetchPhraseModules() {
+async function fetchCollection(type) {
+  const directory = './collections/' + type;
   const modules = {};
 
   if (typeof fetch !== 'function' || typeof import.meta?.url !== 'string') {
     throw new Error('教材を読み込む機能が利用できません。');
   }
 
-  const manifestUrl = new URL(`${COLLECTIONS_DIR}/_manifest.json`, import.meta.url);
+  const manifestUrl = new URL(`${directory}/_manifest.json`, import.meta.url);
   const response = await fetch(manifestUrl);
   if (!response.ok) throw new Error('教材の一覧を読み込めませんでした。');
   const manifest = await response.json();
@@ -53,9 +73,9 @@ async function fetchPhraseModules() {
   await Promise.all(
     files.map(async (entry) => {
       const name = entry && entry.name;
-      if (typeof name !== 'string' || !/^[a-z_]+$/.test(name))
+      if (typeof name !== 'string' || !/^[a-z0-9_-]+$/.test(name))
         throw new Error('教材名が不正です。');
-      const relPath = `${COLLECTIONS_DIR}/${name}.json`;
+      const relPath = `${directory}/${name}.json`;
       const res = await fetch(new URL(relPath, import.meta.url));
       if (!res.ok) throw new Error('教材を読み込めませんでした：' + name);
       const data = await res.json();
@@ -79,7 +99,7 @@ export async function loadMergedPhraseData(base) {
   // fetch フォールバックの結果はモジュールスコープにキャッシュし、
   // 複数回呼ばれてもマニフェスト/各JSONへの再フェッチが起きないようにする。
   if (!COLLECTION_PHRASE_MODULES || Object.keys(COLLECTION_PHRASE_MODULES).length === 0) {
-    COLLECTION_PHRASE_MODULES = await fetchPhraseModules();
+    COLLECTION_PHRASE_MODULES = await fetchCollection('phrases');
   }
   return mergePhraseCollections(base, COLLECTION_PHRASE_MODULES);
 }

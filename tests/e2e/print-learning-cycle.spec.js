@@ -40,15 +40,16 @@ test('printing logs the worksheet and paper results drive the next worksheet', a
   await expect(page.locator('#clozeHistoryNotice')).toContainText('出題済み ' + questions.length);
 
   // 紙で答え合わせ：Q2 と Q3 を「もう一度」
-  await page.getByRole('button', { name: '復習', exact: true }).click();
+  await page.getByRole('button', { name: '印刷履歴・復習', exact: true }).click();
   await expect(page.locator('#worksheetList .sheet-row')).toHaveCount(1);
   await expect(page.locator('#worksheetList')).toContainText('No.1 · 天気 · 単語の穴埋め');
   await page.locator('#worksheetList [data-action="grade"]').click();
   const form = page.locator('#worksheetList form');
   await expect(form.locator('.sheet-question')).toHaveCount(questions.length);
   await expect(form.locator('.sheet-question').nth(1).locator('.muted')).toHaveText(questions[1]);
-  await form.locator('input[value="1"]').check();
-  await form.locator('input[value="2"]').check();
+  await form.locator('[data-action="all-correct"]').click();
+  await form.locator('select').nth(1).selectOption('wrong');
+  await form.locator('select').nth(2).selectOption('wrong');
   await form.getByRole('button', { name: '結果を記録する' }).click();
   await expect(page.locator('#worksheetNotice')).toContainText('No.1 の結果を記録しました');
   await expect(page.locator('#worksheetList')).toContainText(
@@ -78,7 +79,7 @@ test('printing logs the worksheet and paper results drive the next worksheet', a
   await page.locator('#clozeSelection').selectOption('smart');
 
   // 復習プリントは、復習対象だけを固定セットとして印刷する
-  await page.getByRole('button', { name: '復習', exact: true }).click();
+  await page.getByRole('button', { name: '印刷履歴・復習', exact: true }).click();
   await page.locator('#printReview').click();
   await expect(page.locator('#fixedWorksheetNotice')).toBeVisible();
   await expect(page.locator('#notePreview .practice-title--cloze')).toContainText('復習プリント');
@@ -90,7 +91,7 @@ test('printing logs the worksheet and paper results drive the next worksheet', a
   expect(await printedPhraseIds(page)).toEqual(
     expect.arrayContaining([printedIds[1], printedIds[2]])
   );
-  await page.getByRole('button', { name: '復習', exact: true }).click();
+  await page.getByRole('button', { name: '印刷履歴・復習', exact: true }).click();
   await expect(page.locator('#worksheetList .sheet-row')).toHaveCount(2);
   await expect(page.locator('#worksheetList .sheet-row').first()).toContainText(
     'No.2 · 復習プリント'
@@ -98,7 +99,7 @@ test('printing logs the worksheet and paper results drive the next worksheet', a
 
   // 記録は再読み込み後も残り、もう一度印刷できる
   await page.reload();
-  await page.getByRole('button', { name: '復習', exact: true }).click();
+  await page.getByRole('button', { name: '印刷履歴・復習', exact: true }).click();
   await expect(page.locator('#worksheetList .sheet-row')).toHaveCount(2);
   await page.locator('#worksheetList .sheet-row').last().locator('[data-action="reprint"]').click();
   await expect(page.locator('#notePreview .practice-title--cloze')).toContainText(

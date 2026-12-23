@@ -73,7 +73,7 @@ class PrintSimulator {
 
       // 最小マージンチェック (10mm)
       Object.entries(padding).forEach(([side, value]) => {
-        if (value < 10) {
+        if (value < 10 - 0.01) {
           issues.push({
             page: index + 1,
             side,
@@ -173,9 +173,14 @@ class PrintSimulator {
 
     const densityIssues = [];
     notePages.forEach((page, index) => {
-      // 同上。縮小表示の影響を受けない実寸で測る
-      const pageHeightMm = this.pxToMm(page.offsetHeight);
-      const usageRatio = pageHeightMm / this.A4.height;
+      // 用紙の最小高さは常にA4。最終要素の下端で本文の使用率を測る。
+      const last = page.lastElementChild;
+      if (!last) return;
+      const style = window.getComputedStyle(page);
+      const top = parseFloat(style.paddingTop);
+      const bottom = parseFloat(style.paddingBottom);
+      const pageHeightMm = this.pxToMm(last.offsetTop + last.offsetHeight - top);
+      const usageRatio = pageHeightMm / (this.A4.height - this.pxToMm(top + bottom));
 
       // 95%以上使用していたら警告
       if (usageRatio > 0.95) {

@@ -9,7 +9,8 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Playwright 1.55 の Chromium が対応する Ubuntu を使用する。
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout code
@@ -26,7 +27,7 @@ jobs:
 
       - name: Validate HTML
         run: |
-          npx html-validate index.html || true
+          npx html-validate index.html
           echo "HTML validation completed"
 
       - name: Check JavaScript syntax
@@ -35,25 +36,18 @@ jobs:
           node -c src/quality-validator.js
           echo "✅ JavaScript syntax check passed"
 
-      - name: Test content statistics
+      - name: Check worksheet content, storage and review
         run: |
-          node -e "
-          const fs = require('fs');
-          const scriptContent = fs.readFileSync('script.js', 'utf8');
+          npm run test:content
+          npm run test:layout
+          npm test -- --run test/content-quality.test.js test/reusable-learning.test.js test/worksheet-log.test.js test/worksheet-workflow.test.js test/learning-studio.test.js
 
-          // Simple validation that content structures exist
-          if (!scriptContent.includes('WORD_LISTS')) {
-            throw new Error('WORD_LISTS not found');
-          }
-          if (!scriptContent.includes('PHRASE_DATA')) {
-            throw new Error('PHRASE_DATA not found');
-          }
-          if (!scriptContent.includes('EXAMPLE_SENTENCES_BY_AGE')) {
-            throw new Error('EXAMPLE_SENTENCES_BY_AGE not found');
-          }
-
-          console.log('✅ Content structures validated');
-          "
+      - name: Verify A4 PDFs and paper grading
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+        run: |
+          npx playwright install --with-deps chromium-headless-shell
+          npm run test:e2e -- --project=chromium worksheet-output.spec.js print-learning-cycle.spec.js
 
       - name: Check for broken links
         run: |
@@ -101,26 +95,17 @@ jobs:
 
       - name: Content count summary
         run: |
-          node -e "
-          const fs = require('fs');
-          const content = fs.readFileSync('script.js', 'utf8');
-
-          // Count categories
-          const wordCategories = (content.match(/(\w+):\s*{\s*[\"']4-6[\"']:/g) || []).length;
-          const phraseCategories = content.match(/(\w+):\s*{\s*[\"']4-6[\"']:\s*\[\s*{[^}]*phrase:/g);
-
-          console.log('📊 Content Summary:');
-          console.log('Word categories:', wordCategories);
-          console.log('Phrase categories:', phraseCategories ? phraseCategories.length : 'Unknown');
-          console.log('✅ Content analysis completed');
-          "
+          node -e "for (const type of ['words','sentences','phrases']) {
+            const manifest = require('./src/data/collections/' + type + '/_manifest.json');
+            console.log(type, manifest.files.length, 'files', manifest.totalItems, 'items');
+          }"
 
       - name: Create test report
-        if: always()
+        if: success()
         run: |
           echo "## Test Report" >> $GITHUB_STEP_SUMMARY
           echo "- HTML Validation: ✅" >> $GITHUB_STEP_SUMMARY
           echo "- JavaScript Syntax: ✅" >> $GITHUB_STEP_SUMMARY
           echo "- CSS Validation: ✅" >> $GITHUB_STEP_SUMMARY
-          echo "- Content Structure: ✅" >> $GITHUB_STEP_SUMMARY
+          echo "- Worksheet storage and A4 PDFs: ✅" >> $GITHUB_STEP_SUMMARY
           echo "- Layout Validator: ✅" >> $GITHUB_STEP_SUMMARY

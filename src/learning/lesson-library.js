@@ -1,14 +1,16 @@
 import { restoreItem, snapshotItem } from './exercises.js';
+import { MAX_WORKSHEET_ITEMS, paperSettings } from './worksheet-log.js';
 
 export const LIBRARY_KEY = 'english-note-maker.lessons.v1';
 export const MAX_SETS = 20;
 export const MAX_IMPORT_BYTES = 250000;
 
-export function createSet(items, title, now = Date.now()) {
+export function createSet(items, title, now = Date.now(), paper) {
   return {
     id: globalThis.crypto.randomUUID(),
     title,
     createdAt: now,
+    ...(paper ? { paper: paperSettings(paper) } : {}),
     items: items.map(snapshotItem),
   };
 }
@@ -23,29 +25,30 @@ function validSet(value) {
     value.title.trim().length > 0 &&
     value.title.length <= 100 &&
     Number.isFinite(value.createdAt) &&
+    (value.paper === undefined || paperSettings(value.paper)) &&
     Array.isArray(value.items) &&
     value.items.length > 0 &&
-    value.items.length <= 5 &&
+    value.items.length <= MAX_WORKSHEET_ITEMS &&
     value.items.every(restoreItem)
   );
 }
 
 export function exportSet(set) {
   if (!validSet(set)) throw new Error('問題セットの形式が正しくありません。');
-  return JSON.stringify(
-    {
-      format: 'english-note-maker.lesson',
-      version: 1,
-      lesson: {
-        id: set.id,
-        title: set.title,
-        createdAt: set.createdAt,
-        items: set.items.map((item) => snapshotItem(restoreItem(item))),
-      },
+  const text = JSON.stringify({
+    format: 'english-note-maker.lesson',
+    version: 1,
+    lesson: {
+      id: set.id,
+      title: set.title,
+      createdAt: set.createdAt,
+      paper: paperSettings(set.paper),
+      items: set.items.map((item) => snapshotItem(restoreItem(item))),
     },
-    null,
-    2
-  );
+  });
+  if (new globalThis.TextEncoder().encode(text).length > MAX_IMPORT_BYTES)
+    throw new Error('250KBを超えるため、問題を分けて保存してください。');
+  return text;
 }
 
 export function importSet(text) {
@@ -69,7 +72,12 @@ export function importSet(text) {
     throw new Error('この問題セットには対応していません。');
   }
   // Construct a clean object; imported HTML, learner records and unknown fields are discarded.
-  return createSet(value.lesson.items.map(restoreItem), value.lesson.title, value.lesson.createdAt);
+  return createSet(
+    value.lesson.items.map(restoreItem),
+    value.lesson.title,
+    value.lesson.createdAt,
+    value.lesson.paper
+  );
 }
 
 export function readLibrary(storage) {

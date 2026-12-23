@@ -4,7 +4,11 @@
 
 ### 📋 計画・仕様書
 
-- **[開発ロードマップ](plans/development-roadmap.md)** - 今後の機能追加計画とリリーススケジュール
+- **[演習プリント改善計画](plans/worksheet-improvement-plan.md)** - 問題の管理、A4への配置、解答別紙、演習形式の優先順位と受け入れ条件
+- **[演習プリント「放課後の約束」](plans/after-school.pdf)** - 読解・返信、会話カード、保護者用台本と聞き取り問題（A4・3枚）
+- **[週間セット](plans/weekly.pdf)** - 月曜の練習、水曜のペア活動、金曜の総合テストと解答（A4・4枚）
+- **[天気を伝えよう](plans/weather.pdf)** - 同じ10問のヒント付き練習、テスト、解答（A4・3枚）
+- **[初期の開発ロードマップ](plans/development-roadmap.md)** - 初期の機能追加計画とリリーススケジュール
 - **[機能要件書](specifications/feature-requirements.md)** - 詳細な機能要件と非機能要件
 
 ### 🛠️ 技術ドキュメント

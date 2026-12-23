@@ -11,6 +11,7 @@ export function exerciseId(item) {
     item.age,
     item.blankType,
     item.difficulty,
+    ...(item.format ? [item.format] : []),
   ]);
 }
 
@@ -37,6 +38,7 @@ export function readProgress(storage) {
         Number.isFinite(item.dueAt) &&
         Number.isFinite(item.updatedAt) &&
         (item.phraseId === undefined || typeof item.phraseId === 'string') &&
+        item.format === item.snapshot?.format &&
         (item.snapshot === undefined || Boolean(restoreItem(item.snapshot)))
     );
     return { records, available: records.length === data.records.length };
@@ -64,6 +66,7 @@ export function recordAttempt(records, item, correct, now = Date.now()) {
     age: item.age,
     blankType: item.blankType,
     difficulty: item.difficulty,
+    ...(item.format ? { format: item.format } : {}),
     attempts: (previous?.attempts || 0) + 1,
     streak,
     updatedAt: now,
