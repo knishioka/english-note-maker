@@ -191,7 +191,9 @@ describe('lesson library and file reuse', () => {
     ]) {
       expect(() => importSet(value)).toThrow();
     }
-    expect(() => exportSet({ ...set, items: Array(6).fill(set.items[0]) })).toThrow();
+    const worksheet = { ...set, items: Array(200).fill(set.items[0]) };
+    expect(importSet(exportSet(worksheet)).items).toEqual(worksheet.items);
+    expect(() => exportSet({ ...set, items: Array(201).fill(set.items[0]) })).toThrow();
   });
   it('round-trips the library and rejects broken data or writes without overwriting', () => {
     const storage = window.localStorage;

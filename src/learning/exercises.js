@@ -1,3 +1,4 @@
+import { FORMATS, scramble, reviewedParts } from './formats.js';
 import { generateClozeText, renderClozeText, validBlanks } from './cloze.js';
 
 export const AGES = ['4-6', '7-9', '10-12'];
@@ -20,7 +21,18 @@ export function phraseIdOf(phrase) {
 // `exercise` lets a caller keep blanks that were already rendered (for example
 // the worksheet that was just printed) instead of drawing new ones.
 export function createLessonItem(phrase, settings, exercise) {
+  const format = settings.format === 'cloze' ? undefined : settings.format;
+  const extras = {};
+  if (format === 'order') {
+    extras.parts =
+      settings.english === phrase.english && settings.parts
+        ? [...settings.parts]
+        : scramble(phrase.english);
+  }
   return {
+    ...(format ? { format } : {}),
+    ...extras,
+    ...(format === 'grammar' ? { prompt: phrase.prompt } : {}),
     phraseId: phraseIdOf(phrase),
     revision: phrase.revision || 1,
     english: phrase.english,
@@ -34,8 +46,22 @@ export function createLessonItem(phrase, settings, exercise) {
     acceptedEnglish: phrase.acceptedEnglish || [],
     exercise:
       exercise ||
-      generateClozeText(phrase.english, settings.blankType, settings.difficulty, phrase),
+      (format
+        ? fullAnswer(phrase.english)
+        : generateClozeText(phrase.english, settings.blankType, settings.difficulty, phrase)),
   };
+}
+
+export function changeFormat(item, format) {
+  if (format === 'same' || format === (item.format || 'cloze')) return item;
+  const next = format === 'writing' && item.phraseId.startsWith('word-') ? 'spelling' : format;
+  const converted = createLessonItem(item, { ...item, format: next, blankType: 'word' });
+  if (item.locked) converted.locked = true;
+  return converted;
+}
+
+function fullAnswer(english) {
+  return { display: '', answers: [english], blanks: [] };
 }
 
 const shortText = (value, max = 500) => typeof value === 'string' && value.length <= max;
@@ -44,6 +70,9 @@ const textList = (value) =>
 
 export function snapshotItem(item) {
   return {
+    ...(item.format ? { format: item.format } : {}),
+    ...(item.format === 'order' ? { parts: [...item.parts] } : {}),
+    ...(item.format === 'grammar' ? { prompt: item.prompt } : {}),
     phraseId: item.phraseId,
     revision: item.revision,
     english: item.english,
@@ -59,6 +88,27 @@ export function snapshotItem(item) {
   };
 }
 
+function validQuestion(item) {
+  if (item.format === undefined) return validBlanks(item.english, item.blanks);
+  if (
+    typeof item.format !== 'string' ||
+    !Object.hasOwn(FORMATS, item.format) ||
+    item.format === 'cloze' ||
+    !item.english.trim() ||
+    !Array.isArray(item.blanks) ||
+    item.blanks.length
+  )
+    return false;
+  if (item.format === 'grammar') return shortText(item.prompt) && Boolean(item.prompt.trim());
+  if (item.format === 'order') {
+    if (!textList(item.parts) || item.parts.length < 2 || item.parts.some((part) => !part.trim()))
+      return false;
+    const words = (text) => JSON.stringify(text.split(/\s+/).sort());
+    return words(item.parts.join(' ')) === words(item.english.replace(/[.?!]$/, ''));
+  }
+  return true;
+}
+
 export function restoreItem(value) {
   if (
     !value ||
@@ -67,6 +117,7 @@ export function restoreItem(value) {
     !Number.isInteger(value.revision) ||
     value.revision < 1 ||
     !shortText(value.english) ||
+    /[<>]/.test(value.english) ||
     !shortText(value.japanese) ||
     !shortText(value.situation) ||
     !shortText(value.category, 80) ||
@@ -75,15 +126,17 @@ export function restoreItem(value) {
     !DIFFICULTIES.includes(value.difficulty) ||
     !textList(value.focusWords) ||
     !textList(value.acceptedEnglish) ||
-    !validBlanks(value.english, value.blanks)
+    !validQuestion(value)
   )
     return null;
-  const exercise = renderClozeText(value.english, value.blanks, value.blankType);
+  const exercise = value.format
+    ? fullAnswer(value.english)
+    : renderClozeText(value.english, value.blanks, value.blankType);
   return { ...snapshotItem({ ...value, exercise }), exercise };
 }
 
 export function findCurrentPhrase(item, getPhrasePool) {
-  const pool = getPhrasePool(item.category, item.age);
+  const pool = getPhrasePool(item.category, item.age, item.format);
   const byId = pool.find((p) => p.id === item.phraseId);
   if (byId) return byId;
   // Only v1 records lack a fixed ID. Never reconnect an unknown v2 ID by text.
@@ -97,9 +150,14 @@ export function findCurrentPhrase(item, getPhrasePool) {
 
 export function refreshItem(item, getPhrasePool) {
   const phrase = findCurrentPhrase(item, getPhrasePool);
-  if (!phrase) return null;
+  if (
+    !phrase ||
+    (item.format === 'order' && !reviewedParts(phrase.english)) ||
+    (item.format === 'grammar' && !phrase.prompt)
+  )
+    return null;
   const current = createLessonItem(phrase, item);
-  if (item.exercise && item.english === phrase.english) {
+  if (!item.format && item.exercise && item.english === phrase.english) {
     current.exercise = renderClozeText(phrase.english, item.exercise.blanks, item.blankType);
   }
   current.revised = Boolean(item.english !== phrase.english || item.revision !== current.revision);
@@ -120,7 +178,7 @@ export function fillAnswers(item, answers) {
 // not accidentally accept a combination that was never reviewed.
 export function gradeAnswers(item, answers) {
   if (answers.length !== item.exercise.answers.length) return false;
-  const completed = normalizeAnswer(fillAnswers(item, answers));
+  const completed = normalizeAnswer(item.format ? answers[0] : fillAnswers(item, answers));
   return [item.english, ...item.acceptedEnglish].some(
     (sentence) => normalizeAnswer(sentence) === completed
   );

@@ -833,15 +833,10 @@ body::before {
     break-inside: avoid !important;
   }
 
-  /* 最後のページ以外の後に改ページ */
-  .note-page:not(:last-of-type) {
-    page-break-after: always !important;
-    break-after: page !important;
-  }
-
-  .note-page:last-of-type {
-    page-break-after: avoid !important;
-    break-after: avoid !important;
+  /* 各用紙は個別の枠に入っているので、2枚目以降の枠の前で改ページする。 */
+  .note-page-frame ~ .note-page-frame {
+    page-break-before: always;
+    break-before: page;
   }
 
   /* ベースライン - 印刷時の線種維持 */
@@ -929,7 +924,7 @@ body::before {
 }
 
 .print-preview-modal.modal-visible {
-  display: flex !important;
+  display: flex;
   opacity: 1;
 }
 
@@ -1009,50 +1004,19 @@ body::before {
 
 .a4-preview-container {
   flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   overflow: auto;
   background: #f5f5f5;
   border-radius: 8px;
-  padding: 2rem;
+  padding: 1rem;
 }
 
 .a4-preview-page {
-  width: 210mm;
-  height: 297mm;
-  background: white;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  border-radius: 4px;
-  /* 中の .note-page が印刷と同じ余白を持つので、ここでは余白を足さない */
-  padding: 0;
-  transform: scale(0.6);
-  transform-origin: center;
-  overflow: hidden;
-  position: relative;
-}
-
-.a4-preview-page.zoom-50 {
-  transform: scale(0.5);
-}
-.a4-preview-page.zoom-60 {
-  transform: scale(0.6);
-}
-.a4-preview-page.zoom-70 {
-  transform: scale(0.7);
-}
-.a4-preview-page.zoom-80 {
-  transform: scale(0.8);
-}
-.a4-preview-page.zoom-90 {
-  transform: scale(0.9);
-}
-.a4-preview-page.zoom-100 {
-  transform: scale(1);
+  margin: 0 auto;
 }
 
 .preview-controls {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
   padding: 1rem 0;
@@ -1065,78 +1029,16 @@ body::before {
   width: auto;
 }
 
-/* 印刷プレビューは A4 実寸のまま見せる（モーダル側で縮小しているため） */
-.a4-preview-page .note-page-frame {
-  display: block;
-  height: auto;
-  overflow: visible;
-}
-
-.a4-preview-page .note-page {
-  transform: none;
-}
-
-/* プレビュー内のスタイル調整 - 印刷スタイルを模倣 */
-.a4-preview-page .phrase-practice {
-  padding: 0;
-}
-
-.a4-preview-page .phrase-grid {
-  grid-template-columns: 1fr;
-  gap: 3mm 5mm;
-}
-
-.a4-preview-page .phrase-item {
-  margin-bottom: 0;
-  page-break-inside: avoid;
-}
-
-.a4-preview-page .phrase-header {
-  margin-bottom: 0;
-}
-
-.a4-preview-page .phrase-english {
-  font-size: 12pt;
-}
-
-.a4-preview-page .phrase-japanese {
-  font-size: 9.5pt;
-}
-
-.a4-preview-page .phrase-usage {
-  font-size: 7.5pt;
-}
-
-.a4-preview-page .phrase-focus-words {
-  font-size: 7.5pt;
-}
-
+/* 印刷プレビューでも用紙の寸法と文字の折り返しを維持する。 */
 .a4-preview-page .phrase-situation {
-  font-size: 8pt;
   background: none;
-  border: 1px solid #cbd5f5;
+  border-color: #ddd;
 }
 
-.a4-preview-page .cloze-practice {
-  padding: 0;
-}
-
-.a4-preview-page .cloze-grid {
-  grid-template-columns: 1fr;
-  gap: 1.5mm 5mm;
-}
-
-.a4-preview-page .cloze-item {
-  margin-bottom: 0;
-  page-break-inside: avoid;
-}
-
-.a4-preview-page .cloze-english {
-  font-size: 12pt;
-}
-
-.a4-preview-page .cloze-japanese {
-  font-size: 9.5pt;
+.a4-preview-page .cloze-blank,
+.a4-preview-page .cloze-letter-count,
+.a4-preview-page .cloze-number {
+  color: #000;
 }
 
 /* プレビューでのベースライン色調整 */
@@ -1170,16 +1072,6 @@ body::before {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
-
-  .controls {
-    order: 2;
-  }
-
-  .preview {
-    order: 1;
-  }
-
-  /* 幅に応じた縮小は --preview-scale（JS が設定）に一本化している */
 
   .phrase-grid {
     grid-template-columns: 1fr;
@@ -1830,4 +1722,108 @@ body::before {
 .cloze-sheet-number {
   font-weight: 700;
   color: #334155;
+}
+
+/* ヒントと別紙解答もプレビューと印刷で同じ寸法を使う */
+.cloze-practice,
+.answer-page {
+  overflow-wrap: anywhere;
+}
+.cloze-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cloze-header .phrase-situation {
+  max-width: 34%;
+}
+.fold-hints {
+  border-top: 0.3mm dashed #455c55;
+  padding-top: 2mm;
+  margin-top: 3mm;
+  font-size: 10pt;
+  line-height: 1.5;
+  break-inside: avoid;
+}
+.answer-page .practice-title {
+  margin-bottom: 3mm;
+}
+.answer-checks,
+.answer-japanese {
+  font-size: 10pt;
+  line-height: 1.45;
+  color: #394d47;
+}
+.answer-checks {
+  margin-bottom: 4mm;
+}
+.answer-row {
+  display: grid;
+  grid-template-columns: 32mm minmax(0, 1fr);
+  gap: 3mm;
+  break-inside: avoid;
+  border-top: 0.25mm solid #abb8b4;
+  padding: 2.3mm 0;
+  font-size: 10pt;
+  line-height: 1.4;
+}
+.answer-english {
+  font-size: 13pt;
+}
+.answer-english strong {
+  text-decoration: underline;
+  text-underline-offset: 0.5mm;
+}
+.answer-position {
+  font-size: 11pt;
+}
+
+.cloze-practice:has(.fold-hints) .baseline-group {
+  margin-bottom: 0.6mm;
+}
+.cloze-practice:has(.fold-hints) .cloze-grid {
+  row-gap: 1mm;
+}
+.note-page:has(.fold-hints) {
+  display: flex;
+  flex-direction: column;
+}
+.cloze-practice:has(.fold-hints) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.fold-hints {
+  margin-top: auto;
+}
+.cloze-practice:has(.fold-hints) .cloze-grid {
+  margin-bottom: 2mm;
+}
+.cloze-practice .cloze-blank:has(.cloze-box:nth-child(34)) {
+  max-width: 100%;
+  white-space: normal;
+}
+.writing-row {
+  align-items: center;
+}
+.writing-row .baseline-group + .baseline-group {
+  margin-top: 3mm;
+}
+.writing-page .practice-title {
+  margin-bottom: 3mm;
+}
+.writing-page .writing-position {
+  font-size: 11pt;
+}
+.cloze-practice .cloze-answers-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.translation-prompt {
+  font-size: 12pt;
+  color: var(--text-color);
+  line-height: 1.5;
+}
+@media screen {
+  .note-page-frame + .note-page-frame {
+    margin-top: 18px;
+  }
 }

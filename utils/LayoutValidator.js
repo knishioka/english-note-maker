@@ -91,7 +91,9 @@ class LayoutValidator {
     });
 
     const avgValue = values.reduce((a, b) => a + b, 0) / values.length;
-    const isValid = avgValue >= rule.min && avgValue <= rule.max;
+    // CSSのサブピクセル丸めで指定どおりの8mmが境界外にならないようにする。
+    const tolerance = rule.unit === 'mm' ? 0.01 : 0;
+    const isValid = avgValue >= rule.min - tolerance && avgValue <= rule.max + tolerance;
 
     return {
       rule: ruleName,

@@ -7,8 +7,17 @@ import {
   serializeUrlStateToSearch,
 } from './src/url-state.js';
 import { buildSightWordSequence, sanitizeSightWordCount } from './src/sight-word-sequence.js';
-import { generateClozeText } from './src/learning/cloze.js';
-import { createLessonItem } from './src/learning/exercises.js';
+import {
+  FORMATS,
+  questionInstruction,
+  grammar,
+  questionPrompt,
+  reviewedParts,
+} from './src/learning/formats.js';
+import { initQuestionEditor } from './src/learning/question-editor.js';
+import { activityContent, activityPages } from './src/learning/activities.js';
+import { composePages } from './src/learning/print-pages.js';
+import { changeFormat, createLessonItem } from './src/learning/exercises.js';
 import { buildHistory, countPhrases, orderPhrases } from './src/learning/scheduler.js';
 import { initLearningStudio } from './src/learning/studio.js';
 import { SIGHT_WORDS } from './src/data/sight-words.js';
@@ -28,10 +37,10 @@ let currentExamples = [];
 let urlStateSyncEnabled = false;
 let shouldReplaceUrlOnNextPreview = false;
 
-let currentExamplesMeta = { key: '', perPageCount: 0, pageCount: 0 };
-let wordSequenceCache = { key: '', perPage: 0, pageCount: 0, fingerprint: '', sequence: [] };
-let phraseSequenceCache = { key: '', perPage: 0, pageCount: 0, fingerprint: '', sequence: [] };
-let clozeSequenceCache = { key: '', perPage: 0, pageCount: 0, fingerprint: '', sequence: [] };
+let currentExamplesMeta = {};
+let wordSequenceCache = {};
+let phraseSequenceCache = {};
+let clozeSequenceCache = {};
 const clozeExerciseCache = new Map();
 let fixedWorksheetItems = null;
 let fixedWorksheetTitle = '';
@@ -39,7 +48,6 @@ let fixedWorksheetTitle = '';
 let learningStudio = null;
 // 直近に描画した穴埋めページの内容。印刷時にそのまま記録する。
 const renderedClozePages = new Map();
-let renderedClozeSettings = null;
 const FIXED_WORKSHEET_CONTROLS = [
   'practiceMode',
   'ageGroup',
@@ -49,9 +57,16 @@ const FIXED_WORKSHEET_CONTROLS = [
   'clozeSelection',
   'pageCount',
   'shuffleCloze',
+  'questionFormat',
+  'testTheme',
 ];
 
 function setFixedWorksheet(items, title = '') {
+  if (!items) {
+    reissue = null;
+    control('fitOne').checked = false;
+    questionEditor?.reset();
+  }
   fixedWorksheetItems = items;
   fixedWorksheetTitle = items ? title : '';
   for (const id of FIXED_WORKSHEET_CONTROLS) {
@@ -60,17 +75,11 @@ function setFixedWorksheet(items, title = '') {
   }
   const notice = document.getElementById('fixedWorksheetNotice');
   if (notice) notice.hidden = !items;
+  document.getElementById('worksheetRevision').hidden = !items?.some((item) => item.revised);
 }
-let phonicsSequenceCache = { key: '', perPage: 0, pageCount: 0, fingerprint: '', sequence: [] };
-let sentenceSequenceCache = {
-  key: '',
-  perPage: 0,
-  pageCount: 0,
-  fingerprint: '',
-  sequence: [],
-  emptySource: false,
-};
-let sightWordSequenceCache = { perPage: 0, pageCount: 0, fingerprint: '', sequence: [] };
+let phonicsSequenceCache = {};
+let sentenceSequenceCache = {};
+let sightWordSequenceCache = {};
 
 const PX_TO_MM = 0.2645833333;
 const A4_HEIGHT_MM = 297;
@@ -95,28 +104,23 @@ let setCurrentExampleIndicesImpl = () => {};
 let setCustomExamplesImpl = () => {};
 
 const modulesReady = (async () => {
-  const [
-    exampleModule,
-    wordModule,
-    alphabetModule,
-    phraseModule,
-    appConfigModule,
-    phonicsModule,
-    phraseCollectionsModule,
-  ] = await Promise.all([
-    import('./src/data/example-sentences.js'),
-    import('./src/data/word-lists.js'),
-    import('./src/data/alphabet-data.js'),
-    import('./src/data/phrase-data.js'),
-    import('./src/models/app-config.js'),
-    import('./src/data/phonics-data.js'),
-    import('./src/data/phrase-collections.js'),
-  ]);
+  const [alphabetModule, phraseModule, appConfigModule, phonicsModule, phraseCollectionsModule] =
+    await Promise.all([
+      import('./src/data/alphabet-data.js'),
+      import('./src/data/phrase-data.js'),
+      import('./src/models/app-config.js'),
+      import('./src/data/phonics-data.js'),
+      import('./src/data/phrase-collections.js'),
+    ]);
 
-  EXAMPLE_SENTENCES_BY_AGE = exampleModule.EXAMPLE_SENTENCES_BY_AGE;
-  WORD_LISTS = wordModule.WORD_LISTS;
+  const [practice, phrases] = await Promise.all([
+    phraseCollectionsModule.loadPracticeData(),
+    phraseCollectionsModule.loadMergedPhraseData(phraseModule.PHRASE_DATA),
+  ]);
+  EXAMPLE_SENTENCES_BY_AGE = practice.sentences;
+  WORD_LISTS = practice.words;
   ALPHABET_DATA = alphabetModule.ALPHABET_DATA;
-  PHRASE_DATA = await phraseCollectionsModule.loadMergedPhraseData(phraseModule.PHRASE_DATA);
+  PHRASE_DATA = phrases;
   SIGHT_WORDS_DATA = SIGHT_WORDS;
   PHONICS_DATA = phonicsModule.PHONICS_DATA;
   PHONICS_PATTERN_OPTIONS = phonicsModule.PHONICS_PATTERN_OPTIONS;
@@ -161,21 +165,21 @@ function setCustomExamples(examples) {
 }
 
 function resetExampleCacheMeta() {
-  currentExamplesMeta = { key: '', perPageCount: 0, pageCount: 0 };
+  currentExamplesMeta = {};
 }
 
 function resetWordCache() {
-  wordSequenceCache = { key: '', perPage: 0, pageCount: 0, fingerprint: '', sequence: [] };
+  wordSequenceCache = {};
 }
 
 function resetPhraseCache() {
-  phraseSequenceCache = { key: '', perPage: 0, pageCount: 0, fingerprint: '', sequence: [] };
+  phraseSequenceCache = {};
 }
 
 // 出題順だけを作り直す（固定セットや空欄のキャッシュは保持）。
 // 学習記録や印刷記録が変わったときに呼ぶ。
 function resetClozeSequence() {
-  clozeSequenceCache = { key: '', perPage: 0, pageCount: 0, fingerprint: '', sequence: [] };
+  clozeSequenceCache = {};
 }
 
 function resetClozeCache() {
@@ -195,7 +199,11 @@ function getClozeSelectionMode() {
 
 // 穴埋めプリントの出題順。おまかせでは復習 → 未出題 → 出題済みの順に並べる。
 function orderClozePhrases(phrases, blankType, mode) {
-  return orderPhrases(phrases, { mode, blankType }, getLearningHistory());
+  return orderPhrases(
+    phrases,
+    { mode, blankType, format: getSettings().format },
+    getLearningHistory()
+  );
 }
 
 function updateClozeHistoryNotice() {
@@ -205,67 +213,53 @@ function updateClozeHistoryNotice() {
     notice.textContent = '';
     return;
   }
-  const category = document.getElementById('clozeCategory')?.value || 'greetings';
-  const ageGroup = document.getElementById('ageGroup')?.value || '7-9';
-  const blankType = document.getElementById('clozeBlankType')?.value || 'word';
-  const pool = getPhrasePool(category, ageGroup);
+  const { format, blankType } = getSettings();
+  const pool = activePool();
   if (!pool.length) {
     notice.textContent = '';
     return;
   }
-  const counts = countPhrases(pool, blankType, getLearningHistory());
+  const counts = countPhrases(pool, format || blankType, getLearningHistory());
   notice.textContent = `この条件の問題 ${pool.length}件：復習 ${counts.due} · 未出題 ${counts.fresh} · 出題済み ${counts.seen}`;
 }
 
 // 印刷する穴埋め問題を、描画した順番・空欄のまま学習記録側に渡す。
 function collectRenderedClozeItems() {
-  if (fixedWorksheetItems) return fixedWorksheetItems;
-  if (!renderedClozeSettings) return [];
-  const pages = [...renderedClozePages.keys()].sort((a, b) => a - b);
-  return pages.flatMap((page) =>
-    renderedClozePages
-      .get(page)
-      .map(({ phrase, exercise }) =>
-        createLessonItem(
-          phrase,
-          { ...renderedClozeSettings, category: phrase.category || renderedClozeSettings.category },
-          exercise
-        )
-      )
-  );
+  return [...renderedClozePages.values()].flat();
 }
 
 function logPrintedWorksheet() {
   if (!learningStudio || document.getElementById('practiceMode')?.value !== 'cloze') return false;
   const items = collectRenderedClozeItems();
-  if (!items.length) return false;
+  if (!items.length || control('worksheetOutput').value === 'answers') return false;
   return Boolean(
-    learningStudio.logWorksheet(items, fixedWorksheetItems ? fixedWorksheetTitle : '')
+    learningStudio.logWorksheet(items, fixedWorksheetItems ? fixedWorksheetTitle : '', positions)
   );
 }
 
 function resetPhonicsCache() {
-  phonicsSequenceCache = { key: '', perPage: 0, pageCount: 0, fingerprint: '', sequence: [] };
+  phonicsSequenceCache = {};
 }
 
 function resetSentenceCache() {
-  sentenceSequenceCache = {
-    key: '',
-    perPage: 0,
-    pageCount: 0,
-    fingerprint: '',
-    sequence: [],
-    emptySource: false,
-  };
+  sentenceSequenceCache = {};
 }
 
 function resetSightWordCache() {
-  sightWordSequenceCache = { perPage: 0, pageCount: 0, fingerprint: '', sequence: [] };
+  sightWordSequenceCache = {};
 }
 
 // カテゴリーキー → 日本語ラベル（cloze / phrase 両モードで共有）
 const CATEGORY_NAMES = {
   all: 'すべてのカテゴリー',
+  animals: '動物',
+  food: '食べ物',
+  colors: '色',
+  numbers: '数',
+  calendar: '曜日・月',
+  daily: '日常会話',
+  hobby: '趣味',
+  sports: 'スポーツ',
   greetings: 'あいさつ',
   self_introduction: '自己紹介',
   school: '学校生活',
@@ -341,37 +335,12 @@ function getPhrasePool(category, ageGroup) {
 }
 
 function reportInitializationFailure(error) {
-  const learningMessage = document.getElementById('learnMessage');
-  if (learningMessage) {
-    learningMessage.setAttribute('role', 'alert');
-    learningMessage.textContent =
-      '教材を読み込めませんでした。接続を確認して、ページを再読み込みしてください。';
-  }
-  const message = 'Initialization failed due to module load error';
-
-  if (window.Debug) {
-    window.Debug.error('INIT', message, { error });
-    return;
-  }
-
-  const existingBanner = document.getElementById('app-init-error');
-  if (existingBanner) {
-    existingBanner.textContent = `${message}: ${error.message}`;
-    return;
-  }
-
-  const banner = document.createElement('div');
-  banner.id = 'app-init-error';
-  banner.setAttribute('role', 'alert');
-  banner.textContent = `${message}: ${error.message}`;
-  banner.style.backgroundColor = '#f44336';
-  banner.style.color = '#ffffff';
-  banner.style.padding = '12px';
-  banner.style.textAlign = 'center';
-  banner.style.fontWeight = 'bold';
-  banner.style.margin = '0';
-
-  document.body.prepend(banner);
+  const status = document.getElementById('appStatus');
+  status.hidden = false;
+  status.setAttribute('role', 'alert');
+  status.textContent =
+    '教材を読み込めませんでした。接続を確認して、ページを再読み込みしてください。';
+  window.Debug?.error('INIT', 'Initialization failed due to module load error', { error });
 }
 
 // カスタム例文を保存する配列
@@ -589,6 +558,7 @@ const OPTION_SECTION_IDS = [
   'phraseOptions',
   'phraseDifficultyOptions',
   'clozeOptions',
+  'activityOptions',
   'phonicsOptions',
   'sentenceDifficultyOptions',
   'sightWordOptions',
@@ -623,6 +593,10 @@ const PRACTICE_MODE_CONFIGS = {
   },
   cloze: {
     sections: ['ageOptions', 'clozeOptions'],
+    checkboxes: { showExamples: false, showTranslation: false },
+  },
+  activities: {
+    sections: ['activityOptions'],
     checkboxes: { showExamples: false, showTranslation: false },
   },
   sightWords: {
@@ -677,41 +651,229 @@ function syncPhonicsPatternOptions() {
   phonicsSelect.value = hasPreviousValue ? previousValue : options[0].value;
 }
 
+const control = (id) => document.getElementById(id);
+let questionEditor;
+let positions = [];
+let reissue;
+
+function getPaper() {
+  return {
+    lineHeight: Number(control('lineHeight').value),
+    lineColor: control('lineColor').value,
+    showHeader: control('showHeader').checked,
+    inline: control('showClozeAnswers').checked,
+    separateWriting: control('separateWriting').checked,
+    output: control('worksheetOutput').value,
+    hint: control('hintLevel').value,
+  };
+}
+
+function getSettings() {
+  const age = control('ageGroup').value;
+  const format = control('questionFormat').value;
+  const cloze = format === 'cloze';
+  return {
+    age,
+    format: cloze ? undefined : format,
+    category: control(cloze ? 'clozeCategory' : 'testTheme').value || 'all',
+    difficulty: cloze ? resolveClozeDifficulty(control('clozeDifficulty').value, age) : 'normal',
+    blankType: cloze ? control('clozeBlankType').value : 'word',
+    mode: getClozeSelectionMode(),
+  };
+}
+
+function getQuestionPool(category, age, format) {
+  if (format === 'grammar') return grammar;
+  const all = category === 'all';
+  const words = Object.values(WORD_LISTS).flatMap((group) => group[age] || []);
+  const sentences = EXAMPLE_SENTENCES_BY_AGE[age] || [];
+  const match = (item) => all || item.category === category;
+  if (format === 'spelling') return words.filter(match);
+  if (format === 'order' || format === 'writing')
+    return sentences.filter((item) => match(item) && reviewedParts(item.english));
+  return getPhrasePool(category, age);
+}
+
+function lookupPool(category, age) {
+  // 別形式で再挑戦した場合も元の教材IDで照合する。
+  return [
+    ...getPhrasePool(category, age),
+    ...getQuestionPool(category, age, 'spelling'),
+    ...(EXAMPLE_SENTENCES_BY_AGE[age] || []),
+    ...grammar,
+  ];
+}
+
+function activePool() {
+  const { category, age, format } = getSettings();
+  return getQuestionPool(category, age, format);
+}
+
+function syncQuestionControls() {
+  const active = control('practiceMode').value === 'cloze';
+  const format = control('questionFormat').value;
+  const output = control('worksheetOutput').value;
+  control('questionTools').hidden = !active;
+  control('blankOptions').hidden = format !== 'cloze';
+  control('testThemeLabel').hidden = !['spelling', 'order', 'writing'].includes(format);
+  const selector = control('testTheme');
+  const themes =
+    format === 'spelling'
+      ? ['animals', 'food', 'colors', 'numbers', 'calendar']
+      : ['daily', 'school', 'family', 'hobby', 'animals'];
+  const { age } = getSettings();
+  const key = format + age;
+  if (selector.dataset.pool !== key) {
+    const selected = selector.value;
+    selector.dataset.pool = key;
+    selector.replaceChildren();
+    for (const value of ['all', ...themes]) {
+      if (
+        value !== 'all' &&
+        (!['spelling', 'order', 'writing'].includes(format) ||
+          !getQuestionPool(value, age, format).length)
+      )
+        continue;
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = CATEGORY_NAMES[value];
+      option.selected = selected === value;
+      selector.append(option);
+    }
+  }
+  control('separateWriting').disabled = output === 'answers';
+  control('showClozeAnswers').disabled = output !== 'questions';
+  if (output !== 'questions') control('showClozeAnswers').checked = false;
+  control('hintLabel').hidden = !['practice', 'bundle'].includes(output);
+  const uneditable = !fixedWorksheetItems || Boolean(reissue);
+  control('fitOne').parentElement.hidden = uneditable;
+  control('changeFormat').hidden = uneditable;
+  if (!uneditable) {
+    for (const button of control('changeFormat').querySelectorAll('button')) {
+      const next = button.dataset.format;
+      button.hidden =
+        next === format ||
+        (next === 'order' && !fixedWorksheetItems.every((item) => reviewedParts(item.english))) ||
+        (next === 'writing' && format === 'spelling');
+    }
+  }
+  control('pageCount').parentElement.hidden =
+    (active && Boolean(fixedWorksheetItems)) || control('practiceMode').value === 'activities';
+}
+
+function openWorksheet(items, title = '', options = {}) {
+  const first = items[0];
+  const paper = options.paper;
+  resetClozeCache();
+  control('practiceMode').value = 'cloze';
+  control('questionFormat').value = first.format || 'cloze';
+  control('ageGroup').value = first.age;
+  const category = items.every((item) => item.category === first.category) ? first.category : 'all';
+  control('clozeCategory').value = category;
+  if (!control('clozeCategory').value) control('clozeCategory').value = 'all';
+  control('clozeDifficulty').value = first.difficulty;
+  control('clozeBlankType').value = first.blankType;
+  control('worksheetOutput').value = options.answers ? 'answers' : paper?.output || 'questions';
+  control('hintLevel').value = paper?.hint || 'initial';
+  control('separateWriting').checked = Boolean(paper?.separateWriting);
+  control('showClozeAnswers').checked = Boolean(paper?.inline);
+  if (paper) {
+    control('lineHeight').value = String(paper.lineHeight);
+    control('lineColor').value = paper.lineColor;
+    control('showHeader').checked = paper.showHeader;
+  }
+  updateOptionsVisibility();
+  syncQuestionControls();
+  control('testTheme').value = category;
+  if (!control('testTheme').value) control('testTheme').value = 'all';
+  reissue = options.answers ? options : null;
+  setFixedWorksheet(items, title);
+  updatePreview();
+}
+
+function initQuestions() {
+  // 編集中に別形式から戻ったときも、決定済みの空欄・語順を使う。
+  const variants = new WeakMap();
+  function switchFormat(item, format) {
+    const choices = variants.get(item) || new Map([[item.format || 'cloze', item]]);
+    const next = choices.get(format) || changeFormat(item, format);
+    choices.set(format, next);
+    variants.set(next, choices);
+    return next;
+  }
+  control('changeFormat').addEventListener('click', (event) => {
+    const format = event.target.dataset.format;
+    if (!format || !fixedWorksheetItems) return;
+    const items = fixedWorksheetItems.map((item) => switchFormat(item, format));
+    control('questionFormat').value = items[0].format || 'cloze';
+    setFixedWorksheet(items, '同じ問題で練習');
+    updatePreview();
+  });
+  questionEditor = initQuestionEditor({
+    getSettings,
+    getHistory: getLearningHistory,
+    getPool: activePool,
+    getItems: () => fixedWorksheetItems || collectRenderedClozeItems(),
+    apply(items) {
+      reissue = null;
+      setFixedWorksheet(items, '選んだ問題セット');
+      updatePreview();
+    },
+    broaden() {
+      control('clozeCategory').value = 'all';
+      control('testTheme').value = 'all';
+      if (!fixedWorksheetItems) updatePreview();
+    },
+  });
+  for (const id of ['questionFormat', 'testTheme'])
+    control(id).addEventListener('change', () => {
+      resetClozeCache();
+      updatePreview();
+    });
+  control('worksheetOutput').addEventListener('change', () => {
+    reissue = null;
+    const items = collectRenderedClozeItems();
+    if (
+      !fixedWorksheetItems &&
+      items.length &&
+      ['practice', 'bundle'].includes(control('worksheetOutput').value)
+    )
+      setFixedWorksheet(items, '選んだ問題セット');
+    updatePreview();
+  });
+  control('separateWriting').addEventListener('change', () => {
+    if (!fixedWorksheetItems) setFixedWorksheet(collectRenderedClozeItems(), '選んだ問題セット');
+    updatePreview();
+  });
+  for (const id of ['fitOne', 'hintLevel', 'activityPack'])
+    control(id).addEventListener('change', updatePreview);
+}
+
 function init() {
   syncPhonicsPatternOptions();
   hydrateCustomExamplesFromStorage();
   updateOptionsVisibility();
   hydrateWorksheetSettingsFromUrl();
   learningStudio = initLearningStudio({
-    getPhrasePool,
+    getPhrasePool: lookupPool,
+    getPaper,
     categoryNames: CATEGORY_NAMES,
     onWorksheetOpen: updatePreview,
-    // 答え合わせや練習で記録が変わったら、次に開くプリントの出題順を作り直す
+    getWorksheetItems: collectRenderedClozeItems,
     onHistoryChange: resetClozeSequence,
-    onPrintLesson: (items, title) => {
-      const first = items[0];
-      const values = {
-        practiceMode: 'cloze',
-        ageGroup: first.age,
-        clozeCategory: first.category,
-        clozeDifficulty: first.difficulty,
-        clozeBlankType: first.blankType,
-      };
-      for (const [id, value] of Object.entries(values)) document.getElementById(id).value = value;
-      document.getElementById('practiceMode').dispatchEvent(new Event('change'));
-      document.getElementById('showClozeAnswers').checked = false;
-      setFixedWorksheet(items, title);
-      updatePreview();
-    },
+    onPrintLesson: openWorksheet,
   });
+  initQuestions();
   setupEventListeners();
   document.getElementById('releaseWorksheet').addEventListener('click', () => {
+    control('worksheetOutput').value = 'questions';
     resetClozeCache();
     updatePreview();
   });
   setupPreviewScaleSync();
   renderCustomExamplesList();
   updatePreview();
+  document.getElementById('appStatus').hidden = true;
 }
 
 // プレビュー領域の幅が変わったら縮小率を計算し直す（レイアウト自体は A4 実寸のまま）
@@ -755,6 +917,10 @@ function hydrateWorksheetSettingsFromUrl() {
   }
 
   applyUrlStateToDocument(parsedState, document);
+  syncQuestionControls();
+  const theme = new URL(window.location.href).searchParams.get('testTheme');
+  if (theme && [...control('testTheme').options].some((option) => option.value === theme))
+    control('testTheme').value = theme;
   resetWordCache();
   resetPhraseCache();
   resetPhonicsCache();
@@ -782,7 +948,7 @@ function updateBrowserUrlState() {
   }
 
   const params = new globalThis.URLSearchParams(serializeUrlStateToSearch(document));
-  params.set('view', document.body.dataset.view || 'learn');
+  params.set('view', document.body.dataset.view || 'worksheet');
   const nextSearch = params.toString();
   const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${
     window.location.hash
@@ -858,27 +1024,14 @@ function setupEventListeners() {
     updatePreview();
   });
 
-  addEventListenerIfExists(elements.lineHeight, 'change', () => {
-    resetWordCache();
-    resetPhraseCache();
-    resetPhonicsCache();
-    resetSentenceCache();
-    updatePreview();
-  });
+  addEventListenerIfExists(elements.lineHeight, 'change', updatePreview);
 
   [elements.lineColor, elements.showHeader].forEach((element) =>
     addEventListenerIfExists(element, 'change', updatePreview)
   );
 
   if (elements.pageCount) {
-    const handlePageCountChange = () => {
-      resetWordCache();
-      resetPhraseCache();
-      resetPhonicsCache();
-      resetClozeCache();
-      resetSentenceCache();
-      updatePreview();
-    };
+    const handlePageCountChange = updatePreview;
     addEventListenerIfExists(elements.pageCount, 'change', handlePageCountChange);
     addEventListenerIfExists(elements.pageCount, 'input', handlePageCountChange);
   }
@@ -1032,6 +1185,7 @@ function updatePreview() {
   // （旧実装は generateAlphabetPractice 内の setTimeout で再帰的に updatePreview を呼んでおり、
   //   不要な二重レンダリング＆ pageCount.max を超えると無限ループする恐れがあった）
   bumpPageCountForAlphabet();
+  syncQuestionControls();
 
   const state = getPreviewState();
   const notePreview = document.getElementById('notePreview');
@@ -1051,8 +1205,57 @@ function updatePreview() {
   renderNotePreview(notePreview, state, initialOverrides);
 
   const adjustmentResult = autoAdjustPreview(notePreview, state, baseLayout, initialOverrides);
+  if (
+    state.practiceMode === 'cloze' &&
+    fixedWorksheetItems &&
+    state.pageCount > 1 &&
+    adjustmentResult.success
+  ) {
+    // 末尾の1問だけで用紙を使わないよう、同じ枚数で均等に配置して再測定する。
+    const balanced = Math.ceil(fixedWorksheetItems.length / state.pageCount);
+    if (balanced < adjustmentResult.finalValue) {
+      renderNotePreview(notePreview, state, { cloze: { clozesPerPage: balanced } });
+      if (detectOverflow(notePreview).hasOverflow)
+        renderNotePreview(notePreview, state, adjustmentResult.appliedOverrides);
+      else {
+        adjustmentResult.finalValue = balanced;
+        adjustmentResult.adjusted = balanced !== baseLayout.cloze.baseValue;
+      }
+    }
+  }
 
   updateAutoLayoutNotice(adjustmentResult, state, baseLayout);
+  if (state.practiceMode === 'cloze') {
+    const items = collectRenderedClozeItems();
+    const template = document.createElement('template');
+    if (control('separateWriting').checked) template.innerHTML = generateBaselineGroup();
+    positions = composePages(notePreview, {
+      baseline: template.content.firstElementChild,
+      maxHeight: Math.round(A4_HEIGHT_MM / PX_TO_MM),
+      items,
+      output: control('worksheetOutput').value,
+      fixedCount: fixedWorksheetItems?.length || items.length,
+      reissue,
+      title: fixedWorksheetTitle || FORMATS[control('questionFormat').value],
+    });
+    applyPreviewScale(notePreview);
+    questionEditor?.refresh();
+  }
+  const over = detectOverflow(notePreview);
+  const warning = control('printWarning');
+  warning.hidden = !over.hasOverflow;
+  if (over.hasOverflow) {
+    const first = over.overflows[0];
+    const page = notePreview.querySelectorAll('.note-page')[first.pageIndex];
+    const labels = page.querySelectorAll('.cloze-number,.answer-position,.writing-position');
+    const label = labels.length === 1 ? '（' + labels[0].textContent + '）' : '';
+    const advice =
+      state.practiceMode === 'cloze'
+        ? '記入欄や解答を別紙にするか、問題を短くしてください。'
+        : '罫線の高さや用紙設定を見直してください。';
+    warning.textContent = first.displayIndex + '枚目' + label + 'がA4に収まりません。' + advice;
+  }
+  control('previewPageCount').textContent = String(over.pageCount);
   updateClozeHistoryNotice();
   updateBrowserUrlState();
 }
@@ -1133,12 +1336,15 @@ function getPreviewState() {
 
 function renderNotePreview(notePreview, state, overrides) {
   let html = '';
+  if (state.practiceMode === 'activities')
+    state.pageCount = activityPages(control('activityPack').value).length;
   if (fixedWorksheetItems && state.practiceMode === 'cloze') {
     const perPage =
       overrides?.cloze?.clozesPerPage ||
       calculateClozePracticeLayout(state.lineHeight, state.showClozeAnswers).baseValue;
-    state.pageCount = Math.ceil(fixedWorksheetItems.length / perPage);
-    document.getElementById('pageCount').value = String(state.pageCount);
+    state.pageCount = control('fitOne').checked
+      ? 1
+      : Math.ceil(fixedWorksheetItems.length / perPage);
   }
 
   for (let page = 0; page < state.pageCount; page++) {
@@ -1193,7 +1399,6 @@ function autoAdjustPreview(notePreview, state, baseLayout, initialOverrides) {
   let exhausted = false;
 
   // 描画したあとの実寸だけを判定材料にする。
-  // 出題内容はランダムなので、同じ設定で描き直しても中身が変わることがある。
   // 「測った状態」と「最後に画面へ残した状態」を必ず一致させること。
   const renderAndMeasure = (overrides) => {
     renderNotePreview(notePreview, state, overrides);
@@ -1232,8 +1437,7 @@ function autoAdjustPreview(notePreview, state, baseLayout, initialOverrides) {
       attempts += 1;
 
       if (overflowInfo.hasOverflow) {
-        // 増やしすぎたので直前の設定へ戻す。戻した描画でも出題内容は選び直されるため、
-        // 測り直したうえで、それでもはみ出していれば収まるまで減らす。
+        // 最後に収まった設定に戻す。
         renderAndMeasure(appliedOverrides);
         shrinkUntilFits();
         break;
@@ -1274,7 +1478,7 @@ function detectOverflow(notePreview) {
     const heightMm = page.offsetHeight * PX_TO_MM;
     const overflowMm = heightMm - A4_HEIGHT_MM;
 
-    if (overflowMm > A4_TOLERANCE_MM) {
+    if (overflowMm > A4_TOLERANCE_MM || page.scrollWidth > page.clientWidth + 1) {
       overflows.push({
         pageIndex: index,
         displayIndex: index + 1,
@@ -1338,7 +1542,6 @@ function calculateBaseLayout(state) {
   );
 
   const phraseCategory = document.getElementById('phraseCategory')?.value || 'greetings';
-  const clozeCategory = document.getElementById('clozeCategory')?.value || 'greetings';
   const wordCategory = document.getElementById('wordCategory')?.value || 'animals';
   const exampleCategory = document.getElementById('exampleCategory')?.value || 'all';
   const phonicsPattern = document.getElementById('phonicsPattern')?.value || '';
@@ -1363,7 +1566,7 @@ function calculateBaseLayout(state) {
     ),
     cloze: clampLayoutToPool(
       calculateClozePracticeLayout(state.lineHeight, state.showClozeAnswers),
-      fixedWorksheetItems?.length || getPhrasePool(clozeCategory, ageGroup).length
+      fixedWorksheetItems?.length || activePool().length
     ),
     sightWords: calculateSightWordPracticeLayout(),
   };
@@ -1516,7 +1719,7 @@ function calculatePhrasePracticeLayout(lineHeight, presetMaxPhrases = 4) {
 // 印刷に必要な数（1ページの問題数 × ページ数）に満たない場合に警告文を返す。
 // 不足がなければ空文字を返す。
 function getVarietyWarning(state) {
-  if (fixedWorksheetItems && state?.practiceMode === 'cloze') return '';
+  if (state?.practiceMode === 'cloze' && (fixedWorksheetItems || getSettings().format)) return '';
   if (!state) {
     return '';
   }
@@ -1683,6 +1886,11 @@ function generateNotePage(pageNumber, totalPages, layoutOverrides = {}) {
 
   let html = `<div class="note-page ${colorClass}" ${styleVars}>`;
 
+  if (practiceMode === 'activities') {
+    const id = activityPages(control('activityPack').value)[pageNumber - 1];
+    return html + activityContent(id, showHeader, generateBaselineGroup) + '</div>';
+  }
+
   // ヘッダー
   if (showHeader) {
     html += `
@@ -1743,22 +1951,13 @@ function generateNotePage(pageNumber, totalPages, layoutOverrides = {}) {
 }
 
 function ensureSightWordSequence(perPage, pageCount) {
-  const fingerprint = SIGHT_WORDS_DATA.map((item) => item.word).join('|');
-  const totalNeeded = Math.min(perPage * pageCount, SIGHT_WORDS_DATA.length);
-  if (
-    sightWordSequenceCache.perPage !== perPage ||
-    sightWordSequenceCache.pageCount !== pageCount ||
-    sightWordSequenceCache.fingerprint !== fingerprint ||
-    sightWordSequenceCache.sequence.length < totalNeeded
-  ) {
-    sightWordSequenceCache = {
-      perPage,
-      pageCount,
-      fingerprint,
-      sequence: buildSightWordSequence(SIGHT_WORDS_DATA, perPage, pageCount),
-    };
-  }
-  return sightWordSequenceCache.sequence;
+  return stableSequence(
+    sightWordSequenceCache,
+    'sight',
+    SIGHT_WORDS_DATA,
+    perPage * pageCount,
+    (words) => buildSightWordSequence(words, words.length, 1)
+  );
 }
 
 function generateSightWordPractice(pageNumber, totalPages, layoutOverride = {}) {
@@ -1965,37 +2164,9 @@ function highlightPhonicsPattern(word, focus) {
 }
 
 function ensurePhonicsSequence(patternKey, perPage, pageCount, words) {
-  const totalNeeded = perPage * pageCount;
-  const fingerprint = words.map((word) => word?.english || '').join('|');
-  const needsRefresh =
-    phonicsSequenceCache.key !== patternKey ||
-    phonicsSequenceCache.perPage !== perPage ||
-    phonicsSequenceCache.pageCount !== pageCount ||
-    phonicsSequenceCache.sequence.length < totalNeeded ||
-    phonicsSequenceCache.fingerprint !== fingerprint;
-
-  if (needsRefresh) {
-    const generatedSequence = buildPhonicsWordSequenceImpl(
-      patternKey,
-      perPage,
-      pageCount,
-      PHONICS_DATA
-    );
-    const sequence =
-      Array.isArray(generatedSequence) && generatedSequence.length
-        ? generatedSequence
-        : buildExtendedSequence(words, totalNeeded);
-
-    phonicsSequenceCache = {
-      key: patternKey,
-      perPage,
-      pageCount,
-      fingerprint,
-      sequence: sequence.slice(0, totalNeeded),
-    };
-  }
-
-  return phonicsSequenceCache.sequence;
+  return stableSequence(phonicsSequenceCache, patternKey, words, perPage * pageCount, (pool) =>
+    buildPhonicsWordSequenceImpl(patternKey, pool.length, 1, PHONICS_DATA)
+  );
 }
 
 function generatePhonicsPractice(pageNumber, totalPages, layoutOverride = {}) {
@@ -2257,26 +2428,11 @@ function ensureExamples(countPerPage, ageGroup, pageCount, category) {
   const pages = Math.max(1, pageCount || 1);
   const totalNeeded = countPerPage * pages;
   const cacheKey = `${ageGroup}|${category}`;
-  const needsRefresh =
-    currentExamples.length < totalNeeded ||
-    currentExamplesMeta.key !== cacheKey ||
-    currentExamplesMeta.perPageCount !== countPerPage ||
-    currentExamplesMeta.pageCount !== pages;
-
-  if (!countPerPage) {
-    setCurrentExamples([]);
-    return;
-  }
-
-  if (needsRefresh) {
-    const examples = getRandomExamples(totalNeeded, ageGroup, category);
-    setCurrentExamples(examples);
-    currentExamplesMeta = { key: cacheKey, perPageCount: countPerPage, pageCount: pages };
-  }
+  const examples = getExamplePool(ageGroup, category);
+  setCurrentExamples(stableSequence(currentExamplesMeta, cacheKey, examples, totalNeeded));
 }
 
-// ランダムな例文を取得
-function getRandomExamples(count, ageGroup, category = 'all') {
+function getExamplePool(ageGroup, category = 'all') {
   let sentences = EXAMPLE_SENTENCES_BY_AGE[ageGroup] || EXAMPLE_SENTENCES_BY_AGE['7-9'];
 
   // カテゴリーでフィルタリング
@@ -2290,17 +2446,7 @@ function getRandomExamples(count, ageGroup, category = 'all') {
       (e) => e.ageGroup === ageGroup && (category === 'all' || e.category === category)
     ),
   ];
-  const safeSentences = Array.isArray(allSentences) ? allSentences.filter(Boolean) : [];
-  if (!safeSentences.length) {
-    return [];
-  }
-
-  const shuffled = shuffleArray(safeSentences);
-  if (shuffled.length >= count) {
-    return shuffled.slice(0, count);
-  }
-
-  return buildExtendedSequence(shuffled, count);
+  return allSentences.filter(Boolean);
 }
 
 // 現在の例文をシャッフル
@@ -2312,6 +2458,11 @@ function shuffleCurrentExamples() {
 
 // 印刷機能
 function printNote() {
+  if (
+    !control('printWarning').hidden &&
+    !window.confirm(control('printWarning').textContent + ' このまま印刷しますか？')
+  )
+    return;
   // 印刷前に品質チェックを実行
   if (window.LayoutValidator && window.PrintSimulator) {
     const validator = new window.LayoutValidator();
@@ -2388,77 +2539,39 @@ function showPrintPreview() {
       previewPage: !!previewPage,
     });
 
-  // 現在のプレビュー内容をコピーして印刷用にスタイル調整
-  previewPage.innerHTML = notePreview.innerHTML;
-
-  // 画面プレビュー用の縮小指定（枠の高さ・中央寄せ）は印刷プレビューでは不要
-  previewPage.querySelectorAll('.note-page-frame').forEach((frame) => {
-    frame.style.height = '';
+  // 入力済みの名前・日付も含め、印刷対象と同じ内容を表示する。
+  previewPage.replaceChildren(
+    ...Array.from(notePreview.children, (child) => child.cloneNode(true))
+  );
+  previewPage.querySelectorAll('input').forEach((input) => {
+    input.readOnly = true;
   });
-  previewPage.querySelectorAll('.note-page').forEach((page) => {
-    page.style.marginLeft = '';
-  });
-
-  // プレビューページに印刷用の余白設定を適用（統一設定を使用）
-  const previewNotePages = previewPage.querySelectorAll('.note-page');
-  const standardMargin = getComputedStyle(document.documentElement)
-    .getPropertyValue('--margin-standard')
-    .trim();
-
-  previewNotePages.forEach((page) => {
-    page.style.padding = standardMargin; // CSS変数から取得した標準余白
-    page.style.boxShadow = 'none'; // 印刷では影なし
-    page.style.maxWidth = 'none'; // 印刷では幅制限なし
-  });
-
-  if (window.Debug)
-    window.Debug.debug('PRINT_PREVIEW', 'プレビュー内容をコピーし印刷用スタイルを適用しました', {
-      contentLength: previewPage.innerHTML.length,
-      pageCount: previewNotePages.length,
-    });
-
-  // モーダルを表示（display属性とクラスの両方を使用）
-  modal.style.display = 'flex';
-  // 少し遅延を入れてからクラスを追加（アニメーション効果のため）
-  setTimeout(() => {
-    modal.classList.add('modal-visible');
-    if (window.Debug) {
-      window.Debug.log('PRINT_PREVIEW', 'モーダルを表示しました', {
-        display: modal.style.display,
-        classList: modal.classList.toString(),
-      });
-      window.Debug.endTimer('print-preview');
-    }
-  }, 10);
-
-  // ズーム機能の初期化
+  modal.classList.add('modal-visible');
+  previewPage.parentElement.scrollTo(0, 0);
   initializePreviewZoom();
-
-  // モーダルのイベントリスナーを設定
   setupPreviewModalEvents();
+  if (window.Debug) window.Debug.endTimer('print-preview');
 }
 
 // プレビューのズーム機能
 let currentZoom = 60;
-const zoomLevels = [50, 60, 70, 80, 90, 100];
+const zoomLevels = [20, 25, 30, 35, 40, 50, 60, 70, 80, 90, 100];
 
 function initializePreviewZoom() {
-  currentZoom = 60;
+  const previewPage = document.getElementById('a4Preview');
+  previewPage.style.width = '';
+  const fit = (previewPage.clientWidth * PX_TO_MM * 100) / A4_WIDTH_MM;
+  currentZoom = zoomLevels.filter((level) => level <= Math.min(60, fit)).pop() || zoomLevels[0];
   updateZoomDisplay();
 }
 
 function updateZoomDisplay() {
   const previewPage = document.getElementById('a4Preview');
-  const zoomLevel = document.getElementById('zoomLevel');
-
-  // 既存のズームクラスを削除
-  zoomLevels.forEach((level) => {
-    previewPage.classList.remove(`zoom-${level}`);
-  });
-
-  // 新しいズームクラスを追加
-  previewPage.classList.add(`zoom-${currentZoom}`);
-  zoomLevel.textContent = `${currentZoom}%`;
+  previewPage.style.width = (A4_WIDTH_MM * currentZoom) / 100 + 'mm';
+  applyPreviewScale(previewPage);
+  document.getElementById('zoomLevel').textContent = currentZoom + '%';
+  document.getElementById('zoomOutBtn').disabled = currentZoom === zoomLevels[0];
+  document.getElementById('zoomInBtn').disabled = currentZoom === zoomLevels[zoomLevels.length - 1];
 }
 
 function zoomIn() {
@@ -2494,11 +2607,14 @@ function setupPreviewModalEvents() {
   // 閉じるボタン
   const closePreview = () => {
     if (window.Debug) window.Debug.log('PRINT_PREVIEW', 'プレビューモーダルを閉じます');
-    modal.style.display = 'none';
     modal.classList.remove('modal-visible');
+    document.getElementById('a4Preview').replaceChildren();
+    document.removeEventListener('keydown', handleKeydown);
+    document.getElementById('previewBtn').focus();
   };
 
-  if (closeBtn) closeBtn.onclick = closePreview;
+  closeBtn.focus();
+  closeBtn.onclick = closePreview;
   if (cancelBtn) cancelBtn.onclick = closePreview;
 
   // モーダル外クリックで閉じる
@@ -2512,7 +2628,6 @@ function setupPreviewModalEvents() {
   const handleKeydown = (e) => {
     if (e.key === 'Escape') {
       closePreview();
-      document.removeEventListener('keydown', handleKeydown);
     }
   };
   document.addEventListener('keydown', handleKeydown);
@@ -2521,9 +2636,7 @@ function setupPreviewModalEvents() {
   if (printBtn) {
     printBtn.onclick = () => {
       closePreview();
-      setTimeout(() => {
-        printNote();
-      }, 100);
+      printNote();
     };
   }
 
@@ -2600,7 +2713,11 @@ function runLayoutTest() {
 
 // 初期化実行
 document.addEventListener('DOMContentLoaded', () => {
-  modulesReady
+  // フォントが取得できないときは代替フォントで測る。
+  const fonts = ['1em "Comic Neue"', '700 1em "Comic Neue"'].map((font) =>
+    document.fonts?.load(font)
+  );
+  Promise.all([modulesReady, Promise.allSettled(fonts)])
     .then(() => {
       init();
     })
@@ -3125,118 +3242,48 @@ function shuffleArray(array) {
   return clone;
 }
 
-function buildExtendedSequence(source, desiredLength) {
-  if (!Array.isArray(source) || source.length === 0 || desiredLength <= 0) {
-    return [];
+// 用紙の寸法で再抽選しない。1周の順番を確定し、足りないときだけ先頭から繰り返す。
+function stableSequence(cache, key, source, count, order = shuffleArray) {
+  const unique = new Map(source.map((item) => [item.english || item.word, item]));
+  const fingerprint = JSON.stringify([...unique.keys()]);
+  if (cache.key !== key || cache.fingerprint !== fingerprint) {
+    cache.key = key;
+    cache.fingerprint = fingerprint;
+    cache.cycle = order([...unique.values()]);
+    cache.sequence = [];
   }
-
-  const result = [];
-  let working = shuffleArray(source);
-  let index = 0;
-
-  while (result.length < desiredLength) {
-    if (index >= working.length) {
-      working = shuffleArray(source);
-      index = 0;
-    }
-    result.push(working[index]);
-    index += 1;
+  if (!cache.cycle.length) return [];
+  while (cache.sequence.length < count) {
+    cache.sequence.push(cache.cycle[cache.sequence.length % cache.cycle.length]);
   }
-
-  return result.slice(0, desiredLength);
+  return cache.sequence.slice(0, count);
 }
 
 function ensureWordSequence(category, ageGroup, perPage, pageCount, words, difficulty) {
-  const key = `${category}|${ageGroup}|${difficulty || 'auto'}`;
-  const totalNeeded = perPage * pageCount;
-  const fingerprint = words.map((word) => word?.english || '').join('|');
-  const needsRefresh =
-    wordSequenceCache.key !== key ||
-    wordSequenceCache.perPage !== perPage ||
-    wordSequenceCache.pageCount !== pageCount ||
-    wordSequenceCache.sequence.length < totalNeeded ||
-    wordSequenceCache.fingerprint !== fingerprint;
-
-  if (needsRefresh) {
-    const sequence = buildPagedUniqueSequence(words, perPage, pageCount, (w) => w?.english);
-    wordSequenceCache = {
-      key,
-      perPage,
-      pageCount,
-      fingerprint,
-      sequence: sequence.slice(0, totalNeeded),
-    };
-  }
-
-  return wordSequenceCache.sequence;
+  return stableSequence(
+    wordSequenceCache,
+    [category, ageGroup, difficulty].join('|'),
+    words,
+    perPage * pageCount
+  );
 }
 
 function ensurePhraseSequence(category, ageGroup, perPage, pageCount, phrases, difficulty) {
-  const key = `${category}|${ageGroup}|${difficulty || 'auto'}`;
-  const totalNeeded = perPage * pageCount;
-  const fingerprint = phrases.map((phrase) => phrase?.english || '').join('|');
-  const needsRefresh =
-    phraseSequenceCache.key !== key ||
-    phraseSequenceCache.perPage !== perPage ||
-    phraseSequenceCache.pageCount !== pageCount ||
-    phraseSequenceCache.sequence.length < totalNeeded ||
-    phraseSequenceCache.fingerprint !== fingerprint;
-
-  if (needsRefresh) {
-    const sequence = buildPagedUniqueSequence(phrases, perPage, pageCount, (p) => p?.english);
-    phraseSequenceCache = {
-      key,
-      perPage,
-      pageCount,
-      fingerprint,
-      sequence: sequence.slice(0, totalNeeded),
-    };
-  }
-
-  return phraseSequenceCache.sequence;
+  return stableSequence(
+    phraseSequenceCache,
+    [category, ageGroup, difficulty].join('|'),
+    phrases,
+    perPage * pageCount
+  );
 }
 
 function ensureSentenceSequence(ageGroup, category, perPage, pageCount, difficulty, preset) {
-  const key = `${ageGroup}|${category}|${difficulty || 'auto'}`;
-  const totalNeeded = perPage * pageCount;
-  const needsRefresh =
-    sentenceSequenceCache.key !== key ||
-    sentenceSequenceCache.perPage !== perPage ||
-    sentenceSequenceCache.pageCount !== pageCount ||
-    (!sentenceSequenceCache.emptySource && sentenceSequenceCache.sequence.length < totalNeeded);
-
-  if (needsRefresh) {
-    const filteredSentences = getFilteredSentencesForPractice(ageGroup, category, preset);
-    if (filteredSentences.length === 0) {
-      sentenceSequenceCache = {
-        key,
-        perPage,
-        pageCount,
-        fingerprint: '',
-        sequence: [],
-        emptySource: true,
-      };
-      return sentenceSequenceCache.sequence;
-    }
-
-    const fingerprint = filteredSentences.map((sentence) => sentence?.english || '').join('|');
-    const sequence = buildPagedUniqueSequence(
-      filteredSentences,
-      perPage,
-      pageCount,
-      (s) => s?.english
-    );
-    sentenceSequenceCache = {
-      key,
-      perPage,
-      pageCount,
-      fingerprint,
-      sequence: sequence.slice(0, totalNeeded),
-      emptySource: false,
-    };
-  }
-
-  return sentenceSequenceCache.sequence;
+  return stableSequence(
+    sentenceSequenceCache,
+    [ageGroup, category, difficulty].join('|'),
+    getFilteredSentencesForPractice(ageGroup, category, preset),
+    perPage * pageCount
+  );
 }
 
 // === 穴埋めフレーズ練習（Cloze Practice） ===
@@ -3257,7 +3304,7 @@ const CLOZE_LAYOUT_MM = {
 };
 
 // 折り返しの多い問題文でも収まるところまで減らせるよう、下限は小さめに取る
-const CLOZE_MIN_ITEMS = 3;
+const CLOZE_MIN_ITEMS = 1;
 
 function calculateClozePracticeLayout(lineHeight, showAnswers = false) {
   const basePhrases = getClozeCapacity(lineHeight, showAnswers);
@@ -3327,19 +3374,16 @@ function resolveSentenceDifficulty(rawDifficulty, ageGroup) {
 
 function generateClozePractice(pageNumber, totalPages, ageGroup, layoutOverride = {}) {
   let html = '<div class="cloze-practice">';
-  const clozeCategoryElement = document.getElementById('clozeCategory');
-  const clozeCategory = (clozeCategoryElement && clozeCategoryElement.value) || 'greetings';
-  const blankTypeElement = document.getElementById('clozeBlankType');
-  const blankType = (blankTypeElement && blankTypeElement.value) || 'word';
-  const difficultyElement = document.getElementById('clozeDifficulty');
-  const rawDifficulty = (difficultyElement && difficultyElement.value) || 'auto';
-  const difficulty = resolveClozeDifficulty(rawDifficulty, ageGroup);
-  const selectionMode = getClozeSelectionMode();
+  const settings = getSettings();
+  const { category: clozeCategory, format, blankType, difficulty, mode: selectionMode } = settings;
+  const output = control('worksheetOutput').value;
+  const practice = output === 'practice' || output === 'bundle';
+  if (pageNumber === 1) renderedClozePages.clear();
   const showAnswers = Boolean(document.getElementById('showClozeAnswers')?.checked);
   const lineHeight = parseInt(document.getElementById('lineHeight').value);
 
   // 選択年齢のフレーズだけを使う（他年齢を混ぜると漢字レベルが合わなくなる）
-  const safePhrases = fixedWorksheetItems || getPhrasePool(clozeCategory, ageGroup);
+  const safePhrases = fixedWorksheetItems || activePool();
 
   // 1枚の中で同じ問題が重なるのを防ぐため、上限はプールの件数に収める。
   const layoutInfo = clampLayoutToPool(
@@ -3380,42 +3424,52 @@ function generateClozePractice(pageNumber, totalPages, ageGroup, layoutOverride 
     return html;
   }
 
-  const categoryNames = CATEGORY_NAMES;
-
   const blankTypeLabel = blankType === 'char' ? '文字レベル' : '単語レベル';
   const difficultyLabels = { easy: 'やさしい', normal: 'ふつう', hard: 'むずかしい' };
-  const difficultyLabel = difficultyLabels[difficulty] || 'ふつう';
-  const pageLabel = pageCount > 1 ? ` (${pageNumber}/${pageCount})` : '';
-  // 印刷のたびに番号を振り、紙と「印刷したプリント」の記録を対応づける
+  const pageLabel = pageCount > 1 ? ' (' + pageNumber + '/' + pageCount + ')' : '';
   const sheetNumber = learningStudio?.getHistory?.().nextNumber;
   const sheetLabel = sheetNumber
-    ? ` · <span class="cloze-sheet-number" data-testid="cloze-sheet-number">プリント No.${sheetNumber}</span>`
+    ? '<span class="cloze-sheet-number" data-testid="cloze-sheet-number">プリント No.' +
+      sheetNumber +
+      '</span>'
     : '';
-  const fixedTitle = escapeHtml(fixedWorksheetTitle || '選んだ問題セット');
-  html += `<h3 class="practice-title practice-title--cloze">Fill in the Blanks - ${fixedWorksheetItems ? fixedTitle : categoryNames[clozeCategory] || clozeCategory}${pageLabel}</h3>`;
-  html += `<p class="cloze-type-label">${fixedWorksheetItems ? '保存した空欄で練習' : blankTypeLabel + '・' + difficultyLabel}（文字数は答え例の目安）${sheetLabel}</p>`;
-  html += '<div class="cloze-grid">';
-
-  const clozeResults = pagePhrases.map((p) => {
-    if (fixedWorksheetItems) return p.exercise;
-    const key = JSON.stringify([p.english, blankType, difficulty]);
-    if (!clozeExerciseCache.has(key)) {
-      clozeExerciseCache.set(key, generateClozeText(p.english, blankType, difficulty, p));
-    }
+  const items = pagePhrases.map((phrase) => {
+    if (fixedWorksheetItems) return phrase;
+    const key = JSON.stringify([phrase.id, phrase.english, blankType, difficulty, format]);
+    if (!clozeExerciseCache.has(key))
+      clozeExerciseCache.set(key, createLessonItem(phrase, settings));
     return clozeExerciseCache.get(key);
   });
-
-  // 印刷時に記録するため、最後に描画した内容をページ順に控える
-  if (pageNumber === 1) renderedClozePages.clear();
-  renderedClozePages.set(
-    pageNumber,
-    pagePhrases.map((phrase, i) => ({ phrase, exercise: clozeResults[i] }))
-  );
-  renderedClozeSettings = { category: clozeCategory, age: ageGroup, blankType, difficulty };
+  renderedClozePages.set(pageNumber, items);
+  const clozeResults = items.map((item) => item.exercise);
+  const heading = fixedWorksheetItems
+    ? fixedWorksheetTitle || '選んだ問題セット'
+    : format
+      ? FORMATS[format]
+      : 'Fill in the Blanks - ' + (CATEGORY_NAMES[clozeCategory] || clozeCategory);
+  const description = items.some((item) => item.format)
+    ? questionInstruction(items)
+    : (fixedWorksheetItems
+        ? '空欄をうめよう'
+        : blankTypeLabel + '・' + difficultyLabels[difficulty]) + '（文字数は答え例の目安）';
+  html +=
+    '<h3 class="practice-title practice-title--cloze">' + escapeHtml(heading) + pageLabel + '</h3>';
+  html +=
+    '<p class="cloze-type-label"><b class="variant-label">' +
+    (practice ? '練習' : 'テスト') +
+    '</b>　' +
+    description +
+    '　' +
+    sheetLabel +
+    '</p>';
+  html += '<div class="cloze-grid">';
 
   for (let i = 0; i < pagePhrases.length; i++) {
-    const phrase = pagePhrases[i];
+    const phrase = items[i];
     const clozeResult = clozeResults[i];
+    const fromJapanese = ['spelling', 'writing'].includes(phrase.format);
+    const situation =
+      phrase.situation || (phrase.format === 'spelling' ? CATEGORY_NAMES[phrase.category] : '');
     // 採点AIが「何番の解答か」を対応づけられるよう、必ず番号を印字する。
     // 通常はページごとに1から、固定セットはページをまたいで連番にする。
     const questionNumber = (fixedWorksheetItems ? startIndex : 0) + i + 1;
@@ -3424,19 +3478,42 @@ function generateClozePractice(pageNumber, totalPages, ageGroup, layoutOverride 
         <div class="cloze-header">
           <div class="cloze-number" data-testid="cloze-number">Q${questionNumber}</div>
           <div class="cloze-main">
-            <div class="cloze-english">${clozeResult.display}</div>
-            <div class="cloze-japanese">${escapeHtml(phrase.japanese)}</div>
+            ${
+              fromJapanese
+                ? '<div class="cloze-english cloze-japanese translation-prompt">' +
+                  escapeHtml(phrase.japanese) +
+                  '</div>'
+                : '<div class="cloze-english">' +
+                  (phrase.format ? escapeHtml(questionPrompt(phrase)) : clozeResult.display) +
+                  '</div><div class="cloze-japanese">' +
+                  escapeHtml(phrase.japanese) +
+                  '</div>'
+            }
           </div>
-          ${phrase.situation ? `<div class="phrase-situation">【${escapeHtml(phrase.situation)}】</div>` : ''}
+          ${situation ? `<div class="phrase-situation">【${escapeHtml(String(situation))}】</div>` : ''}
         </div>
-        <div class="phrase-lines">
-          ${generateBaselineGroup()}
-        </div>
+        ${control('separateWriting').checked && output !== 'bundle' ? '' : '<div class="phrase-lines">' + generateBaselineGroup() + '</div>'}
       </div>
     `;
   }
 
   html += '</div>';
+
+  if (practice) {
+    const model = control('hintLevel').value === 'model';
+    const hints = items.map((item, i) => {
+      const value = model
+        ? item.english
+        : item.exercise.answers.map((answer) => answer.slice(0, 1) + '…').join(' / ');
+      return 'Q' + ((fixedWorksheetItems ? startIndex : 0) + i + 1) + '　' + escapeHtml(value);
+    });
+    html +=
+      '<div class="fold-hints"><b>後ろに折ってかくそう　' +
+      (model ? 'お手本' : '最初の文字') +
+      '</b><div>' +
+      hints.join('　　') +
+      '</div></div>';
+  }
 
   if (showAnswers) {
     html += '<div class="cloze-answers">';
@@ -3489,102 +3566,6 @@ function getSentenceDifficultyPreset(difficulty) {
   return SENTENCE_DIFFICULTY_PRESETS[difficulty] || SENTENCE_DIFFICULTY_PRESETS.normal;
 }
 
-// Generic paged-unique sequence builder. Produces `perPage * pageCount` items
-// where each contiguous page-sized window contains no duplicate keys (when
-// source has at least `perPage` unique items). The `getKey` extractor lets
-// callers use any item shape (default uses `item.english`).
-//
-// When the source pool is smaller than what all pages need, it reshuffles per
-// page and tries to avoid items used on the previous page; within-page
-// duplicates only occur if the pool itself is smaller than `perPage`.
-function buildPagedUniqueSequence(source, perPage, pageCount, getKey) {
-  if (!Array.isArray(source) || source.length === 0 || perPage <= 0 || pageCount <= 0) {
-    return [];
-  }
-
-  const keyFn = typeof getKey === 'function' ? getKey : (item) => item?.english;
-
-  const result = [];
-  let prevPageKeys = new Set();
-
-  for (let page = 0; page < pageCount; page++) {
-    const pageItems = [];
-
-    if (source.length >= perPage) {
-      // Within-page dedup must be enforced even when the pool is "large enough"
-      // because the source array can contain duplicate keys (e.g. a custom
-      // example with the same English text as a built-in entry). Two-pass fill:
-      // Pass 1 prefers fresh + unique-on-page, Pass 2 relaxes the cross-page
-      // constraint while keeping within-page uniqueness.
-      const usedKeysOnPage = new Set();
-      const candidates = shuffleArray(source);
-      for (const item of candidates) {
-        if (pageItems.length >= perPage) break;
-        const k = keyFn(item);
-        if (!prevPageKeys.has(k) && !usedKeysOnPage.has(k)) {
-          pageItems.push(item);
-          usedKeysOnPage.add(k);
-        }
-      }
-      if (pageItems.length < perPage) {
-        const reshuffled = shuffleArray(source);
-        for (const item of reshuffled) {
-          if (pageItems.length >= perPage) break;
-          const k = keyFn(item);
-          if (!usedKeysOnPage.has(k)) {
-            pageItems.push(item);
-            usedKeysOnPage.add(k);
-          }
-        }
-      }
-      // If we still cannot fill a page, the source has fewer distinct keys than
-      // `perPage`. Fall through to the small-pool branch behavior by cycling.
-      if (pageItems.length < perPage) {
-        const fillFrom = shuffleArray(source);
-        let i = 0;
-        while (pageItems.length < perPage) {
-          pageItems.push(fillFrom[i % fillFrom.length]);
-          i++;
-        }
-      }
-    } else {
-      // Pool smaller than perPage: take all of one shuffle, then top up with more
-      // cycles. Within a single page items will be as unique as possible until
-      // the pool is exhausted.
-      const shuffled = shuffleArray(source);
-      const cyclePool = [];
-      const seenKeys = new Set();
-      for (const item of shuffled) {
-        const key = keyFn(item);
-        if (seenKeys.has(key)) {
-          continue;
-        }
-        seenKeys.add(key);
-        cyclePool.push(item);
-      }
-
-      const pool = cyclePool.length > 0 ? cyclePool : shuffled;
-      if (pool.length === 0) {
-        continue;
-      }
-
-      while (pageItems.length < perPage) {
-        for (const item of pool) {
-          pageItems.push(item);
-          if (pageItems.length >= perPage) {
-            break;
-          }
-        }
-      }
-    }
-
-    result.push(...pageItems);
-    prevPageKeys = new Set(pageItems.map((p) => keyFn(p)));
-  }
-
-  return result;
-}
-
 function ensureClozeSequence(
   category,
   ageGroup,
@@ -3595,37 +3576,12 @@ function ensureClozeSequence(
   blankType = 'word',
   selectionMode = 'smart'
 ) {
-  const key = `${category}|${ageGroup}|${difficulty || 'auto'}|${blankType}|${selectionMode}`;
-  const totalNeeded = perPage * pageCount;
-  const fingerprint = phrases.map((phrase) => phrase?.english || '').join('|');
-  const needsRefresh =
-    clozeSequenceCache.key !== key ||
-    clozeSequenceCache.sequence.length < totalNeeded ||
-    clozeSequenceCache.fingerprint !== fingerprint;
-
-  if (needsRefresh) {
-    // Keep the order when layout or answer visibility changes. Cycling a unique
-    // pool also keeps each page unique when perPage is at most the pool size.
-    const samePool =
-      clozeSequenceCache.key === key && clozeSequenceCache.fingerprint === fingerprint;
-    const cycle = samePool
-      ? clozeSequenceCache.sequence.slice(0, phrases.length)
-      : orderClozePhrases(phrases, blankType, selectionMode);
-    const sequence = Array.from(
-      { length: Math.max(totalNeeded, cycle.length) },
-      (_, index) => cycle[index % cycle.length]
-    );
-
-    clozeSequenceCache = {
-      key,
-      perPage,
-      pageCount,
-      fingerprint,
-      sequence,
-    };
-  }
-
-  return clozeSequenceCache.sequence;
+  const key = [category, ageGroup, difficulty, blankType, selectionMode, getSettings().format].join(
+    '|'
+  );
+  return stableSequence(clozeSequenceCache, key, phrases, perPage * pageCount, (pool) =>
+    orderClozePhrases(pool, blankType, selectionMode)
+  );
 }
 
 // Phase 2: カスタム例文機能

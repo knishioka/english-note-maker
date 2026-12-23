@@ -78,7 +78,7 @@ const hasImportReference = (modulePath, fallbackIdentifier) => {
 test(
   'WORD_LISTS の存在',
   scriptContent.includes('import { WORD_LISTS }') ||
-    hasImportReference('./src/data/word-lists.js', 'WORD_LISTS'),
+    scriptContent.includes('WORD_LISTS = practice.words'),
   'WORD_LISTS が定義されていません'
 );
 test(
@@ -90,7 +90,7 @@ test(
 test(
   'EXAMPLE_SENTENCES_BY_AGE の存在',
   scriptContent.includes('import { EXAMPLE_SENTENCES_BY_AGE }') ||
-    hasImportReference('./src/data/example-sentences.js', 'EXAMPLE_SENTENCES_BY_AGE'),
+    scriptContent.includes('EXAMPLE_SENTENCES_BY_AGE = practice.sentences'),
   'EXAMPLE_SENTENCES_BY_AGE が定義されていません'
 );
 test(

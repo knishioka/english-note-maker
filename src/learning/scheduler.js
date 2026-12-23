@@ -33,7 +33,7 @@ export function buildHistory(records = [], sheets = []) {
   };
   for (const record of records) {
     if (!record?.phraseId) continue;
-    const item = entry(record.phraseId, record.blankType);
+    const item = entry(record.phraseId, record.format || record.blankType);
     item.dueAt = item.dueAt === null ? record.dueAt : Math.min(item.dueAt, record.dueAt);
     item.lastSeenAt = Math.max(item.lastSeenAt, record.updatedAt);
     item.attempts += record.attempts;
@@ -41,7 +41,7 @@ export function buildHistory(records = [], sheets = []) {
   }
   for (const sheet of sheets) {
     for (const snapshot of sheet?.items || []) {
-      const item = entry(snapshot.phraseId, snapshot.blankType);
+      const item = entry(snapshot.phraseId, snapshot.format || snapshot.blankType);
       item.lastSeenAt = Math.max(item.lastSeenAt, sheet.printedAt);
       item.printed += 1;
     }
@@ -64,7 +64,7 @@ export function countPhrases(pool, blankType, history, now = Date.now()) {
 
 export function orderPhrases(pool, settings = {}, history = new Map(), now = Date.now(), random) {
   const mode = SELECTION_MODES.includes(settings.mode) ? settings.mode : 'smart';
-  const blankType = settings.blankType === 'char' ? 'char' : 'word';
+  const blankType = settings.format || (settings.blankType === 'char' ? 'char' : 'word');
   const shuffled = shuffle(pool, random || Math.random);
   if (mode === 'random') return shuffled;
   const tiers = { due: [], fresh: [], seen: [] };

@@ -7,12 +7,13 @@
     <meta name="version" content="1.0.0" />
     <meta
       name="description"
-      content="5問から始める英語の穴埋め練習。答え合わせ、復習、4本線プリント作成まで、自分のペースで。"
+      content="英語の演習プリントを作成してA4で印刷・PDF保存。4本線のノート、単語テスト、英作文、会話など、9種類の練習モードから選べます。"
     />
-    <title>English Note — まいにち、英語を少しずつ。</title>
+    <title>English Note — 英語の演習プリント作成</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="src/learning/studio.css" />
+    <link rel="stylesheet" href="src/learning/activities.css" />
   </head>
 
   <body>
@@ -20,227 +21,54 @@
     <header class="studio-header no-print">
       <a href="./" class="brand" aria-label="English Note ホーム">
         <span class="brand-mark" aria-hidden="true">En<span>ノート</span></span>
-        <span>English Note<small>小さな練習、大きな一歩。</small></span>
+        <span>English Note</span>
       </a>
       <nav class="studio-nav" aria-label="メインナビゲーション">
-        <button type="button" data-view-link="learn" aria-current="page">今日の練習</button>
-        <button type="button" data-view-link="review">復習</button>
-        <button type="button" data-view-link="worksheet">プリント作成</button>
+        <button type="button" data-view-link="worksheet" aria-current="page">プリント作成</button>
+        <button type="button" data-view-link="review">印刷履歴・復習</button>
       </nav>
-      <span class="header-note">LEARN AT YOUR PACE</span>
     </header>
 
     <main id="appMain" tabindex="-1">
-      <section id="learnPanel" class="studio-panel no-print" aria-labelledby="learnHeading">
-        <div class="studio-intro">
-          <div>
-            <p class="eyebrow">A LITTLE ENGLISH, EVERY DAY</p>
-            <h1 id="learnHeading">まいにち、英語を<br /><span>少しずつ。</span></h1>
-            <p class="intro-copy">
-              思い出して、書いて、身につける。<br />まずは5問。今日の「できた」を増やそう。
-            </p>
-          </div>
-          <div class="notebook-art" aria-hidden="true">
-            <span class="art-tag">TODAY'S LITTLE STEP</span>
-            <span class="art-line">Hello, <em>world.</em></span>
-            <span class="art-line art-line--small"
-              >I can <span class="art-blank">do</span> it.</span
-            >
-            <span class="art-stamp">できた！<span>✦</span></span>
-          </div>
-        </div>
-        <div class="learning-layout">
-          <div class="lesson-card">
-            <form id="lessonSetup">
-              <div class="card-heading">
-                <span class="step-icon">01</span>
-                <div>
-                  <p class="eyebrow">FILL IN THE BLANKS</p>
-                  <h2>今日の練習をえらぼう</h2>
-                </div>
-                <span class="small-badge">1回 最大5問</span>
-              </div>
-              <p class="muted setup-description">
-                日本語をヒントに、空欄に入る英語を考えてみよう。
-              </p>
-              <div class="lesson-fields">
-                <label class="field-label"
-                  >練習するテーマ<select id="learnCategory" required></select
-                ></label>
-                <label class="field-label"
-                  >学習する人の年齢<select id="learnAge">
-                    <option value="4-6">4〜6歳</option>
-                    <option value="7-9" selected>7〜9歳</option>
-                    <option value="10-12">10〜12歳</option>
-                  </select></label
-                >
-                <label class="field-label"
-                  >練習のしかた<select id="learnBlankType">
-                    <option value="word">単語の穴埋め</option>
-                    <option value="char">文字の穴埋め</option>
-                  </select></label
-                >
-                <label class="field-label"
-                  >チャレンジレベル<select id="learnDifficulty">
-                    <option value="easy" selected>やさしい · 空欄少なめ</option>
-                    <option value="normal">ふつう</option>
-                    <option value="hard">むずかしい · 空欄多め</option>
-                  </select></label
-                >
-              </div>
-              <div class="lesson-start">
-                <p>迷ったらヒントも使えます。</p>
-                <button id="startLesson" class="btn btn--primary" type="submit" disabled>
-                  練習をはじめる <span aria-hidden="true">→</span>
-                </button>
-              </div>
-              <p id="learnMessage" role="status"></p>
-            </form>
-            <section id="lessonSession" hidden aria-label="穴埋め練習">
-              <div class="session-top">
-                <p id="questionProgress" class="eyebrow"></p>
-                <button id="endLesson" class="text-button" type="button">練習を区切る</button>
-              </div>
-              <progress
-                id="lessonProgress"
-                value="0"
-                max="5"
-                aria-label="練習の進み具合"
-              ></progress>
-              <p id="questionSituation" class="situation-label"></p>
-              <h2 id="questionJapanese">問題を準備しています</h2>
-              <p id="questionInstruction" class="muted"></p>
-              <p id="questionRevision" class="storage-notice" role="status"></p>
-              <form id="answerForm">
-                <div id="questionEnglish" class="question-english" lang="en"></div>
-                <div class="hint-row">
-                  <button id="hintButton" class="text-button" type="button">ヒントを見る</button
-                  ><span id="hintText" role="status"></span>
-                </div>
-                <div
-                  id="answerFeedback"
-                  class="answer-feedback"
-                  role="status"
-                  aria-live="polite"
-                ></div>
-                <div class="session-actions">
-                  <button id="checkAnswer" class="btn btn--primary" type="submit">答え合わせ</button
-                  ><button id="nextQuestion" class="btn btn--primary" type="button" hidden>
-                    次の問題へ →
-                  </button>
-                </div>
-              </form>
-              <p class="session-note">
-                答え合わせした問題は自動で記録されます。入力途中の答えは保存されません。
-              </p>
-            </section>
-            <section id="lessonResult" hidden aria-labelledby="resultHeading">
-              <p class="eyebrow">LITTLE STEPS, REAL PROGRESS</p>
-              <h2 id="resultHeading" tabindex="-1">今日の「できた」</h2>
-              <p class="result-score"><span id="resultScore"></span><small>問 正解</small></p>
-              <p id="resultMessage" class="muted"></p>
-              <ul id="resultList" class="result-list"></ul>
-              <div class="result-actions">
-                <button id="retryMistakes" class="btn btn--primary" type="button">
-                  迷った問題をもう一度</button
-                ><button id="newLesson" class="btn btn--secondary" type="button">
-                  新しい練習へ</button
-                ><button id="printLesson" class="text-button" type="button">
-                  この問題をそのまま印刷 →
-                </button>
-                <button id="saveLesson" class="btn btn--secondary" type="button">
-                  問題セットを保存
-                </button>
-              </div>
-              <p id="saveLessonNotice" class="storage-notice" role="status"></p>
-            </section>
-          </div>
-          <aside class="learning-aside" aria-label="学習の記録とヒント">
-            <div class="review-card">
-              <span class="eyebrow">YOUR NEXT STEP</span>
-              <h2>思い出すと、<br />もっと身につく。</h2>
-              <p>今日の復習 <strong id="reviewCount">0</strong><span>問</span></p>
-              <button id="reviewShortcut" type="button">
-                復習ノートをひらく <span aria-hidden="true">↗</span>
-              </button>
-            </div>
-            <div class="stats-card">
-              <h3>これまでの小さな一歩</h3>
-              <div class="stats-grid">
-                <p><strong id="learnedCount">0</strong><span>自力で正解した問題</span></p>
-                <p><strong id="attemptCount">0</strong><span>答え合わせの回数</span></p>
-              </div>
-            </div>
-            <p id="storageNotice" class="storage-notice" role="status"></p>
-          </aside>
-        </div>
-        <section class="lesson-library lesson-card" aria-labelledby="libraryHeading">
-          <p class="eyebrow">YOUR LESSON LIBRARY</p>
-          <h2 id="libraryHeading">保存した問題セット</h2>
-          <p class="muted">
-            同じ順番・同じ空欄で練習と印刷。教材が改訂された問題は最新版に更新します。
-          </p>
-          <label class="field-label">問題セット<select id="savedLessonSelect"></select></label>
-          <div class="result-actions">
-            <button id="practiceSavedLesson" class="btn btn--secondary" type="button">
-              もう一度練習
-            </button>
-            <button id="printSavedLesson" class="btn btn--secondary" type="button">
-              プリントを作る
-            </button>
-            <button id="exportLesson" class="text-button" type="button">ファイルに書き出す</button>
-            <button id="removeLesson" class="text-button" type="button">選んだセットを削除</button>
-          </div>
-          <label class="field-label"
-            >問題セットの読み込み（JSON・250KBまで）
-            <input id="importLesson" type="file" accept=".json,application/json" disabled />
-          </label>
-          <p id="libraryNotice" class="storage-notice" role="status"></p>
-        </section>
-        <div class="learning-guide">
-          <div>
-            <span>01 / TRY</span>
-            <h3>まずは、思い出す</h3>
-            <p>空欄をうめて、英語を自分の力で。</p>
-          </div>
-          <div>
-            <span>02 / CHECK</span>
-            <h3>答えを見て、声に出す</h3>
-            <p>文全体を読んで、意味もたしかめる。</p>
-          </div>
-          <div>
-            <span>03 / REMEMBER</span>
-            <h3>もう一度で、身につく</h3>
-            <p>迷った問題を、復習ノートでもう一度。</p>
-          </div>
-        </div>
-      </section>
+      <p id="appStatus" class="no-print" role="status">プリントを準備しています…</p>
       <section
         id="reviewPanel"
         class="studio-panel no-print"
         hidden
         aria-labelledby="reviewHeading"
       >
-        <p class="eyebrow">YOUR REVIEW NOTEBOOK</p>
-        <h1 id="reviewHeading">もう一度が、力になる。</h1>
-        <p id="reviewSummary" class="intro-copy"></p>
-        <p id="reviewUnavailable" class="storage-notice" role="status"></p>
-        <div class="review-actions">
-          <button id="startReview" class="btn btn--primary" type="button">復習をはじめる →</button>
-          <button id="printReview" class="btn btn--secondary" type="button" disabled>
-            復習プリントを印刷
-          </button>
-        </div>
-        <ul id="reviewList" class="review-list"></ul>
+        <h1 id="reviewHeading">印刷履歴・復習</h1>
+        <p id="storageNotice" class="storage-notice" role="status"></p>
         <section class="worksheet-log" aria-labelledby="worksheetLogHeading">
-          <p class="eyebrow">PRINTED WORKSHEETS</p>
-          <h2 id="worksheetLogHeading">印刷したプリント</h2>
+          <h2 id="worksheetLogHeading">印刷した演習プリント</h2>
           <p class="muted">
-            穴埋めプリントを印刷すると、問題がここに記録されます。紙で答え合わせをしたら結果を記録しましょう。まちがえた問題は復習に入り、次のプリントで先に出ます。
+            紙と同じ番号を選んで答え合わせをします。ヒントを使った問題や、まちがえた問題は復習に入ります。
           </p>
           <p id="worksheetNotice" class="storage-notice" role="status"></p>
           <p id="worksheetEmpty" class="muted">まだ印刷したプリントはありません。</p>
           <ul id="worksheetList" class="sheet-list"></ul>
+        </section>
+        <section class="review-log" aria-labelledby="reviewLogHeading">
+          <h2 id="reviewLogHeading">復習プリント</h2>
+          <p id="reviewSummary" class="muted"></p>
+          <p id="reviewUnavailable" class="storage-notice" role="status"></p>
+          <label class="field-label"
+            >復習の形式<select id="reviewFormat">
+              <option value="same">同じ問題で再挑戦</option>
+              <option value="writing">和訳から書く</option>
+              <option value="cloze">穴埋めに変える</option>
+            </select></label
+          >
+          <button id="printReview" class="btn btn--primary" type="button" disabled>
+            復習プリントを作る
+          </button>
+          <details class="review-details">
+            <summary>
+              復習予定 <span id="reviewCount">0</span>問 · 自力で正解
+              <span id="learnedCount">0</span>問 · 答え合わせ <span id="attemptCount">0</span>回
+            </summary>
+            <ul id="reviewList" class="review-list"></ul>
+          </details>
         </section>
       </section>
       <section
@@ -250,15 +78,17 @@
         aria-labelledby="worksheetHeading"
       >
         <div class="worksheet-intro no-print">
-          <div>
-            <p class="eyebrow">PAPER &amp; PENCIL</p>
-            <h1 id="worksheetHeading">書く時間を、つくろう。</h1>
-            <p class="muted">テーマに合わせて4本線の練習ノートを。A4で印刷・PDF保存できます。</p>
+          <h1 id="worksheetHeading">英語の演習プリント</h1>
+          <div class="print-actions">
+            <button id="previewBtn" class="btn btn--secondary" type="button">印刷プレビュー</button>
+            <button id="printBtn" class="btn btn--primary" type="button">印刷・PDF保存</button>
           </div>
-          <span class="small-badge">8つの練習モード</span>
         </div>
         <div id="fixedWorksheetNotice" class="fixed-worksheet-notice no-print" hidden>
-          <p>選んだ問題を、同じ順番・同じ空欄で印刷します。ページ数は自動調整されます。</p>
+          <p>
+            選んだ問題の順番と空欄を保ち、ページ数を自動調整します。
+            <span id="worksheetRevision" hidden>改訂された教材を最新版に更新しました。</span>
+          </p>
           <button id="releaseWorksheet" class="btn btn--secondary" type="button">
             通常のプリント作成に戻る
           </button>
@@ -271,12 +101,13 @@
                 練習モード:
                 <select id="practiceMode" class="controls__select">
                   <option value="phrase">フレーズ練習</option>
+                  <option value="cloze">穴埋めフレーズ練習・単語・英作文</option>
+                  <option value="activities">読解・会話・週間プリント</option>
                   <option value="phonics">フォニックス練習</option>
                   <option value="normal">通常練習</option>
                   <option value="sentence">文章練習</option>
                   <option value="word">単語練習</option>
                   <option value="alphabet">アルファベット練習</option>
-                  <option value="cloze">穴埋めフレーズ練習</option>
                   <option value="sightWords">サイトワード練習</option>
                 </select>
               </label>
@@ -477,7 +308,7 @@
                 style="margin-top: 0.5rem"
                 type="button"
               >
-                🔄 別のフレーズを表示
+                同じ範囲で別の問題を作る
               </button>
             </div>
 
@@ -493,50 +324,85 @@
               </label>
             </div>
 
+            <div class="controls__group" id="activityOptions" style="display: none">
+              <label class="controls__label"
+                >放課後の約束（小学校高学年向け）
+                <select id="activityPack" class="controls__select">
+                  <option value="all">読解・会話・聞き取りの3枚</option>
+                  <option value="reading">読解と返信</option>
+                  <option value="pair">会話カード A・B</option>
+                  <option value="guide">解答・台本と聞き取りカード</option>
+                  <option value="week">週間セット（月・水・金・解答）</option>
+                  <option value="monday">月曜　表現の練習</option>
+                  <option value="wednesday">水曜　会話で応用</option>
+                  <option value="friday">金曜　総合テスト</option>
+                  <option value="key">週間セットの解答</option>
+                </select>
+              </label>
+              <p class="controls__help">
+                片面で印刷してください。切り取り線や折り線があります。採点は紙で行います。
+              </p>
+            </div>
             <div class="controls__group" id="clozeOptions" style="display: none">
-              <label class="controls__label">
-                フレーズカテゴリー:
-                <select id="clozeCategory" class="controls__select">
-                  <option value="all">すべてのカテゴリー</option>
-                  <option value="greetings">あいさつ</option>
-                  <option value="self_introduction">自己紹介</option>
-                  <option value="school">学校生活</option>
-                  <option value="shopping">買い物</option>
-                  <option value="travel">旅行・移動</option>
-                  <option value="feelings">感情表現</option>
-                  <option value="daily_life">日常生活</option>
-                  <option value="classroom_english">教室での英語</option>
-                  <option value="friend_making">友達作り</option>
-                  <option value="cultural_exchange">文化交流</option>
-                  <option value="emergency_situations">緊急時の表現</option>
-                  <option value="numbers_math">数と算数</option>
-                  <option value="family">家族</option>
-                  <option value="hobbies">趣味・遊び</option>
-                  <option value="food_eating">食べ物・食事</option>
-                  <option value="weather">天気</option>
-                  <option value="asking_for_help">助けを求める</option>
-                  <option value="opinions_preferences">意見・好み</option>
-                  <option value="making_plans">予定を立てる</option>
-                  <option value="apologizing_thanking">謝る・感謝する</option>
-                  <option value="health_body">体・健康</option>
+              <label class="controls__label"
+                >問題の形式
+                <select id="questionFormat" class="controls__select">
+                  <option value="cloze">フレーズの穴埋め</option>
+                  <option value="spelling">単語テスト（日本語から英語）</option>
+                  <option value="order">語順の並べ替え</option>
+                  <option value="writing">英作文（和訳から書く）</option>
+                  <option value="grammar">文の書きかえ（スポーツ）</option>
                 </select>
               </label>
-              <label class="controls__label">
-                穴埋めタイプ:
-                <select id="clozeBlankType" class="controls__select">
-                  <option value="word">単語レベル（単語を空欄に）</option>
-                  <option value="char">文字レベル（文字を空欄に）</option>
-                </select>
+              <label id="testThemeLabel" class="controls__label" hidden
+                >テーマ
+                <select id="testTheme" class="controls__select"></select>
               </label>
-              <label class="controls__label">
-                難易度:
-                <select id="clozeDifficulty" class="controls__select">
-                  <option value="auto">自動（年齢に合わせる）</option>
-                  <option value="easy">やさしい（穴 約20%）</option>
-                  <option value="normal">ふつう（穴 約30%）</option>
-                  <option value="hard">むずかしい（穴 約50%・内容語も）</option>
-                </select>
-              </label>
+              <div id="blankOptions">
+                <label class="controls__label">
+                  フレーズカテゴリー:
+                  <select id="clozeCategory" class="controls__select">
+                    <option value="all">すべてのカテゴリー</option>
+                    <option value="greetings">あいさつ</option>
+                    <option value="self_introduction">自己紹介</option>
+                    <option value="school">学校生活</option>
+                    <option value="shopping">買い物</option>
+                    <option value="travel">旅行・移動</option>
+                    <option value="feelings">感情表現</option>
+                    <option value="daily_life">日常生活</option>
+                    <option value="classroom_english">教室での英語</option>
+                    <option value="friend_making">友達作り</option>
+                    <option value="cultural_exchange">文化交流</option>
+                    <option value="emergency_situations">緊急時の表現</option>
+                    <option value="numbers_math">数と算数</option>
+                    <option value="family">家族</option>
+                    <option value="hobbies">趣味・遊び</option>
+                    <option value="food_eating">食べ物・食事</option>
+                    <option value="weather">天気</option>
+                    <option value="asking_for_help">助けを求める</option>
+                    <option value="opinions_preferences">意見・好み</option>
+                    <option value="making_plans">予定を立てる</option>
+                    <option value="apologizing_thanking">謝る・感謝する</option>
+                    <option value="health_body">体・健康</option>
+                  </select>
+                </label>
+                <label class="controls__label">
+                  穴埋めタイプ:
+                  <select id="clozeBlankType" class="controls__select">
+                    <option value="word">単語レベル（単語を空欄に）</option>
+                    <option value="char">文字レベル（文字を空欄に）</option>
+                  </select>
+                </label>
+                <label class="controls__label">
+                  難易度:
+                  <select id="clozeDifficulty" class="controls__select">
+                    <option value="auto">自動（年齢に合わせる）</option>
+                    <option value="easy">やさしい（穴 約20%）</option>
+                    <option value="normal">ふつう（穴 約30%）</option>
+                    <option value="hard">むずかしい（穴 約50%・内容語も）</option>
+                  </select>
+                </label>
+              </div>
               <label class="controls__label">
                 出題のえらび方:
                 <select id="clozeSelection" class="controls__select">
@@ -545,9 +411,30 @@
                 </select>
               </label>
               <p id="clozeHistoryNotice" class="controls__help" role="status"></p>
+              <label class="controls__label"
+                >印刷するもの
+                <select id="worksheetOutput" class="controls__select">
+                  <option value="questions">問題のみ（テスト）</option>
+                  <option value="practice">練習のみ（ヒント付き）</option>
+                  <option value="both">テスト ＋ 解答別紙</option>
+                  <option value="answers">解答のみ</option>
+                  <option value="bundle">練習 ＋ テスト ＋ 解答別紙</option>
+                </select>
+              </label>
+              <label id="hintLabel" class="controls__label" hidden
+                >折ってかくせるヒント
+                <select id="hintLevel" class="controls__select">
+                  <option value="initial">最初の文字</option>
+                  <option value="model">お手本の英文</option>
+                </select>
+              </label>
+              <label class="controls__label">
+                <input type="checkbox" id="separateWriting" class="controls__checkbox" />
+                記入欄を別紙にする（各問2行）
+              </label>
               <label class="controls__label">
                 <input type="checkbox" id="showClozeAnswers" class="controls__checkbox" />
-                解答を表示
+                同じページに解答を表示
               </label>
               <button
                 id="shuffleCloze"
@@ -557,6 +444,40 @@
               >
                 🔄 別のフレーズを表示
               </button>
+              <button type="button" id="editQuestions" class="btn btn--secondary">
+                問題を選ぶ・編集する
+              </button>
+              <details class="lesson-library">
+                <summary>問題セットの保存・読み込み</summary>
+                <label class="field-label"
+                  >セット名（省略可）<input
+                    id="lessonTitle"
+                    type="text"
+                    maxlength="80"
+                    placeholder="例　水曜日の復習"
+                /></label>
+                <button id="saveLesson" class="btn btn--secondary" type="button">
+                  表示中の問題を保存
+                </button>
+                <label class="field-label"
+                  >保存した問題セット<select id="savedLessonSelect"></select
+                ></label>
+                <button id="printSavedLesson" class="btn btn--secondary" type="button">
+                  このセットでプリントを作る
+                </button>
+                <div class="library-actions">
+                  <button id="renameLesson" class="text-button" type="button">名前を変更</button>
+                  <button id="copyLesson" class="text-button" type="button">複製する</button>
+                  <button id="updateLesson" class="text-button" type="button">改訂版で複製</button>
+                  <button id="exportLesson" class="text-button" type="button">書き出す</button>
+                  <button id="removeLesson" class="text-button" type="button">削除する</button>
+                </div>
+                <label class="field-label"
+                  >問題セットの読み込み（JSON・250KBまで）
+                  <input id="importLesson" type="file" accept=".json,application/json" />
+                </label>
+                <p id="libraryNotice" class="storage-notice" role="status"></p>
+              </details>
             </div>
 
             <div class="controls__group" id="customExampleOptions" style="display: none">
@@ -636,18 +557,73 @@
                 />
               </label>
             </div>
-
-            <button id="previewBtn" class="btn btn--secondary" type="button">
-              🔍 印刷プレビュー
-            </button>
-            <button id="printBtn" class="btn btn--primary" type="button">印刷・PDF保存</button>
           </section>
 
           <section class="preview">
             <div class="preview-label no-print">
               <h2>プリントのプレビュー</h2>
-              <span>A4 / 210 × 297 mm</span>
+              <span>A4 縦 · <span id="previewPageCount">1</span>ページ</span>
             </div>
+            <div class="no-print" id="questionTools" hidden>
+              <details id="questionEditor">
+                <summary>問題を選ぶ・編集する</summary>
+                <div class="editor-fields">
+                  <label
+                    >英文・和訳の検索<input
+                      type="search"
+                      id="editorSearch"
+                      placeholder="例　sunny、晴れ"
+                  /></label>
+                  <label
+                    >英文の長さ<select id="editorLevel">
+                      <option value="all">すべて</option>
+                      <option value="short">4語以下</option>
+                      <option value="long">5語以上</option>
+                    </select></label
+                  >
+                  <label
+                    >問題数<input type="number" id="editorCount" min="1" max="200" value="10"
+                  /></label>
+                </div>
+                <p id="candidateCount" role="status"></p>
+                <div class="editor-buttons">
+                  <button type="button" class="btn btn--primary" id="chooseQuestions">
+                    おまかせで選ぶ
+                  </button>
+                  <button type="button" class="btn btn--secondary" id="repeatQuestions" hidden>
+                    反復を許可する
+                  </button>
+                  <button type="button" id="clearFilters" class="text-button">条件を広げる</button>
+                </div>
+                <div class="editor-fields">
+                  <label>候補から選ぶ<select id="candidate"></select></label>
+                  <button id="addQuestion" class="text-button" type="button">追加する</button>
+                </div>
+                <p>
+                  固定した問題を残して、おまかせで選び直せます。「交換」は候補の問題と入れ替えます。
+                </p>
+                <ol id="questionList"></ol>
+                <p id="editorNotice" role="status"></p>
+              </details>
+              <div id="changeFormat" class="editor-buttons" hidden>
+                <span>同じ問題で</span>
+                <button type="button" class="text-button" data-format="cloze">穴埋め</button>
+                <button type="button" class="text-button" data-format="order">
+                  語順の並べ替え
+                </button>
+                <button type="button" class="text-button" data-format="writing">
+                  和訳から書く
+                </button>
+              </div>
+              <label class="fit-choice" hidden
+                ><input id="fitOne" type="checkbox" />A4 1枚に収める（各形式の先頭のみ）</label
+              >
+              <p id="outputSummary" role="status"></p>
+              <button id="splitLesson" class="text-button" type="button" hidden>
+                200問ずつに分けて保存
+              </button>
+            </div>
+            <p id="printWarning" class="no-print" role="alert" hidden></p>
             <div id="notePreview" class="note-preview"></div>
             <div
               id="autoLayoutNotice"
@@ -661,15 +637,21 @@
     </main>
 
     <footer class="footer no-print">
-      <p>English Note <span>— まなぶ、書く、思い出す。</span></p>
+      <p>English Note</p>
       <p>アカウント不要 · ブラウザだけで使えます</p>
     </footer>
 
     <!-- 印刷プレビューモーダル -->
-    <div id="printPreviewModal" class="print-preview-modal">
+    <div
+      id="printPreviewModal"
+      class="print-preview-modal no-print"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="printPreviewHeading"
+    >
       <div class="print-preview-content">
         <div class="print-preview-header">
-          <h3>🔍 印刷プレビュー</h3>
+          <h3 id="printPreviewHeading">印刷プレビュー</h3>
           <button
             id="closePreviewBtn"
             class="close-btn"
@@ -682,7 +664,7 @@
 
         <div class="print-preview-body">
           <div class="preview-info">
-            <span class="page-size-info">📄 A4サイズ (210×297mm)</span>
+            <span class="page-size-info">A4 縦 (210×297mm)</span>
             <span class="zoom-info">表示倍率: <span id="zoomLevel">60%</span></span>
           </div>
 
@@ -693,10 +675,14 @@
           </div>
 
           <div class="preview-controls">
-            <button id="zoomOutBtn" class="btn btn--small" type="button">🔍-</button>
-            <button id="zoomInBtn" class="btn btn--small" type="button">🔍+</button>
+            <button id="zoomOutBtn" class="btn btn--small" type="button" aria-label="縮小">
+              −
+            </button>
+            <button id="zoomInBtn" class="btn btn--small" type="button" aria-label="拡大">
+              ＋
+            </button>
             <button id="printFromPreviewBtn" class="btn btn--primary" type="button">
-              🖨️ 印刷実行
+              印刷・PDF保存
             </button>
             <button id="cancelPreviewBtn" class="btn btn--secondary" type="button">
               キャンセル
@@ -706,9 +692,9 @@
       </div>
     </div>
 
-    <script src="src/debug-utils.js"></script>
-    <script src="utils/LayoutValidator.js"></script>
-    <script src="utils/PrintSimulator.js"></script>
+    <script type="module" src="src/debug-utils.js"></script>
+    <script type="module" src="utils/LayoutValidator.js"></script>
+    <script type="module" src="utils/PrintSimulator.js"></script>
     <script type="module" src="script.js"></script>
   </body>
 </html>

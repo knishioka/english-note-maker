@@ -18,12 +18,8 @@ const pool = Array.from({ length: 5 }, (_, i) => ({
   focusWords: ['good'],
   acceptedEnglish: ['Have a nice day!'],
 }));
-const submit = (id) =>
-  $(id).dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-const answer = (value) => {
-  for (const input of $('questionEnglish').querySelectorAll('input')) input.value = value;
-  submit('answerForm');
-};
+const settings = { category: 'greetings', age: '7-9', blankType: 'word', difficulty: 'easy' };
+const items = pool.map((phrase) => createLessonItem(phrase, settings));
 
 beforeEach(() => {
   document.body.innerHTML = html.match(/<body[^>]*>([\s\S]*)<\/body>/)[1];
@@ -32,7 +28,52 @@ beforeEach(() => {
 });
 
 describe('learning studio interactions', () => {
-  it('runs practice, hints, exact retries, saving, printing, library reuse and deletion', () => {
+  it.each(['/', '/?view=learn', '/?view=other'])('opens the worksheet at %s', (path) => {
+    window.history.replaceState(null, '', path);
+    initLearningStudio({
+      getPhrasePool: () => pool,
+      categoryNames: {},
+      onWorksheetOpen: vi.fn(),
+    });
+    expect($('worksheetPanel').hidden).toBe(false);
+    expect($('reviewPanel').hidden).toBe(true);
+    expect(document.querySelector('[aria-current="page"]').dataset.viewLink).toBe('worksheet');
+    expect(new URL(window.location.href).searchParams.get('view')).toBe('worksheet');
+  });
+
+  it('saves the displayed worksheet, restores its questions for printing and confirms deletion', () => {
+    const print = vi.fn();
+    initLearningStudio({
+      getPhrasePool: () => pool,
+      categoryNames: { greetings: 'あいさつ' },
+      onWorksheetOpen: vi.fn(),
+      getWorksheetItems: () => items,
+      onPrintLesson: print,
+    });
+    expect($('printSavedLesson').disabled).toBe(true);
+    $('saveLesson').click();
+    expect($('savedLessonSelect').options.length).toBe(1);
+    expect($('libraryNotice').textContent).toContain('保存しました');
+    $('printSavedLesson').click();
+    const [printed] = print.mock.calls[0];
+    expect(printed.map((item) => item.phraseId)).toEqual(items.map((item) => item.phraseId));
+    expect(printed.map((item) => item.exercise)).toEqual(items.map((item) => item.exercise));
+    vi.spyOn(window, 'confirm').mockReturnValue(false);
+    $('removeLesson').click();
+    expect($('savedLessonSelect').options.length).toBe(1);
+    vi.mocked(window.confirm).mockReturnValue(true);
+    $('removeLesson').click();
+    expect(JSON.parse(window.localStorage.getItem(LIBRARY_KEY)).sets).toEqual([]);
+  });
+
+  it('prints a previously saved v1 set with its original blanks without rewriting storage', () => {
+    const { exercise, ...item } = items[0];
+    const legacyItem = { ...item, blanks: [{ start: 0, end: 4 }] };
+    const stored = JSON.stringify({
+      version: 1,
+      sets: [{ id: 'old', title: 'あいさつ', createdAt: 1, items: [legacyItem] }],
+    });
+    window.localStorage.setItem(LIBRARY_KEY, stored);
     const print = vi.fn();
     initLearningStudio({
       getPhrasePool: () => pool,
@@ -40,47 +81,12 @@ describe('learning studio interactions', () => {
       onWorksheetOpen: vi.fn(),
       onPrintLesson: print,
     });
-    submit('lessonSetup');
-    submit('answerForm');
-    expect($('answerFeedback').textContent).toContain('入力して');
-    for (let i = 0; i < 5; i++) {
-      if (i === 0) $('hintButton').click();
-      answer('wrong');
-      submit('answerForm');
-      expect($('answerFeedback').textContent).toContain('別の言い方');
-      $('nextQuestion').click();
-    }
-    expect($('resultScore').textContent).toBe('0 / 5');
-    $('saveLesson').click();
-    expect($('savedLessonSelect').options.length).toBe(1);
-    $('retryMistakes').click();
-    for (let i = 0; i < 5; i++) {
-      answer('nice');
-      expect($('answerFeedback').textContent).toContain('あなたの答えも正しい');
-      $('nextQuestion').click();
-    }
-    expect($('resultScore').textContent).toBe('5 / 5');
-    $('printLesson').click();
-    expect(print).toHaveBeenCalledWith(
-      expect.arrayContaining([expect.objectContaining({ english: 'Have a good day!' })]),
-      ''
-    );
-    document.querySelector('[data-view-link="learn"]').click();
     $('printSavedLesson').click();
-    expect(print).toHaveBeenCalledTimes(2);
-    document.querySelector('[data-view-link="learn"]').click();
-    $('practiceSavedLesson').click();
-    expect($('questionEnglish').querySelectorAll('input').length).toBe(1);
-    $('endLesson').click();
-    document.querySelector('[data-view-link="review"]').click();
-    expect($('reviewList').children.length).toBe(5);
-    expect($('startReview').disabled).toBe(true);
-    vi.spyOn(window, 'confirm').mockReturnValue(false);
-    $('removeLesson').click();
-    expect($('savedLessonSelect').options.length).toBe(1);
-    vi.mocked(window.confirm).mockReturnValue(true);
-    $('removeLesson').click();
-    expect(JSON.parse(window.localStorage.getItem(LIBRARY_KEY)).sets).toEqual([]);
+    const [printed] = print.mock.calls[0];
+    expect(printed[0].exercise.blanks).toEqual(legacyItem.blanks);
+    expect(printed[0].exercise.answers).toEqual(['Have']);
+    expect(printed[0].exercise.answers).not.toEqual(exercise.answers);
+    expect(window.localStorage.getItem(LIBRARY_KEY)).toBe(stored);
   });
 
   it('keeps old English history, excludes missing content and shows revision notices', () => {
@@ -99,24 +105,21 @@ describe('learning studio interactions', () => {
       'english-note-maker.learning.v1',
       JSON.stringify({ version: 1, records: [record, { ...record, english: 'Unavailable.' }] })
     );
+    const print = vi.fn();
     initLearningStudio({
       getPhrasePool: () => [{ ...pool[0], revision: 2, legacyEnglish: [record.english] }],
       categoryNames: { greetings: 'あいさつ' },
       onWorksheetOpen: vi.fn(),
-      onPrintLesson: vi.fn(),
+      onPrintLesson: print,
     });
     document.querySelector('[data-view-link="review"]').click();
     expect($('reviewSummary').textContent).toContain('1問');
     expect($('reviewUnavailable').textContent).toContain('1件');
-    $('startReview').click();
-    expect($('questionRevision').textContent).toContain('最新版');
-    expect($('questionInstruction').textContent).toContain('文字だけ');
-    $('hintButton').click();
-    expect($('hintText').textContent).toContain('から始まる');
-    answer('wrong');
-    $('nextQuestion').click();
-    $('newLesson').click();
-    expect($('lessonSetup').hidden).toBe(false);
+    $('printReview').click();
+    expect(print).toHaveBeenCalledWith(
+      [expect.objectContaining({ revised: true, blankType: 'char', english: pool[0].english })],
+      '復習プリント'
+    );
   });
 
   it('logs printed worksheets, records paper results into review and reprints or removes them', () => {
@@ -131,9 +134,7 @@ describe('learning studio interactions', () => {
     });
     expect($('worksheetEmpty').hidden).toBe(false);
     expect(studio.getHistory().nextNumber).toBe(1);
-    const settings = { category: 'greetings', age: '7-9', blankType: 'word', difficulty: 'easy' };
-    const items = pool.slice(0, 3).map((phrase) => createLessonItem(phrase, settings));
-    const sheet = studio.logWorksheet(items);
+    const sheet = studio.logWorksheet(items.slice(0, 3));
     expect(sheet.number).toBe(1);
     expect(studio.getHistory()).toMatchObject({ nextNumber: 2, sheets: [{ number: 1 }] });
     expect(JSON.parse(window.localStorage.getItem(WORKSHEET_LOG_KEY)).nextNumber).toBe(2);
@@ -147,7 +148,8 @@ describe('learning studio interactions', () => {
     const form = $('worksheetList').querySelector('form');
     expect(form.querySelectorAll('.sheet-question').length).toBe(3);
     expect(form.querySelector('mark').textContent).toBe('good');
-    form.querySelector('input[value="1"]').checked = true;
+    form.querySelector('[data-action="all-correct"]').click();
+    form.querySelectorAll('select')[1].value = 'wrong';
     form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     expect($('worksheetNotice').textContent).toContain('No.1 の結果を記録しました');
     expect($('worksheetList').textContent).toContain('できた 2 / 3');
@@ -195,22 +197,25 @@ describe('learning studio interactions', () => {
     window.localStorage.setItem(LIBRARY_KEY, '{"version":99}');
     window.localStorage.setItem('english-note-maker.learning.v1', '{"version":99}');
     let current = [];
-    initLearningStudio({
-      getPhrasePool: () => current,
+    const studio = initLearningStudio({
+      getPhrasePool: () => pool,
+      getWorksheetItems: () => current,
       categoryNames: { greetings: 'あいさつ' },
       onWorksheetOpen: vi.fn(),
       onPrintLesson: vi.fn(),
     });
-    submit('lessonSetup');
-    expect($('learnMessage').textContent).toContain('問題がありません');
-    current = pool;
-    submit('lessonSetup');
-    for (let i = 0; i < 5; i++) {
-      answer('good');
-      $('nextQuestion').click();
-    }
     $('saveLesson').click();
-    expect($('saveLessonNotice').textContent).toContain('上書きせず');
+    expect($('libraryNotice').textContent).toContain('問題がありません');
+    current = items;
+    $('saveLesson').click();
+    expect($('libraryNotice').textContent).toContain('上書きせず');
+    studio.logWorksheet(items);
+    document.querySelector('[data-view-link="review"]').click();
+    $('worksheetList').querySelector('[data-action="grade"]').click();
+    $('worksheetList')
+      .querySelector('form')
+      .dispatchEvent(new Event('submit', { cancelable: true }));
+    expect($('storageNotice').textContent).toContain('保存・読み込みできません');
     expect(window.localStorage.getItem(LIBRARY_KEY)).toBe('{"version":99}');
     expect(window.localStorage.getItem('english-note-maker.learning.v1')).toBe('{"version":99}');
   });

@@ -243,6 +243,12 @@ npm run dev
 
 ---
 
+### 7.6 演習プリントの回帰確認
+
+- 単語・例文・フレーズの正本は `src/data/collections/{words,sentences,phrases}`。旧JSの互換データ、教材ID、マニフェスト、語順の区切り、保存形式は `npm test -- --run test/worksheet-workflow.test.js test/content-quality.test.js test/reusable-learning.test.js` で確認します。
+- 問題・解答・採点の照合とA4 PDFの代表例は `PLAYWRIGHT_HTML_OPEN=never npm run test:e2e -- --project=chromium worksheet-output.spec.js print-learning-cycle.spec.js` で確認します。PDFの実寸と枚数を検査し、`pdftotext` がある環境では本文も確認します。実機の試し刷りは別に記録します。
+- 今後サブディレクトリに `AGENTS.md` を設ける場合、その配下ではより深い階層の指示を優先します。
+
 ## 8. 受入基準 / Definition of Done
 
 1. **ローカル検証**
