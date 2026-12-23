@@ -9,7 +9,8 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Playwright 1.55 の Chromium が対応する Ubuntu を使用する。
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout code
